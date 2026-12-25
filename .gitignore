@@ -4,3 +4,8 @@ __pycache__/
 *.blend1
 dist/
 renders/_test_*.png
+renders/stockings_*_front.png
+renders/stockings_*_threequarter.png
+renders/stockings_*_top.png
+renders/stockings_*_side.png
+stockings_specs.json

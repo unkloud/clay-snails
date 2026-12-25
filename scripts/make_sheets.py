@@ -11,14 +11,14 @@ FONT_SANS = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 FONT_SANS_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 
 
-def make_sheet(name, title, subtitle, cells, out_name):
+def make_sheet(name, title, subtitle, cells, out_name, footer=None):
     cell_w, cell_h = 1000, 800
     margin = 28
     gap = 18
     header = 118
-    footer = 46
+    footer_h = 46
     W = margin * 2 + cell_w * 2 + gap
-    H = header + cell_h * 2 + gap + footer + margin
+    H = header + cell_h * 2 + gap + footer_h + margin
     bg = (18, 16, 15)
     sheet = Image.new('RGB', (W, H), bg)
     d = ImageDraw.Draw(sheet)
@@ -48,9 +48,9 @@ def make_sheet(name, title, subtitle, cells, out_name):
                             radius=12, fill=(18, 16, 15))
         d.text((x0 + 22 + pad, y0 + 29), label, font=f_cap, fill=(232, 208, 180))
 
-    d.text((margin, H - footer + 2),
-           'Hand-sculpted clay study  ·  Blender 4.5 LTS  ·  Cycles  ·  render 1500 × 1200',
-           font=f_cap_s, fill=(126, 112, 100))
+    if footer is None:
+        footer = 'Hand-sculpted clay study  ·  Blender 4.5 LTS  ·  Cycles  ·  render 1500 × 1200'
+    d.text((margin, H - footer_h + 2), footer, font=f_cap_s, fill=(126, 112, 100))
     sheet.save(os.path.join(RENDERS, out_name), optimize=True)
     print('wrote', out_name, sheet.size)
 

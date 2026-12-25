@@ -2,6 +2,7 @@
 
 照着小朋友手捏的两只粘土蜗牛（照片未收录）做的 Blender 粘土模型与整套可复现脚本。
 两只蜗牛的角色建模、材质、灯光、摄影棚和相机全部由 Python 生成，没有手工摆放的场景文件依赖。
+仓库里还有给它们的**圣诞袜道具**（下面单独一章）：两种配色、真正中空能装礼物的手捏粘土袜。
 
 ![Terry 与 Pedro](renders/duo_hero.png)
 
@@ -27,6 +28,55 @@
 
 ![Pedro 四视图](renders/pedro_sheet.png)
 
+## 给 Terry 和 Pedro 的圣诞袜道具
+
+照着照片里两双装饰过的圣诞袜做的粘土道具，一对两只、两种配色，是 Terry 和 Pedro 的圣诞礼物袋。
+
+![两只圣诞袜](renders/stockings_hero.png)
+
+### Terry 的袜子（黄绿 / 蓝格纹）
+
+- 黄绿 + 中蓝 + 深蓝 + 奶油细线 + 橄榄绿缝线的**手捏格纹粘土**（程序化材质，格线带轻微歪斜和色斑）。
+- 浅黄绿**粗罗纹卷边袖口**（26 道竖向罗纹、外鼓 + 卷唇），内壁为深青绿粘土。
+- 脚踝：蓝星（中心嵌一颗金水钻）+ 粉紫蝴蝶；小腿：黄绿水钻排 + 金水钻排各 6 颗。
+- 脚面：手捏笑脸、白色脚尖 / 脚跟折角贴片、脚底一排 6 颗金水钻。
+
+### Pedro 的袜子（粉色）
+
+- 灰粉（dusty pink）手捏粘土袜身，浅粉卷唇，内壁为暗玫瑰色粘土。
+- 腿部和脚面各贴一个“脾气古怪的绿色送礼小精灵”低浮雕（红帽红袍白绒边、绿脸、皱眉、伸手指人），是原创造型，不照搬版权角色。
+- 粉色扇贝形贝壳贴纸（白边 + 5 道放射肋）、黄绿水钻排 + 金水钻排各 6 颗、沿脚踝弯向脚面的 8 颗金水钻拖尾。
+- 白色脚尖 / 脚跟折角贴片。
+
+### 可以真的放礼物
+
+袜体不是实心摆件，而是**顶部敞口、内部中空**的封闭厚壁壳：外表面 → 卷唇 → 内表面 → 内脚尖封口，整只用一张流形网格做出（没有布尔、没有贴图假内腔）。
+
+![剖切图](renders/stockings_cutaway.png)
+
+*剖切图：切掉黄绿格纹袜的前半，露出壁厚、一直通到脚尖的内腔，以及上下两只礼物盒的截面。*
+
+每只袜子默认摆着上下叠放的两只圆角粘土礼物盒（十字缎带 + 蝴蝶结）：下半截放在嘴里的腿部，上半截露在袜口外。
+
+| 检查项（脚本自动验证） | 结果（每只袜子） |
+|---|---|
+| 外壳网格 | 42,330 顶点 / 42,432 面；非流形边 0、开放边界边 0、欧拉数 2（封闭流形，唯一开口是袜口） |
+| 壁厚 / 外形尺寸 | 壁厚 0.115（手捏噪声 ±0.011）；黄绿格纹 3.12 × 0.99 × 3.68，粉色 3.10 × 0.99 × 3.68 |
+| 开口 | 0.77 × 0.58；从袜口上方垂直射入的光线直达内腔（z≈0.4–0.6，无遮挡） |
+| 内腔 | 体积 1.876 单位³，深 3.46（袜口 z=3.58 → 内腔底 z=0.12），x 从 −0.48 一直到脚尖内腔 x=2.29，y ±0.38 |
+| 礼物盒 | 下层 0.45 × 0.28 × 0.62 + 上层 0.30 × 0.23 × 0.56（粉色 0.44×0.27×0.60 / 0.29×0.22×0.55） |
+| 不穿模 | 袜口以下的 1,542 个礼物网格顶点全部在内腔内、0 个在外；距内壁最小净距 0.054（黄绿格纹）/ 0.058（粉色） |
+
+两只袜子和 Terry、Pedro 同框（黄绿格纹是 Terry 的，粉色是 Pedro 的）：
+
+![Terry、Pedro 和他们的圣诞袜](renders/stockings_props.png)
+
+四视图转面图（正面 / 四分之三 / 俯视看进袜口 / 脚尖正侧）：
+
+![Terry 的圣诞袜四视图](renders/stockings_plaid_sheet.png)
+
+![Pedro 的圣诞袜四视图](renders/stockings_pink_sheet.png)
+
 ## 仓库内容
 
 | 路径 | 说明 |
@@ -35,10 +85,16 @@
 | `scripts/build_scene.py` | Terry / Pedro 造型参数 + 构建、保存 `.blend`、渲染入口 |
 | `scripts/export_game_assets.py` | 把 Blender 模型减面并烘焙成 Three.js 可用的紧凑网格（`dist/clay-snails-data.js`） |
 | `scripts/make_sheets.py` | 把四视图渲染拼成带标签的转面图 |
-| `renders/duo_hero.png` · `terry_hero.png` · `pedro_hero.png` | 主视觉渲染 |
-| `renders/terry_sheet.png` · `pedro_sheet.png` | 正 / 四分之三 / 正侧 / 顶视四视图 |
+| `scripts/stocking_studio.py` | 圣诞袜建模库：中空袜体、卷唇 / 罗纹袖口、格纹材质、前投影贴饰、水钻、小精灵 / 蝴蝶 / 笑脸 / 贝壳、礼物盒、镜像、剖切、自动验证 |
+| `scripts/build_stockings.py` | 构建 / 渲染两色圣诞袜、双袜合影、与蜗牛同框、剖切图 |
+| `scripts/make_stocking_sheets.py` | 把圣诞袜四视图拼成带标签的转面图 |
+| `renders/duo_hero.png` · `terry_hero.png` · `pedro_hero.png` | 蜗牛主视觉渲染 |
+| `renders/terry_sheet.png` · `pedro_sheet.png` | 蜗牛四视图 |
+| `renders/stockings_hero.png` · `stockings_props.png` · `stockings_cutaway.png` | 双袜合影、与 Terry & Pedro 同框、剖切证明 |
+| `renders/stockings_plaid_hero.png` · `stockings_pink_hero.png` | 两只袜子各自的主视觉 |
+| `renders/stockings_plaid_sheet.png` · `stockings_pink_sheet.png` | 两只袜子的四视图 |
 
-`.blend` 文件和四视图单张渲染不提交，可由脚本重新生成。
+`.blend` 文件、四视图单张渲染和 `stockings_specs.json` 不提交，可由脚本重新生成。
 
 ## 造型做法
 
@@ -77,6 +133,19 @@ blender -b -P scripts/export_game_assets.py -- --out path/to/clay-snails-data.js
 - `--test`：半分辨率、低采样，输出 `renders/_test_*.png`，用于快速预览。
 - `--no-save`：不保存 `.blend`，只渲染。
 
+圣诞袜道具用另一个入口（自动验证不合格会以非零退出码中止）：
+
+```bash
+# 重建 + 渲染全部：两色主视觉与四视图单张、双袜合影、与蜗牛同框、剖切（约 1.5 分钟）
+blender -b --python-exit-code 1 -P scripts/build_stockings.py -- all --render all
+python3 scripts/make_stocking_sheets.py
+
+# 只重建 / 渲染其中一项：plaid | pink | duo | props | cutaway
+blender -b --python-exit-code 1 -P scripts/build_stockings.py -- duo --render hero
+```
+
+`build_stockings.py` 选项：目标 `plaid | pink | duo | props | cutaway | all`（默认 `plaid`），`--render none|hero|all`（默认 `hero`），`--test`，`--no-save`。`all` 会把剖切/空心/礼物贴合验证结果写到 `stockings_specs.json`。
+
 ## 对象结构（.blend 内）
 
 每个角色集合以空物体为根（`Terry` / `Pedro` / `Terry_Root` / `Pedro_Root`），子物体：
@@ -89,6 +158,19 @@ blender -b -P scripts/export_game_assets.py -- --out path/to/clay-snails-data.js
 材质独立命名（`Clay_Body_*`、`Clay_Shell_*`、`Clay_Eyes_*`），修改色带 / 粗糙度 / 凹凸强度即可整体调色。
 
 相机：`Cam_Hero`（保存时的活动相机）、`Cam_Front`、`Cam_ThreeQuarter`、`Cam_Side_HeadOn`、`Cam_Top`、`Cam_Back`。
+
+### 圣诞袜（`.blend` 内）
+
+- `Stocking_Plaid.blend` / `Stocking_Pink.blend`：集合 `Stocking_Plaid` / `Stocking_Pink` + `Gifts` + `Studio`；`Stockings_Duo.blend`、`Stockings_Props.blend`、`Stocking_Cutaway.blend` 中两只袜子同场（`Props` 还包含 `Terry`、`Pedro` 集合）。
+- 每只袜子以空物体 `*_Root` 为根（所有部件都在根下，方便整体搬动），子物体：
+  - `Stocking_*_Shell` — 中空袜体（材质槽：袜身 / 卷唇 / 袖口 / 内壁）
+  - `Stocking_*_Patch_Toe`、`Stocking_*_Patch_Heel` — 白色脚尖 / 脚跟折角贴片
+  - `Stocking_*_GemRowA_*`（黄绿）、`Stocking_*_GemRowB_*`（金）、`Stocking_*_GemRowFoot_*`（格纹脚底）、`Stocking_*_GemTrail_*`（粉色拖尾）— 多面水钻
+  - 格纹：`Stocking_Plaid_Smiley_*`、`Stocking_Plaid_Star*`、`Stocking_Plaid_Butterfly_*`
+  - 粉色：`Stocking_Pink_GrouchLeg_*`、`Stocking_Pink_GrouchFoot_*`、`Stocking_Pink_Shell_*`
+  - `Stocking_*_Gift_Lower_*`、`Stocking_*_Gift_Upper_*`（`Gifts` 集合）— 每只礼物盒拆成 `_Box` / `_RibbonA` / `_RibbonB` / `_Bow*`
+- 相机（单人场景）：`Cam_Hero`、`Cam_Front`、`Cam_ThreeQuarter`、`Cam_TopLookIn`、`Cam_Side_ToeOn`、`Cam_Back`，剖切场景另有 `Cam_Cutaway`。
+- 合影 / 同框里粉袜沿 X 轴镜像（翻转顶点并翻面法线，脚尖朝左），礼物贴合检查也按镜像坐标复核。材质统一以 `Clay_Stocking_*`、`Gem_Stocking_*` 命名。
 
 ## 游戏用低模导出
 
