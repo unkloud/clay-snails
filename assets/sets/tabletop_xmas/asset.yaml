@@ -1,0 +1,14 @@
+id: set_tabletop_xmas
+type: set
+collection: set_tabletop_xmas
+builder: cyclorama
+description: "Warm charcoal clay tabletop cyclorama for the tabletop Christmas films"
+shape:
+  floor_radius: 17.0
+  cove_radius: 4.8
+  height: 22.0
+material:
+  name: Set_Tabletop_Charcoal
+  base: '#261E1A'
+  dark: '#171210'
+  light: '#3A2D26'

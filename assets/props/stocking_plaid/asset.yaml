@@ -1,0 +1,8 @@
+id: prop_stocking_plaid
+type: prop
+collection: prop_stocking_plaid
+root: prop_stocking_plaid_Root
+style: plaid
+with_gifts: true
+mirror_x: false
+description: "Terry's lime/blue tartan hollow clay stocking with two stacked gift boxes; toe points +X, decorated front faces -Y"

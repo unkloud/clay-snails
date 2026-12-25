@@ -3,6 +3,7 @@
 照着小朋友手捏的两只粘土蜗牛（照片未收录）做的 Blender 粘土模型与整套可复现脚本。
 两只蜗牛的角色建模、材质、灯光、摄影棚和相机全部由 Python 生成，没有手工摆放的场景文件依赖。
 仓库里还有给它们的**圣诞袜道具**（下面单独一章）：两种配色、真正中空能装礼物的手捏粘土袜。
+以及一套**粘土定格短片生产流水线**（见 [PRODUCTION.md](PRODUCTION.md)）：可复用资产库、程序化绑定与动画片段、按镜头组装渲染，已产出 3 秒测试镜头 `s010_peek` 的 animatic 与海报。
 
 ![Terry 与 Pedro](renders/duo_hero.png)
 
@@ -88,13 +89,22 @@
 | `scripts/stocking_studio.py` | 圣诞袜建模库：中空袜体、卷唇 / 罗纹袖口、格纹材质、前投影贴饰、水钻、小精灵 / 蝴蝶 / 笑脸 / 贝壳、礼物盒、镜像、剖切、自动验证 |
 | `scripts/build_stockings.py` | 构建 / 渲染两色圣诞袜、双袜合影、与蜗牛同框、剖切图 |
 | `scripts/make_stocking_sheets.py` | 把圣诞袜四视图拼成带标签的转面图 |
+| `scripts/yaml_lite.py` | 无第三方依赖的 YAML 子集解析器（供 Blender 内置 Python 读取资产 / 镜头配置） |
+| `scripts/rig_snails.py` | Terry / Pedro 通用蜗牛骨架与权重绑定 |
+| `scripts/anim_lib.py` | 程序化姿态烘焙（on twos）、相机 boil、灯光 flicker |
+| `scripts/build_assets.py` | 按 `assets/registry.yaml` 构建 5 个可复用资产库到 `build/assets/` |
+| `scripts/build_shot.py` | 链接资产、组装并渲染镜头（still / animatic / final / poster） |
+| `assets/` | 资产与外观配置：`registry.yaml`、角色 / 道具 / 布景、look 预设、`animations/clips.py` |
+| `films/2026-xmas-morning/` | 首部短片《The Night Before Christmas》的 `film.yaml`、`story.md` 与 `s010_peek` 镜头 |
+| `exports/2026-xmas-morning/` | 测试镜头 `s010_peek` 的 animatic mp4 与海报 |
+| `PRODUCTION.md` | 短片流水线说明：目录约定、资产 / 绑定 / 动画 / 镜头命令与新增方法 |
 | `renders/duo_hero.png` · `terry_hero.png` · `pedro_hero.png` | 蜗牛主视觉渲染 |
 | `renders/terry_sheet.png` · `pedro_sheet.png` | 蜗牛四视图 |
 | `renders/stockings_hero.png` · `stockings_props.png` · `stockings_cutaway.png` | 双袜合影、与 Terry & Pedro 同框、剖切证明 |
 | `renders/stockings_plaid_hero.png` · `stockings_pink_hero.png` | 两只袜子各自的主视觉 |
 | `renders/stockings_plaid_sheet.png` · `stockings_pink_sheet.png` | 两只袜子的四视图 |
 
-`.blend` 文件、四视图单张渲染和 `stockings_specs.json` 不提交，可由脚本重新生成。
+`.blend` 文件、`build/`、四视图单张渲染和 `stockings_specs.json` 不提交，可由脚本重新生成。
 
 ## 造型做法
 

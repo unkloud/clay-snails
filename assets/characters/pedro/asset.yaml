@@ -1,0 +1,7 @@
+id: char_pedro
+type: character
+collection: char_pedro
+root: char_pedro_Root
+character: pedro
+rig: rig.py
+description: "Pedro the clay snail - chubbier cream body, caramel 1.5-turn shell with a deep centre, short wide-set eye stalks"

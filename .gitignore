@@ -3,6 +3,7 @@ __pycache__/
 *.blend
 *.blend1
 dist/
+build/
 renders/_test_*.png
 renders/stockings_*_front.png
 renders/stockings_*_threequarter.png

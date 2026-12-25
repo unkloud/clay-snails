@@ -1,0 +1,7 @@
+id: char_terry
+type: character
+collection: char_terry
+root: char_terry_Root
+character: terry
+rig: rig.py
+description: "Terry the clay snail - cream body, terracotta 2.15-turn spiral shell, tall eye stalks"

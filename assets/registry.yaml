@@ -1,0 +1,27 @@
+# clay-snails asset registry
+#
+# Conventions
+#   * 1 Blender unit = 10 cm, +Z up, -Y front (camera side), +X forward.
+#   * Character and prop roots rest on z = 0 with their root empty at the origin.
+#   * Every asset is built from its source config by scripts/build_assets.py into
+#     build/assets/<id>.blend (git-ignored); shots link those collections.
+units: "1 BU = 10 cm"
+axes: "+Z up, -Y front (camera side), +X forward"
+assets_dir: assets
+build_dir: build/assets
+assets:
+  - id: set_tabletop_xmas
+    type: set
+    source: sets/tabletop_xmas/asset.yaml
+  - id: char_terry
+    type: character
+    source: characters/terry/asset.yaml
+  - id: char_pedro
+    type: character
+    source: characters/pedro/asset.yaml
+  - id: prop_stocking_plaid
+    type: prop
+    source: props/stocking_plaid/asset.yaml
+  - id: prop_stocking_pink
+    type: prop
+    source: props/stocking_pink/asset.yaml

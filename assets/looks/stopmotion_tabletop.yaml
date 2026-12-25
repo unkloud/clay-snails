@@ -1,0 +1,46 @@
+name: stopmotion_tabletop
+description: "Warm miniature tabletop lighting, AgX, stop-motion cadence on twos"
+fps: 24
+pose_rate: 12
+exposure: 0.10
+view_transform: AgX
+view_look: AgX - Medium High Contrast
+world:
+  color: [0.010, 0.009, 0.008]
+  strength: 0.55
+camera_boil:
+  location: 0.004
+  rotation_deg: 0.035
+light_flicker: 0.012
+quality:
+  animatic:
+    resolution: [960, 540]
+    samples: 20
+  final:
+    resolution: [1920, 1080]
+    samples: 160
+lights:
+  - name: Light_Key
+    location: [1.6, -8.2, 7.2]
+    target: [0.0, 0.0, 1.65]
+    energy: 1550.0
+    color: [1.0, 0.87, 0.74]
+    size: 6.2
+  - name: Light_Fill
+    location: [7.2, -6.2, 4.0]
+    target: [0.0, 0.0, 1.5]
+    energy: 470.0
+    color: [0.72, 0.83, 1.0]
+    size: 6.6
+  - name: Light_Rim
+    location: [0.5, 6.0, 6.2]
+    target: [0.0, 0.0, 1.85]
+    energy: 1420.0
+    color: [1.0, 0.80, 0.62]
+    size: 4.8
+  - name: Light_TopSoft
+    location: [0.0, -1.4, 8.6]
+    target: [0.0, 0.0, 1.7]
+    energy: 290.0
+    color: [1.0, 0.94, 0.86]
+    size: 6.8

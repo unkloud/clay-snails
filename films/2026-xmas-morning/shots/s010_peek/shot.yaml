@@ -1,0 +1,72 @@
+id: s010_peek
+title: "Terry & Pedro peek at their stockings"
+duration_seconds: 3.0
+fps: 24
+look: stopmotion_tabletop
+set: set_tabletop_xmas
+seed: 20261225
+poster_frame: 63
+camera:
+  lens: 55.0
+  location: [0.42, -16.1, 4.72]
+  end_location: [0.28, -14.55, 4.42]
+  target: [0.0, 0.25, 1.74]
+  end_target: [0.0, 0.25, 1.74]
+  focus: [0.0, -0.7, 1.45]
+  end_focus: [0.0, -0.7, 1.45]
+  dof: true
+  fstop: 8.0
+  sensor_width: 36.0
+  clip_start: 0.05
+  clip_end: 80.0
+actors:
+  - id: plaid
+    asset: prop_stocking_plaid
+    transform:
+      location: [-4.05, 1.10, 0.0]
+      rotation_z: -6.0
+    animation:
+      clip: prop_wiggle
+      params:
+        amount: 1.0
+        beat_phase: 0.0
+  - id: pink
+    asset: prop_stocking_pink
+    transform:
+      location: [4.05, 1.05, 0.0]
+      rotation_z: 6.0
+    animation:
+      clip: prop_wiggle
+      params:
+        amount: 0.9
+        beat_phase: 0.12
+  - id: terry
+    asset: char_terry
+    transform:
+      location: [-1.95, -1.30, 0.0]
+      rotation_z: 7.0
+    animation:
+      clip: peek_curious
+      params:
+        lift: 17.0
+        lean: 5.5
+        sway: 10.0
+        turn: 5.0
+        delay: 0.0
+        phase: 0.0
+        blink_at: [0.36, 0.80]
+  - id: pedro
+    asset: char_pedro
+    transform:
+      location: [1.95, -1.30, 0.0]
+      rotation_z: -5.0
+    animation:
+      clip: peek_curious
+      params:
+        lift: 14.0
+        lean: 4.5
+        sway: 12.0
+        turn: -4.0
+        delay: 0.09
+        phase: 0.17
+        blink_at: [0.30, 0.68]

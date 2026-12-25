@@ -1,0 +1,12 @@
+slug: 2026-xmas-morning
+title: "The Night Before Christmas"
+logline: "Terry and Pedro wake up to find their stockings mysteriously filled."
+fps: 24
+resolution: [1920, 1080]
+aspect: "16:9"
+look: stopmotion_tabletop
+shots:
+  - id: s010_peek
+    title: "Terry & Pedro peek at their stockings"
+    duration_seconds: 3.0
+    file: shots/s010_peek/shot.yaml

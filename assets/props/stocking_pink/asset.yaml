@@ -1,0 +1,8 @@
+id: prop_stocking_pink
+type: prop
+collection: prop_stocking_pink
+root: prop_stocking_pink_Root
+style: pink
+with_gifts: true
+mirror_x: true
+description: "Pedro's dusty-pink hollow clay stocking with grumpy gift-bringers and two stacked gift boxes; mirrored so the toe points -X, decorated front faces -Y"
