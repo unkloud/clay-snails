@@ -1029,7 +1029,8 @@ def build_sucker_local(R, n_seg=12, phase=0.0):
     return verts, faces
 
 
-def build_tentacle(spec, index, collection, materials, root):
+def build_tentacle(spec, index, collection, materials, root, norm_total=None,
+                   sucker_plan=None):
     n_per_seg = 20
     # 1) control polygon -> smooth centreline via Catmull-Rom
     pts = []
@@ -1180,6 +1181,9 @@ def build_tentacle(spec, index, collection, materials, root):
         return P, T, D, r
 
     sucker_count = 0
+    # Optional fixed arc-length normaliser: lets alternative poses of the same
+    # arm keep an identical sucker grid / vertex count (used by shape keys).
+    arc_total = norm_total if norm_total else total
 
     def place_sucker(s, phi, R) -> None:
         nonlocal sucker_count
@@ -1225,32 +1229,33 @@ def build_tentacle(spec, index, collection, materials, root):
     def sucker_R(s, r):
         return clamp(0.445 * r, 0.0100, 0.086)
 
-    # double row: s in [0.155, 0.560)
-    s = 0.155
-    row = -1.0
-    row_phi = math.radians(23.0)
-    k = 0
-    while s < 0.565:
-        _, _, _, r = frame_at(s)
-        R = sucker_R(s, r)
-        R *= 0.97
-        place_sucker(s, row * row_phi, R)
-        # spacing scales with local sucker size
-        arc_step = 2.18 * R
-        s += arc_step / total
-        row = -row
-        k += 1
-    # single row: s in [0.590, 0.980]
-    s = 0.595
-    while s < 0.982:
-        _, _, _, r = frame_at(s)
-        R = sucker_R(s, r)
-        R *= 0.95
-        if R < 0.0100:
-            break
-        place_sucker(s, 0.0, R)
-        arc_step = 2.10 * R
-        s += arc_step / total
+    # Optional shared sucker plan: when rebuilding the same arm in other poses
+    # (for shape keys), the caller passes the same list so every pose gets an
+    # identical sucker grid (s, phi, R) and therefore an identical vertex count.
+    if sucker_plan is None:
+        sucker_plan = []
+    if not sucker_plan:
+        # double row: s in [0.155, 0.560)
+        s = 0.155
+        row = -1.0
+        row_phi = math.radians(23.0)
+        while s < 0.565:
+            _, _, _, r = frame_at(s)
+            R = sucker_R(s, r) * 0.97
+            sucker_plan.append((s, row * row_phi, R))
+            s += (2.18 * R) / arc_total
+            row = -row
+        # single row: s in [0.590, 0.980]
+        s = 0.595
+        while s < 0.982:
+            _, _, _, r = frame_at(s)
+            R = sucker_R(s, r) * 0.95
+            if R < 0.0100:
+                break
+            sucker_plan.append((s, 0.0, R))
+            s += (2.10 * R) / arc_total
+    for s_pl, phi_pl, R_pl in sucker_plan:
+        place_sucker(s_pl, phi_pl, R_pl)
 
     # 8) mesh + materials + normals
     a = Vector(pts[0])  # origin at the buried root control point

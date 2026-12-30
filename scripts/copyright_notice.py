@@ -22,7 +22,8 @@ COPYRIGHT_TEXT = f"""\
 
 All intellectual property in this file and its contents -- including the
 Snanta, Terry, Pedro, Wobble, Pip, Snowman, Shadow (the dark snowman twin) and Coda (the clay octopus) characters, their names, likenesses, models, meshes,
-rigs, materials, procedural scripts, renders, animations and stories -- is
+rigs, materials, procedural scripts, renders, animations and stories (including
+the Coda piano demo short "Coda's Lemon Waltz", its music and audio) -- is
 owned by {AUTHOR}. The clay-snails project is publicly visible for viewing and
 non-commercial reference only; public visibility is not a licence.
 
@@ -39,7 +40,7 @@ the repository owner before use. See {SOURCE_URL} for the full notice.
 
 {COPYRIGHT_LINE_ZH}
 本文件及其内容（包括 Snanta、Terry、Pedro、Wobble、Pip、Snowman、Shadow（暗黑雪人分身）、Coda（黏土钢琴章鱼）角色及其名称、形象、模型、网格、
-骨架、材质、程序化脚本、渲染图、动画与故事）的全部知识产权归 {AUTHOR} 所有。
+骨架、材质、程序化脚本、渲染图、动画与故事（包括 Coda 弹钢琴短片《Coda's Lemon Waltz》及其音乐与音轨）的全部知识产权归 {AUTHOR} 所有。
 本仓库公开可见，仅供浏览和非商业参考，公开可见不构成授权。
 未经作者事先书面许可，不得将本作品的任何部分用于任何商业目的（包括销售、
 授权、付费产品/服务、广告、赞助、众筹、商业发行、周边商品，或纳入商业产品或

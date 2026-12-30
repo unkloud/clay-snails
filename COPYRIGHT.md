@@ -8,12 +8,14 @@ including the original characters **Snanta**, **Terry**, **Pedro**, **Wobble**, 
 their names, designs and likenesses, and all related clay props (including the wind-fluttering scarf `prop_scarf`), stockings, sets,
 models, meshes, rigs, procedural modelling / animation scripts, materials,
 renders, turnaround sheets, animations, stories, names, documentation and
-generated `.blend` files.
+generated `.blend` files — including the Coda piano demo **“Coda's Lemon Waltz”**
+(`Octopus_Piano.blend`, its score, synthesised piano audio, `coda_piano_waltz.mp4`, poster and sheet).
 
 本声明适用于 **clay-snails** Blender 项目及其中的全部原创内容，包括原创角色
 **Snanta**、**Terry**、**Pedro**、**Wobble**、**Pip**、**Snowman**、**Shadow**（暗黑雪人分身）、**Coda**（黏土钢琴章鱼）及其名称、造型与形象，以及全部相关的粘土道具（含可随风飘动的独立围巾 `prop_scarf`）、
 圣诞袜、布景、模型、网格、骨架、程序化建模与动画脚本、材质、渲染图、转面图、
-动画、故事、文案、文档及生成的 `.blend` 文件。
+动画、故事、文案、文档及生成的 `.blend` 文件，包括 Coda 弹钢琴 Demo
+**《Coda's Lemon Waltz》**（`Octopus_Piano.blend` 及其总谱、合成钢琴音轨、`coda_piano_waltz.mp4`、海报与联系表）。
 
 All intellectual property rights in this project belong exclusively to the
 author **ew (Longmarch)** ("the Author"). No one else may claim ownership,
@@ -86,7 +88,7 @@ that you:
 
 ## Embedded metadata / 文件内嵌元数据
 
-Every generated `Snanta.blend`, `Wobble.blend`, `Pip.blend`, `Snowman.blend`, `SnowmanDark.blend`, `Octopus.blend`, `Scarf.blend`, `build/assets/char_snanta.blend`,
+Every generated `Snanta.blend`, `Wobble.blend`, `Pip.blend`, `Snowman.blend`, `SnowmanDark.blend`, `Octopus.blend`, `Octopus_Piano.blend`, `Scarf.blend`, `build/assets/char_snanta.blend`,
 `build/assets/char_wobble.blend`, `build/assets/char_pip.blend`, `build/assets/char_snowman.blend`, `build/assets/char_snowman_dark.blend` and the other built assets carry this notice in
 two places:
 
@@ -95,7 +97,7 @@ two places:
   `copyright_notice`); and
 - a Blender Text datablock named `COPYRIGHT` (Text Editor → `COPYRIGHT`).
 
-每个生成的 `Snanta.blend`、`Wobble.blend`、`Pip.blend`、`Snowman.blend`、`SnowmanDark.blend`、`Octopus.blend`、`Scarf.blend`、`build/assets/char_snanta.blend`、
+每个生成的 `Snanta.blend`、`Wobble.blend`、`Pip.blend`、`Snowman.blend`、`SnowmanDark.blend`、`Octopus.blend`、`Octopus_Piano.blend`、`Scarf.blend`、`build/assets/char_snanta.blend`、
 `build/assets/char_wobble.blend`、`build/assets/char_pip.blend`、`build/assets/char_snowman.blend`、`build/assets/char_snowman_dark.blend` 及其他资产都内嵌本声明：
 场景与角色根节点/对象/网格/材质的自定义属性（`copyright`、`author`、`ip_owner`、
 `license`、`commercial_use`、`copyright_notice`），以及名为 `COPYRIGHT` 的 Blender
@@ -112,8 +114,9 @@ Removing these notices from a redistributed copy is a violation of this notice.
 - The optional **keyframe-coach** skill referenced in `PRACTICE.md` is a
   separate third-party MIT-licensed project and is not part of this project's
   copyrighted content.
-- Python **Pillow** (used by `make_sheets.py` / `make_stocking_sheets.py` / `make_octopus_sheet.py`) and
+- Python **Pillow** (used by `make_sheets.py` / `make_stocking_sheets.py` / `make_octopus_sheet.py` / `make_piano_sheet.py` / `make_shot_sheets.py`) and
   DejaVu fonts remain under their own licences.
+- **NumPy** (used offline by `make_piano_music.py` to synthesise the original “Coda's Lemon Waltz” soundtrack) remains under its own BSD licence.
 
 This file is the repository-level notice for `clay-snails`.
 本文件即 `clay-snails` 仓库的版权与使用总声明。

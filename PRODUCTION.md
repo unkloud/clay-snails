@@ -294,3 +294,12 @@ body → scarf                          围巾环（独立小道具的根，挂�
 - 画面：戴红圣诞帽、围珊瑚格子呢围巾的可爱版 Snowman 在左（`[-1.32, 0.22, 0.0]`，侧身 8°）走 `snowman_breeze`（`wind=0.82`：轻晃、帽尖绒球滞后、格子呢围巾被微风掀起）；暗黑分身 Shadow 在右（`[1.62, 0.22, 0.0]`，侧身 -8°）走 `snowman_shadow_fume`（`wind=1.35`，前倾跺脚 / 摇头 / 鼻子抽动 / 扣子眼乱颤 / 黑围巾猛抽）。55 mm 相机由 `[0.38, -11.90, 4.06]` 推近到 `[0.34, -11.25, 3.93]`，目标 `z` 从 1.93 到 1.91，焦点在两者之间。
 - 产物：`exports/2026-snowman-twins/s010_twins_animatic.mp4`（4 s 定格 animatic）、`s010_twins_poster.png`（1920×1080 / 160 spp 高质量海报，同时复制为 `renders/snowman_twins_hero.png`）、`s010_twins_animatic_poster.png`、8 帧联系表 `s010_twins_sheet.png`。
 - 重建：`build_assets.py -- char_snowman_dark`（及 `char_snowman`、`set_snow_scene`），`manifest.json` 中 `char_snowman_dark` 为 12 网格 / 14 对象 / 53,558 顶点。动画：`--shot s010_twins --render animatic --export`（约 1 分 35 秒），海报：`--shot s010_twins --render poster --quality final --frame 17`（约 25 秒）并复制到 `renders/snowman_twins_hero.png`，最后 `python3 scripts/make_shot_sheets.py` 合成两张联系表。
+
+## 独立 Demo `2026-coda-piano`（Coda 弹钢琴《Coda's Lemon Waltz》）
+
+- 不走 `build_shot.py` 的资产链接流水线，而是专用的单脚本流水线（Coda 没有骨架，演奏靠形态键）：`scripts/build_octopus_piano.py` 一步搭景、做动画、保存 `.blend`、渲染与 VSE 编码；`scripts/coda_piano_score.py` 是画面与音轨共用的唯一时间源（62 个音符事件 + 各演奏臂形态键权重）；`scripts/make_piano_music.py` 离线合成钢琴音轨；`scripts/make_piano_sheet.py` 用成片帧合成 12 帧联系表。
+- 规格：13.5 s（324 帧 @ 24 fps，一拍二 162 个 pose），1920×1080，Cycles 48 spp + OIDN（Khronos PBR Neutral，曝光 +0.42）；8 小节 G 大调 3/4 玩具钢琴华尔兹（120 bpm）+ 3 拍尾声；所有关键帧 CONSTANT 插值。
+- 演员与布景：Coda 坐在 `CODA_POS = (0.28, 0.68, 0.50)`，四只演奏臂 08（低音）/ 01（和弦低音）/ 02（和弦高音）/ 03（旋律）用绝对姿态形态键（每键 `<key>_up` / `<key>_down`）按总谱落键，表演臂 04–07 用 `sway_out` / `sway_in` / `cheer` / `tuck` 挥摆；`Octopus_Root` 全程不动（手指不离开琴键），身体 / 眼 / 高光 / 腮红作为一组绕根底座做每拍点头与每小节摇摆，尾声整组上抬后仰「ta-da」；手捏樱桃红玩具立式钢琴（C4–B5，14 白键 + 10 黑键，CODA 名牌，节拍器，圆凳）；19 个漂浮粘土音符按乐句弹出；相机 52.5 mm 缓慢推近 + boil，五盏面光 flicker。
+- 声画同步：`coda_piano_score.py` 的音符时间同时驱动琴键旋转、触手形态键与音轨 MIDI 化合成（48 kHz 16-bit 立体声 WAV，13.5 s），编码时 WAV 从第 1 帧对齐。
+- 产物：`Octopus_Piano.blend`、`exports/2026-coda-piano/coda_piano_waltz.mp4`（H.264 + AAC 192 kbps）、`coda_piano_waltz.wav`、`coda_piano_poster.png`、`coda_piano_sheet.png`、`renders/coda_piano_poster.png`。
+- 重建：只重建 `.blend` 约 4 秒；`--mode final` 一次渲染 + 编码约 21 分钟，也可 `--mode final --range 0:40 / 41:81 / 82:121 / 122:161` 分四段只渲帧（奇数帧渲染、偶数帧复制），再 `--mode encode` 只做 VSE 编码；海报 `--mode poster --pose 132` 约 15 秒。完整命令见 README「重新生成」。
