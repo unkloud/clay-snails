@@ -223,6 +223,7 @@ def assemble(opts):
 
     actors = shot.get('actors', []) or []
     actor_built = []
+    actor_params = {}
     for idx, acfg in enumerate(actors):
         asset_id = acfg['asset']
         if asset_id not in linked:
@@ -259,7 +260,13 @@ def assemble(opts):
                 raise SystemExit(f'Unknown clip {clip_name!r}; available: {list(clips_mod.CLIPS)}')
             clip = clips_mod.CLIPS[clip_name]
             params = dict(clip.get('defaults', {}))
-            params.update(anim_cfg.get('params') or {})
+            override_params = anim_cfg.get('params') or {}
+            params.update(override_params)
+            params.setdefault('shot_duration', duration)
+            # the waddle/rant clip opens its jaw on every glyph emission
+            glyphs_cfg = shot.get('glyphs')
+            if glyphs_cfg and 'rant_at' not in override_params:
+                params['rant_at'] = list(glyphs_cfg.get('emit_times', []))
             # clips can be trimmed to a sub-range of the shot (start/end in seconds)
             start_s = float(anim_cfg.get('start', 0.0))
             end_s = float(anim_cfg.get('end', duration))
@@ -284,11 +291,35 @@ def assemble(opts):
                                                 base_rot, base_scale, seed=seed + 17 * (idx + 1))
                 clip_seed = seed + 17 * (idx + 1) + sum(ord(c) for c in actor_id)
                 anim_lib.bake_actor_clip(ctrl, clip['fn'], params, pose_frames, seed=clip_seed)
+            actor_params[actor_id] = params
             print(f'[shot] actor {actor_id}: {asset_id} clip={clip_name} params={params}')
         else:
             print(f'[shot] actor {actor_id}: {asset_id} (static)')
         actor_built.append({'id': actor_id, 'asset': asset_id, 'root': root_obj,
-                            'armature': arm, 'coll': coll})
+                            'armature': arm, 'coll': coll,
+                            'base_loc': base_loc, 'base_rot': base_rot,
+                            'base_scale': base_scale})
+
+    # ---- foot-locked planted walk (optional) --------------------------------
+    if shot.get('foot_lock'):
+        walk_mod = _load_module(os.path.join(HERE, 'walk_ik.py'), 'clay_walk_ik')
+        fl_cfg = shot['foot_lock']
+        walk_actor = fl_cfg.get('actor', 'wobble')
+        travel = float(fl_cfg.get('travel', actor_params.get(walk_actor, {}).get('travel', 3.6)))
+        walk_mod.bake_planted_walk(scene, actor_built, fl_cfg, pose_frames,
+                                   fps, duration, travel)
+
+    # ---- procedural clay glyph burst (optional) -----------------------------
+    if shot.get('glyphs'):
+        glyphs_mod = _load_module(os.path.join(HERE, 'glyphs.py'), 'clay_glyphs')
+        glyphs_mod.build_glyphs(scene, actor_built, shot['glyphs'], pose_frames, fps,
+                                seed=seed + 31)
+
+    # ---- procedural falling snow (optional) ---------------------------------
+    if shot.get('snowfall'):
+        snow_mod = _load_module(os.path.join(HERE, 'snow_fx.py'), 'clay_snow_fx')
+        snow_mod.build_snowfall(scene, shot['snowfall'], pose_frames, fps,
+                                seed=seed + 53)
 
     # ---- look: world, lights, camera ---------------------------------------
     world_cfg = look.get('world', {})
@@ -430,9 +461,15 @@ def encode_mp4(frames_dir, frame_end, fps, res, out_mp4):
     for f in range(1, frame_end + 1):
         path = os.path.join(frames_dir, f'frame_{f:04d}.png')
         strip = se.strips.new_image(f'f{f:04d}', path, channel=1, frame_start=f)
-        strip.frame_final_duration = 1
+        if hasattr(strip, 'duration'):
+            strip.duration = 1
+        else:
+            strip.frame_final_duration = 1
     sc.render.use_sequencer = True
     sc.render.use_compositing = False
+    # Blender 5.x: 先切 media_type=VIDEO，file_format 枚举里才会出现 FFMPEG
+    if hasattr(sc.render.image_settings, 'media_type'):
+        sc.render.image_settings.media_type = 'VIDEO'
     sc.render.image_settings.file_format = 'FFMPEG'
     sc.render.ffmpeg.format = 'MPEG4'
     sc.render.ffmpeg.codec = 'H264'

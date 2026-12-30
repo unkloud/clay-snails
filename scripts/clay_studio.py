@@ -1,6 +1,6 @@
 """Shared modelling, material and studio helpers for the clay snails Terry & Pedro.
 
-Pure Blender Python (no numpy dependency).  Run inside Blender 4.x.
+Pure Blender Python (no numpy dependency).  Run inside Blender 5.2 LTS (also compatible with 4.5 LTS).
 """
 import bpy
 import bmesh

@@ -1,0 +1,59 @@
+id: s010_twins
+title: "Cute hat-wearing Snowman and dark twin Shadow together in the snow"
+duration_seconds: 4.0
+fps: 24
+look: snowy_breeze
+set: set_snow_scene
+seed: 20261230
+poster_frame: 17
+camera:
+  lens: 55.0
+  location: [0.38, -11.90, 4.06]
+  end_location: [0.34, -11.25, 3.93]
+  target: [0.30, -0.15, 1.93]
+  end_target: [0.30, -0.15, 1.91]
+  focus: [0.18, -0.55, 1.70]
+  end_focus: [0.18, -0.55, 1.70]
+  dof: true
+  fstop: 7.1
+  sensor_width: 36.0
+  clip_start: 0.05
+  clip_end: 80.0
+actors:
+  - id: snowman
+    asset: char_snowman
+    transform:
+      location: [-1.32, 0.22, 0.0]
+      rotation_z: 8.0
+    animation:
+      clip: snowman_breeze
+      params:
+        amount: 1.0
+        cycles: 2.0
+        phase: 0.0
+        wind: 0.82
+        direction: 1.0
+  - id: shadow
+    asset: char_snowman_dark
+    transform:
+      location: [1.62, 0.22, 0.0]
+      rotation_z: -8.0
+    animation:
+      clip: snowman_shadow_fume
+      params:
+        amount: 1.0
+        cycles: 2.0
+        phase: 0.0
+        wind: 1.35
+        direction: 1.0
+snowfall:
+  count: 170
+  seed: 11
+  area:
+    x: [-9.5, 7.8]
+    y: [-5.0, 4.4]
+    z: [0.5, 5.9]
+  wind: [3.0, 0.10, -0.55]
+  size: [0.014, 0.032]
+  near_count: 14
+  near_size: [0.032, 0.052]

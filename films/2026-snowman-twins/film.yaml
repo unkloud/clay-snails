@@ -1,0 +1,12 @@
+slug: 2026-snowman-twins
+title: "Snowman & Shadow"
+logline: "The cute marble-eyed clay snowman in a floppy red Santa hat and coral tartan-wool scarf and his dark doppelganger -- ashen grey, black draped scarf, black button eyes, frowning under a burnt-ember carrot -- stand side by side in the snowy glade while snow falls and a breeze tugs at both scarves and the red hat."
+fps: 24
+resolution: [1920, 1080]
+aspect: "16:9"
+look: snowy_breeze
+shots:
+  - id: s010_twins
+    title: "Cute Snowman and dark twin Shadow together in the snow"
+    duration_seconds: 4.0
+    file: shots/s010_twins/shot.yaml

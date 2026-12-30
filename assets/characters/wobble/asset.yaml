@@ -1,0 +1,7 @@
+id: char_wobble
+type: character
+collection: char_wobble
+root: char_wobble_Root
+character: wobble
+rig: rig.py
+description: "Wobble the silly clay penguin - pear-shaped charcoal body, white shirt panels with a thick black satin twill necktie sculpted into the body mesh, clean white face mask with mismatched googly eyes, real short penguin bill in bright orange-yellow (orange hooked upper mandible, brighter yellow-orange lower mandible, maroon mouth, coral tongue lolling out in a crooked smirk), akimbo black flipper paddles only (no hands, no mittens, no fingers) fused seamlessly into the body with voxel remesh + blended shoulder weights, oversized lime-green cotton-slipper-like shoes with plump clay uppers, rolled ankle collars and moss soles (no vents, no straps), a little teal fish clamped in the corner of his mouth and separate clay sunglasses (prop_sunglasses) worn on his glasses bone"

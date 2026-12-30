@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>粘土角色图鉴 · Clay Snails</title>
+<style>
+  :root {
+    --bg: #14110f;
+    --panel: #1d1916;
+    --panel-2: #24201c;
+    --line: #3a322c;
+    --text: #f2ebe3;
+    --muted: #a99f94;
+    --accent: #e8a87c;
+    --accent-2: #f4d35e;
+    --terry: #d98e63;
+    --pedro: #e0a458;
+    --snanta: #c9635b;
+    --wobble: #9bc53d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 600px at 50% -100px, #2a211a 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  header.top {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 24px 8px;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.6vw, 52px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .lede { color: var(--muted); max-width: 760px; margin: 0 0 24px; font-size: 16px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 18px;
+    min-width: 140px;
+  }
+  .stat b { display: block; font-size: 22px; color: var(--text); line-height: 1.2; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .banner {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #000;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.8);
+    cursor: zoom-in;
+  }
+  .banner img { display: block; width: 100%; height: auto; }
+  .banner .caption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 36px 22px 16px;
+    background: linear-gradient(transparent, rgba(0,0,0,.72));
+    font-size: 14px; color: #f6efe8;
+  }
+  nav.chips {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    max-width: 1180px; margin: 24px auto 0; padding: 0 24px;
+  }
+  nav.chips a {
+    border: 1px solid var(--line); background: var(--panel);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px;
+    color: var(--text); transition: .15s;
+  }
+  nav.chips a:hover { border-color: var(--accent); color: var(--accent); }
+  main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 80px; }
+  section.char {
+    margin-top: 56px;
+    background: linear-gradient(180deg, var(--panel) 0%, #1a1613 100%);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -36px rgba(0,0,0,.9);
+  }
+  .char-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px;
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .char-no {
+    font-size: 13px; font-weight: 700; letter-spacing: .12em;
+    color: var(--bg); background: var(--c, var(--accent));
+    padding: 3px 9px; border-radius: 8px;
+  }
+  .char-head h2 { margin: 0; font-size: clamp(24px, 3.2vw, 36px); }
+  .char-head .role { color: var(--muted); font-size: 14px; flex: 1 1 260px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .char-body { padding: 24px 28px 28px; }
+  .hero-wrap {
+    border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
+    background: #000; cursor: zoom-in;
+  }
+  .hero-wrap img { display: block; width: 100%; height: auto; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .facts li {
+    position: relative; padding-left: 18px; color: #ddd5cb; font-size: 14.5px;
+  }
+  .facts li::before {
+    content: ""; position: absolute; left: 0; top: .62em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--accent));
+  }
+  .facts b { color: var(--text); font-weight: 650; }
+  .note {
+    margin-top: 14px; padding: 12px 14px;
+    background: rgba(255,255,255,.03); border: 1px dashed var(--line);
+    border-radius: 12px; color: var(--muted); font-size: 13.5px;
+  }
+  .sheet {
+    margin-top: 20px; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line); background: #000; cursor: zoom-in;
+    position: relative;
+  }
+  .sheet img { display: block; width: 100%; height: auto; }
+  .sheet .label {
+    position: absolute; right: 14px; top: 12px;
+    background: rgba(15,12,10,.72); backdrop-filter: blur(6px);
+    padding: 4px 10px; border-radius: 8px; font-size: 12px; color: #f0e8de;
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
+  }
+  .meta {
+    flex: 1 1 150px; background: var(--panel-2); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .meta b { display: block; font-size: 16px; }
+  .meta span { font-size: 11.5px; color: var(--muted); letter-spacing: .02em; }
+  .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 640px) { .two-up { grid-template-columns: 1fr; } }
+  .two-up .hero-wrap { margin-top: 0; }
+  footer {
+    max-width: 1180px; margin: 0 auto; padding: 0 24px 60px;
+    color: var(--muted); font-size: 13px;
+  }
+  #lightbox {
+    position: fixed; inset: 0; z-index: 50; background: rgba(8,6,5,.94);
+    display: none; align-items: center; justify-content: center; padding: 28px;
+    cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.8);
+  }
+  #lightbox .hint {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    color: var(--muted); font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="eyebrow">Clay Snails · Character Lineup</div>
+  <h1>已经建模的角色，全员到齐</h1>
+  <p class="lede">
+    全部角色都由 Python 程序化生成：手捏粘土质感、材质、骨架和可复用资产一条龙，
+    没有手工摆放的场景文件依赖。下面按登场顺序展示 4 位角色与各自的四视图。
+  </p>
+  <div class="stats">
+    <div class="stat"><b>4</b><span>角色（全部带骨架）</span></div>
+    <div class="stat"><b>3</b><span>粘土蜗牛</span></div>
+    <div class="stat"><b>1</b><span>粘土企鹅</span></div>
+    <div class="stat"><b>407,916</b><span>角色网格顶点合计</span></div>
+    <div class="stat"><b>Blender 5.2.6 LTS</b><span>统一制作版本</span></div>
+  </div>
+  <div class="banner" data-zoom>
+    <img src="duo_hero.png" alt="Terry 与 Pedro 合影">
+    <div class="caption">Terry 与 Pedro —— 最早登场的两只粘土蜗牛（renders/duo_hero.png）</div>
+  </div>
+</header>
+
+<nav class="chips" aria-label="角色快速跳转">
+  <a href="#terry">01 · Terry</a>
+  <a href="#pedro">02 · Pedro</a>
+  <a href="#snanta">03 · Snanta</a>
+  <a href="#wobble">04 · Wobble</a>
+</nav>
+
+<main>
+
+  <!-- Terry -->
+  <section class="char" id="terry" style="--c: var(--terry)">
+    <div class="char-head">
+      <span class="char-no">01</span>
+      <h2>Terry</h2>
+      <div class="role">细长流线型奶油色蜗牛 · 赤陶色 2.15 圈螺旋壳</div>
+      <div class="tags">
+        <span class="tag">char_terry</span>
+        <span class="tag">蜗牛</span>
+        <span class="tag">95,696 顶点</span>
+      </div>
+    </div>
+    <div class="char-body">
+      <div class="grid">
+        <div class="hero-wrap" data-zoom><img src="terry_hero.png" alt="Terry 主视觉"></div>
+        <div>
+          <ul class="facts">
+            <li><b>身体</b>：细长流线型奶油色身体，尾巴收尖并略微上翘。</li>
+            <li><b>壳</b>：赤陶色（terracotta）扁圆厚壳，<b>2.15 圈</b>刻入式螺旋；顶部外圈有手捏收口的小缺口。</li>
+            <li><b>眼睛</b>：两根眼柄一前一后、一低一高，黑炭色粘土眼球位于壳的中段高度附近。</li>
+            <li><b>尺寸</b>：约 3.63 × 1.47 × 2.48 BU（≈ 36 × 15 × 25 cm）。</li>
+          </ul>
+          <div class="meta-row">
+            <div class="meta"><b>95,696</b><span>网格顶点</span></div>
+            <div class="meta"><b>6 网格 / 8 对象</b><span>含骨架 char_terry_rig</span></div>
+            <div class="meta"><b>char_terry</b><span>可复用资产集合</span></div>
+          </div>
+          <div class="note">首次登场：与 Pedro 成对出现在 <b>renders/duo_hero.png</b>；源文件 <b>Terry.blend</b>，资产 <b>build/assets/char_terry.blend</b>。</div>
+        </div>
+      </div>
+      <div class="sheet" data-zoom>
+        <span class="label">Terry · 四视图（正面 / 侧面 / 背面 / 四分之三）</span>
+        <img src="terry_sheet.png" alt="Terry 四视图">
+      </div>
+    </div>
+  </section>
+
+  <!-- Pedro -->
+  <section class="char" id="pedro" style="--c: var(--pedro)">
+    <div class="char-head">
+      <span class="char-no">02</span>
+      <h2>Pedro</h2>
+      <div class="role">更胖更凹凸的奶油色蜗牛 · 焦糖橙 1.5 圈粗螺旋壳</div>
+      <div class="tags">
+        <span class="tag">char_pedro</span>
+        <span class="tag">蜗牛</span>
+      </div>
+    </div>
+    <div class="char-body">
+      <div class="grid">
+        <div class="hero-wrap" data-zoom><img src="pedro_hero.png" alt="Pedro 主视觉"></div>
+        <div>
+          <ul class="facts">
+            <li><b>身体</b>：更胖、更凹凸的手捏身体——圆鼓鼓的尾叶、微收的腰、起伏的脚底；奶油色略浅。</li>
+            <li><b>壳</b>：焦糖橙（caramel）近圆形壳，只有 <b>1.5 圈</b>粗壮螺旋，中央是明显的<b>深凹坑</b>。</li>
+            <li><b>眼睛</b>：两根眼柄更短更粗，向两侧张得更开；炭灰色眼球更大、更雾面。</li>
+            <li><b>尺寸</b>：约 3.51 × 1.85 × 2.59 BU（≈ 35 × 18 × 26 cm）。</li>
+          </ul>
+          <div class="meta-row">
+            <div class="meta"><b>95,696</b><span>网格顶点</span></div>
+            <div class="meta"><b>6 网格 / 8 对象</b><span>含骨架 char_pedro_rig</span></div>
+            <div class="meta"><b>char_pedro</b><span>可复用资产集合</span></div>
+          </div>
+          <div class="note">首次登场：与 Terry 组队；源文件 <b>Pedro.blend</b>、<b>Terry_And_Pedro.blend</b>，资产 <b>build/assets/char_pedro.blend</b>。</div>
+        </div>
+      </div>
+      <div class="sheet" data-zoom>
+        <span class="label">Pedro · 四视图（正面 / 侧面 / 背面 / 四分之三）</span>
+        <img src="pedro_sheet.png" alt="Pedro 四视图">
+      </div>
+    </div>
+  </section>
+
+  <!-- Snanta -->
+  <section class="char" id="snanta" style="--c: var(--snanta)">
+    <div class="char-head">
+      <span class="char-no">03</span>
+      <h2>Snanta</h2>
+      <div class="role">戴歪圣诞帽的蜗牛 · 1.85 圈粗绳螺旋 · 独立模型 Snanta.blend</div>
+      <div class="tags">
+        <span class="tag">char_snanta</span>
+        <span class="tag">蜗牛</span>
+        <span class="tag">圣诞帽</span>
+      </div>
+    </div>
+    <div class="char-body">
+      <div class="grid">
+        <div class="hero-wrap" data-zoom><img src="snanta_hero.png" alt="Snanta 主视觉"></div>
+        <div>
+          <ul class="facts">
+            <li><b>身体</b>：低矮的长胶囊形奶油色粘土块，没有单独脖子；头尾圆润，表面有明显手捏起伏。</li>
+            <li><b>壳</b>：厚实的肉桂棕色圆盘，<b>1.85 圈</b>粗绳状凸起螺旋 + 深窄刻槽，正反两面都有真实几何螺旋（不是贴图）。</li>
+            <li><b>眼睛</b>：两根粗奶油色眼柄从头顶两侧向外、向前扇形伸出，末端是炭黑色粘土眼球；从正面看像两撇小胡子。</li>
+            <li><b>圣诞帽</b>：梨形红色帽身 + 粗卷白色帽檐 + 大号白色绒球；帽尖向角色左侧大幅弯折成钩状，正面看是标志性的歪帽轮廓。</li>
+            <li><b>尺寸</b>：约 2.82 × 2.30 × 3.56 BU（≈ 28 × 23 × 36 cm），是四只里最高的蜗牛。</li>
+          </ul>
+          <div class="meta-row">
+            <div class="meta"><b>90,292</b><span>网格顶点</span></div>
+            <div class="meta"><b>9 网格 / 11 对象</b><span>含骨架 char_snanta_rig</span></div>
+            <div class="meta"><b>5 种材质</b><span>奶油 / 肉桂 / 炭黑 / 圣诞红 / 雪白</span></div>
+          </div>
+          <div class="note">照着作者提供的 Snanta 手捏粘土照片制作；源文件 <b>Snanta.blend</b>，资产 <b>build/assets/char_snanta.blend</b>。</div>
+        </div>
+      </div>
+      <div class="sheet" data-zoom>
+        <span class="label">Snanta · 四视图（正面 / 侧面 / 背面 / 四分之三）</span>
+        <img src="snanta_sheet.png" alt="Snanta 四视图">
+      </div>
+    </div>
+  </section>
+
+  <!-- Wobble -->
+  <section class="char" id="wobble" style="--c: var(--wobble)">
+    <div class="char-head">
+      <span class="char-no">04</span>
+      <h2>Wobble</h2>
+      <div class="role">傻乎乎的粘土企鹅 · 领带浮雕 · 大小眼 · 亮橙短喙 · 青柠绿棉拖鞋</div>
+      <div class="tags">
+        <span class="tag">char_wobble</span>
+        <span class="tag">企鹅</span>
+        <span class="tag">25 根骨骼</span>
+        <span class="tag">penguin_akimbo</span>
+      </div>
+    </div>
+    <div class="char-body">
+      <div class="grid">
+        <div class="hero-wrap" data-zoom><img src="wobble_hero.png" alt="Wobble 主视觉"></div>
+        <div>
+          <ul class="facts">
+            <li><b>身体</b>：梨形炭黑色粘土身体（大肚腩 + 收腰 + 大脑袋）；白衬衫前两片鼓鼓的白色贴片，中间的<b>黑领带直接长在 Wobble_Body 网格上</b>，是带圆角厚度的浮雕，不是缝隙也不是单独物体。</li>
+            <li><b>脸</b>：干净的白色爱心形脸罩，<b>没有黑眼罩</b>；一大一小两只眼睛、一高一低两条黑眉、头顶三撮呆毛——手捏的“不太聪明但很自信”。</li>
+            <li><b>嘴</b>：按真实企鹅比例做的亮橙黄短喙，上喙带钩 + 更亮的黄橙下喙；歪嘴坏笑，珊瑚色舌头卷出喙尖，嘴角还卡着一条只露出脑袋和叉尾的小青鱼。</li>
+            <li><b>鳍肢和脚</b>：每侧一只连续纯黑鳍肢（无手掌 / 手套 / 手指），与躯干体素重网格融合成一整张连续粘土皮；白腿 + 夸张的<b>青柠绿棉拖鞋</b>（深苔绿鞋底、卷边鞋口）。</li>
+            <li><b>墨镜</b>：独立道具 <b>prop_sunglasses</b>，戴在 Wobble 自己的 <b>glasses</b> 骨骼上。</li>
+            <li><b>尺寸</b>：约 2.62 × 2.36 × 3.40 BU（≈ 26 × 24 × 34 cm），四款里最重——45 个网格、126,232 顶点。</li>
+          </ul>
+          <div class="meta-row">
+            <div class="meta"><b>126,232</b><span>网格顶点</span></div>
+            <div class="meta"><b>45 网格 / 47 对象</b><span>含 25 骨 char_wobble_rig</span></div>
+            <div class="meta"><b>骨架含 jaw / glasses</b><span>可碎嘴开合、墨镜弹跳</span></div>
+          </div>
+          <div class="note">照着作者提供的企鹅连体衣照片做成的粘土动画版；源文件 <b>Wobble.blend</b>，资产 <b>build/assets/char_wobble.blend</b>。</div>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div class="hero-wrap" data-zoom>
+          <img src="wobble_no_shades.png" alt="Wobble 摘掉墨镜">
+        </div>
+        <div class="hero-wrap" data-zoom>
+          <img src="wobble_sheet.png" alt="Wobble 四视图">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  资料来源：<code>clay-snails/README.md</code>、<code>clay-snails/build/assets/manifest.json</code>、<code>clay-snails/renders/</code>。
+  全部原创内容知识产权归作者 ew (Longmarch) 所有。1 BU = 10 cm。点击任意图片可放大查看。
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+  <img src="" alt="">
+  <div class="hint">点击任意处或按 Esc 关闭</div>
+</div>
+
+<script>
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => {
+      const img = el.querySelector('img');
+      if (!img) return;
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') lb.classList.remove('open');
+  });
+</script>
+</body>
+</html>

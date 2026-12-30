@@ -24,6 +24,7 @@ if HERE not in sys.path:
 
 import clay_studio as cs
 import yaml_lite
+import copyright_notice as cn
 
 
 def _load_module(path, module_name):
@@ -65,6 +66,9 @@ def build_set(cfg, cfg_dir, asset_id):
         cyc = cs.build_cyclorama(coll, mat, floor_r=shape['floor_radius'],
                                  cove_r=shape['cove_radius'], height=shape['height'])
         cyc.name = f'{asset_id}_Backdrop'
+    elif cfg['builder'] == 'snow_scene':
+        import snow_scene_studio as sss
+        return sss.build_set_asset(cfg, scene, coll=coll)
     else:
         raise SystemExit(f'Unknown set builder: {cfg["builder"]}')
     return {'collection': coll, 'root': None, 'armature': None}
@@ -72,11 +76,31 @@ def build_set(cfg, cfg_dir, asset_id):
 
 def build_character_asset(cfg, cfg_dir, asset_id):
     import build_scene as bs
+    import build_snanta as bsn
+    import build_wobble as bwb
+    import build_pip as bwp
+    import build_snowman as bws
     scene = bpy.context.scene
-    specs = {'terry': bs.TERRY, 'pedro': bs.PEDRO}
-    spec = specs[cfg['character']]
-    root, coll = bs.build_character(spec, scene, coll_name=cfg['collection'],
-                                    root_name=cfg['root'])
+    specs = {'terry': bs.TERRY, 'pedro': bs.PEDRO, 'snanta': bsn.SNANTA,
+             'wobble': bwb.WOBBLE, 'pip': bwp.PIP, 'snowman': bws.SNOWMAN,
+             'snowman_dark': bws.SNOWMAN_DARK}
+    character = cfg['character']
+    spec = specs[character]
+    if character == 'snanta':
+        root, coll = bsn.build_character(spec, scene, coll_name=cfg['collection'],
+                                         root_name=cfg['root'])
+    elif character == 'wobble':
+        root, coll = bwb.build_character(spec, scene, coll_name=cfg['collection'],
+                                         root_name=cfg['root'])
+    elif character == 'pip':
+        root, coll = bwp.build_character(spec, scene, coll_name=cfg['collection'],
+                                         root_name=cfg['root'])
+    elif character in ('snowman', 'snowman_dark'):
+        root, coll = bws.build_character(spec, scene, coll_name=cfg['collection'],
+                                         root_name=cfg['root'])
+    else:
+        root, coll = bs.build_character(spec, scene, coll_name=cfg['collection'],
+                                        root_name=cfg['root'])
     rig_path = os.path.join(cfg_dir, cfg['rig'])
     rig_mod = _load_module(rig_path, f'rig_{asset_id}')
     arm = rig_mod.build_rig(spec, coll, root, asset_id)
@@ -84,6 +108,12 @@ def build_character_asset(cfg, cfg_dir, asset_id):
 
 
 def build_prop_asset(cfg, cfg_dir, asset_id):
+    if cfg.get('builder') == 'sunglasses':
+        import sunglasses_studio as ssg
+        return ssg.build_prop_asset(cfg, bpy.context.scene)
+    if cfg.get('builder') == 'scarf':
+        import scarf_studio as scf
+        return scf.build_prop_asset(cfg, bpy.context.scene)
     import build_stockings as bst
     import stocking_studio as ss
     scene = bpy.context.scene
@@ -131,6 +161,14 @@ def build_one(entry, registry, assets_dir, build_dir, manifest):
     meshes = [o for o in coll.all_objects if o.type == 'MESH']
     total_verts = sum(len(o.data.vertices) for o in meshes)
     bounds = _scene_bounds(meshes)
+
+    # Copyright / IP metadata: scene properties + COPYRIGHT text block + every
+    # object (so the notice survives if a mesh is appended/linked on its own).
+    cn.stamp_scene(scene, asset_id)
+    cn.stamp_root(root, asset_id)
+    cn.stamp_collection(coll, asset_id)
+    scene['project'] = 'clay-snails'
+    scene['license_notice'] = 'See COPYRIGHT.md; commercial use requires prior written permission.'
 
     out_dir = os.path.join(ROOT, build_dir)
     os.makedirs(out_dir, exist_ok=True)

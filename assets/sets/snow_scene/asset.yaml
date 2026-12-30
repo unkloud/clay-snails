@@ -1,0 +1,5 @@
+id: set_snow_scene
+type: set
+collection: set_snow_scene
+builder: snow_scene
+description: "Simple hand-sculpted winter set - icy-blue cyclorama, snow-blanket heightfield flat around the actors, soft snow drifts and five clay spruce trees with thick snow caps; falling snow is added per shot by scripts/snow_fx.py"

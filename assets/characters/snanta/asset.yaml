@@ -1,0 +1,7 @@
+id: char_snanta
+type: character
+collection: char_snanta
+root: char_snanta_Root
+character: snanta
+rig: rig.py
+description: "Snanta the clay snail in a floppy Santa hat - pill-shaped cream body, fat cinnamon coil shell, wide forward-fanned eye stalks, red floppy hat with rolled white brim and big pom-pom"

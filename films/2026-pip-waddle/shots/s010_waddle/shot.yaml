@@ -1,0 +1,49 @@
+id: s010_waddle
+title: "Pip waddles in with planted feet"
+duration_seconds: 3.5
+fps: 24
+look: stopmotion_tabletop
+set: set_tabletop_xmas
+seed: 20261227
+poster_frame: 43
+camera:
+  lens: 55.0
+  location: [0.10, -9.60, 2.60]
+  end_location: [0.10, -9.10, 2.50]
+  target: [0.0, -0.25, 1.25]
+  end_target: [0.0, -0.25, 1.25]
+  focus: [0.0, -0.45, 1.30]
+  end_focus: [0.0, -0.45, 1.30]
+  dof: true
+  fstop: 8.0
+  sensor_width: 36.0
+  clip_start: 0.05
+  clip_end: 80.0
+actors:
+  - id: pip
+    asset: char_pip
+    transform:
+      location: [0.0, 0.0, 0.0]
+      rotation_z: 42.0
+    animation:
+      clip: pip_waddle_walk
+      params:
+        amount: 1.0
+        phase: 0.0
+        step_period: 0.55
+        travel: 2.6
+        blink_at: [0.24, 0.70]
+# Foot-locked wobbly steps solved per pose: no sliding, real lift-swing-plant.
+foot_lock:
+  actor: pip
+  step_period: 0.55
+  stance_frac: 1.25
+  leg_length: 0.408
+  ankle_z: 0.150
+  step_lift: 0.115
+  toe_up_deg: 22.0
+  max_drop: 0.120
+  contact_squash: 0.010
+  lateral: 0.310
+  stretch_min: 0.60
+  stretch_max: 1.12

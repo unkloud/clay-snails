@@ -1,0 +1,20 @@
+slug: 2026-pip-waddle
+title: "Pip's Wobbly Walk"
+logline: "The round little clay penguin Pip waddles across the table on his separate orange feet, sits down with his feet up, then bounces and cheers."
+fps: 24
+resolution: [1920, 1080]
+aspect: "16:9"
+look: stopmotion_tabletop
+shots:
+  - id: s010_waddle
+    title: "Pip waddles in with planted feet"
+    duration_seconds: 3.5
+    file: shots/s010_waddle/shot.yaml
+  - id: s020_sit
+    title: "Pip sits with his orange feet up"
+    duration_seconds: 3.0
+    file: shots/s020_sit/shot.yaml
+  - id: s030_cheer
+    title: "Pip chirps and cheers"
+    duration_seconds: 2.5
+    file: shots/s030_cheer/shot.yaml

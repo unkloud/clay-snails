@@ -1,0 +1,46 @@
+name: snowy_breeze
+description: "Cool winter daylight on a hand-sculpted snow blanket, soft blue sky fill, warm key, AgX, stop-motion cadence on twos"
+fps: 24
+pose_rate: 12
+exposure: -0.32
+view_transform: AgX
+view_look: AgX - Medium High Contrast
+world:
+  color: [0.24, 0.36, 0.55]
+  strength: 0.30
+camera_boil:
+  location: 0.003
+  rotation_deg: 0.028
+light_flicker: 0.009
+quality:
+  animatic:
+    resolution: [960, 540]
+    samples: 24
+  final:
+    resolution: [1920, 1080]
+    samples: 160
+lights:
+  - name: Light_Key
+    location: [-4.6, -6.4, 7.4]
+    target: [0.40, 0.0, 1.45]
+    energy: 1620.0
+    color: [1.0, 0.93, 0.84]
+    size: 6.4
+  - name: Light_FillSky
+    location: [6.4, -5.2, 4.6]
+    target: [0.55, 0.0, 1.30]
+    energy: 560.0
+    color: [0.64, 0.80, 1.0]
+    size: 7.0
+  - name: Light_Rim
+    location: [2.8, 6.2, 6.8]
+    target: [0.50, 0.25, 1.80]
+    energy: 1520.0
+    color: [0.74, 0.89, 1.0]
+    size: 5.0
+  - name: Light_TopSoft
+    location: [0.2, -0.8, 9.0]
+    target: [0.50, 0.2, 1.20]
+    energy: 400.0
+    color: [0.95, 0.98, 1.0]
+    size: 7.0

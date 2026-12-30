@@ -1,4 +1,4 @@
-"""Procedural armature rigs for the clay snails Terry and Pedro.
+"""Procedural armature rigs for the clay snails Terry, Pedro and Snanta.
 
 Bones (same names for every snail so animation clips stay reusable):
   body_rear -> body_mid -> body_head          horizontal spine along +X
@@ -155,6 +155,79 @@ def build_snail_rig(spec, coll, root, asset_id):
     for obj_name in (f'{name}_Body', f'{name}_Shell', f'{name}_EyeStalk_L',
                      f'{name}_EyeStalk_R', f'{name}_EyeBall_L', f'{name}_EyeBall_R'):
         obj = bpy.data.objects[obj_name]
+        mod = obj.modifiers.new('Armature', 'ARMATURE')
+        mod.object = arm
+        mod.use_vertex_groups = True
+    return arm
+
+
+def build_snanta_rig(spec, coll, root, asset_id):
+    """Snanta rig: the shared snail rig plus a four-bone floppy Santa hat.
+
+    Terry/Pedro bone names are untouched, so every existing animation clip
+    still works on Snanta.  Extra hat bones (all under `shell`):
+      hat_base -> hat_tip            red cone (bend / follow-through)
+      hat_brim                       rolled white brim (child of hat_base)
+      pom                            white pom-pom (child of hat_tip)
+    """
+    arm = build_snail_rig(spec, coll, root, asset_id)
+    name = spec['name']
+    spine = spec['hat']['spine']
+    brim = spec['hat']['brim']
+
+    arm_data = arm.data
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    bpy.context.view_layer.objects.active = arm
+    arm.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    eb = arm_data.edit_bones
+
+    def add_bone(bname, head, tail, parent=None, connect=False):
+        b = eb.new(bname)
+        b.head = Vector(head)
+        b.tail = Vector(tail)
+        b.roll = 0.0
+        if parent is not None:
+            b.parent = eb[parent]
+            b.use_connect = connect
+        return b
+
+    base_head = Vector(spine[0][:3])
+    mid_pt = Vector(spine[3][:3])
+    tip_pt = Vector(spine[-1][:3])
+    pom_c = Vector(spec['pom']['center'])
+    brim_c = Vector(brim['center'])
+    add_bone('hat_base', base_head, mid_pt, 'shell', False)
+    add_bone('hat_tip', mid_pt, tip_pt, 'hat_base', True)
+    add_bone('hat_brim', brim_c, brim_c + Vector((0.0, 0.0, 0.24)), 'hat_base', False)
+    add_bone('pom', pom_c, pom_c + Vector((0.0, 0.0, 0.32)), 'hat_tip', False)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    arm['rig_type'] = 'snail_hat'
+    arm['asset_id'] = asset_id
+    arm['character'] = name
+
+    # ---- red cone: blend along the `hat_t` attribute written by the builder
+    cone = bpy.data.objects[f'{name}_Hat']
+    attr = cone.data.attributes.get('hat_t')
+    pairs_base, pairs_tip = [], []
+    for v in cone.data.vertices:
+        t = attr.data[v.index].value if attr is not None else 0.5
+        w_tip = round(_smoothstep(0.54, 0.84, t), 2)
+        w_base = round(1.0 - w_tip, 2)
+        if w_base > 0:
+            pairs_base.append((v.index, w_base))
+        if w_tip > 0:
+            pairs_tip.append((v.index, w_tip))
+    _assign_groups(cone, {'hat_base': pairs_base, 'hat_tip': pairs_tip})
+
+    # ---- brim and pom-pom are rigid to their own bones ----------------------
+    brim_obj = bpy.data.objects[f'{name}_HatBrim']
+    _assign_groups(brim_obj, {'hat_brim': [(v.index, 1.0) for v in brim_obj.data.vertices]})
+    pom_obj = bpy.data.objects[f'{name}_HatPom']
+    _assign_groups(pom_obj, {'pom': [(v.index, 1.0) for v in pom_obj.data.vertices]})
+
+    for obj in (cone, brim_obj, pom_obj):
         mod = obj.modifiers.new('Armature', 'ARMATURE')
         mod.object = arm
         mod.use_vertex_groups = True

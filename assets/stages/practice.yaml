@@ -1,0 +1,41 @@
+# Practice stage: an empty clay-snails shot to animate by hand or with AI.
+# Layout, look and camera match films/2026-xmas-morning/shots/s010_peek, but
+# there are no baked clips: all animation is left for the animator.
+id: practice
+title: "Terry & Pedro practice stage"
+look: stopmotion_tabletop
+fps: 24
+duration_seconds: 3.0
+frame_step: 2          # 一拍二：timeline / playback jumps 2 frames (12 poses per second)
+set: set_tabletop_xmas
+camera:
+  lens: 55.0
+  location: [0.42, -16.1, 4.72]
+  target: [0.0, 0.25, 1.74]
+  focus: [0.0, -0.7, 1.45]
+  dof: true
+  fstop: 8.0
+  sensor_width: 36.0
+  clip_start: 0.05
+  clip_end: 80.0
+actors:
+  - id: plaid
+    asset: prop_stocking_plaid
+    transform:
+      location: [-4.05, 1.10, 0.0]
+      rotation_z: -6.0
+  - id: pink
+    asset: prop_stocking_pink
+    transform:
+      location: [4.05, 1.05, 0.0]
+      rotation_z: 6.0
+  - id: terry
+    asset: char_terry
+    transform:
+      location: [-1.95, -1.30, 0.0]
+      rotation_z: 7.0
+  - id: pedro
+    asset: char_pedro
+    transform:
+      location: [1.95, -1.30, 0.0]
+      rotation_z: -5.0

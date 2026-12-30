@@ -1,0 +1,12 @@
+slug: 2026-snowman-breeze
+title: "Snowman in the Snowy Breeze"
+logline: "A clay snowman in a floppy red Santa hat sways in a gusty breeze in a simple snowy glade while his independent coral tartan-wool scarf lifts, ripples and falls back to hang -- and the separate plaid prop_scarf flutters on the snow beside him."
+fps: 24
+resolution: [1920, 1080]
+aspect: "16:9"
+look: snowy_breeze
+shots:
+  - id: s010_breeze
+    title: "Snowman in the snowy breeze + independent scarf prop"
+    duration_seconds: 4.0
+    file: shots/s010_breeze/shot.yaml

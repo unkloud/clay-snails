@@ -1,12 +1,22 @@
 __pycache__/
 *.pyc
-*.blend
 *.blend1
 dist/
-build/
+# Build intermediates stay out of git, but the generated .blend models do not:
+# everything under build/ is ignored except build/assets/*.blend and build/shots/*/*.blend.
+build/*
+!build/assets/
+build/assets/*
+!build/assets/*.blend
+!build/shots/
+build/shots/*
+!build/shots/*/
+build/shots/*/*
+!build/shots/*/*.blend
 renders/_test_*.png
 renders/stockings_*_front.png
 renders/stockings_*_threequarter.png
 renders/stockings_*_top.png
 renders/stockings_*_side.png
 stockings_specs.json
+practice_frames/

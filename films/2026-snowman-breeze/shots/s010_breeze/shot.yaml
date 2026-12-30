@@ -1,0 +1,61 @@
+id: s010_breeze
+title: "Snowman in the snowy breeze + independent plaid scarf prop"
+duration_seconds: 4.0
+fps: 24
+look: snowy_breeze
+set: set_snow_scene
+seed: 20261229
+poster_frame: 17
+camera:
+  lens: 55.0
+  location: [0.60, -11.90, 4.05]
+  end_location: [0.56, -11.25, 3.92]
+  target: [0.55, -0.15, 1.86]
+  end_target: [0.55, -0.15, 1.84]
+  focus: [0.28, -0.50, 1.65]
+  end_focus: [0.28, -0.50, 1.65]
+  dof: true
+  fstop: 7.1
+  sensor_width: 36.0
+  clip_start: 0.05
+  clip_end: 80.0
+actors:
+  - id: snowman
+    asset: char_snowman
+    transform:
+      location: [-1.25, 0.25, 0.0]
+      rotation_z: 10.0
+    animation:
+      clip: snowman_breeze
+      params:
+        amount: 1.0
+        cycles: 2.0
+        phase: 0.0
+        wind: 1.18
+        direction: 1.0
+  - id: scarf_prop
+    asset: prop_scarf
+    transform:
+      location: [2.35, -0.15, 0.012]
+      rotation_z: -16.0
+    animation:
+      clip: scarf_wind
+      params:
+        amount: 1.0
+        cycles: 2.0
+        phase: 0.10
+        direction: 1.0
+        lift: 1.0
+        lag: 1.0
+# Simple falling snow: tiny white clay flakes drifting left -> right with the wind.
+snowfall:
+  count: 170
+  seed: 7
+  area:
+    x: [-9.5, 7.8]
+    y: [-5.0, 4.4]
+    z: [0.5, 5.9]
+  wind: [3.0, 0.10, -0.55]
+  size: [0.014, 0.032]
+  near_count: 14
+  near_size: [0.032, 0.052]

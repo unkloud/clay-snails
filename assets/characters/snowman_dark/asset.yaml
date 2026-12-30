@@ -1,0 +1,7 @@
+id: char_snowman_dark
+type: character
+collection: char_snowman_dark
+root: char_snowman_dark_Root
+character: snowman_dark
+rig: rig.py
+description: "Shadow - the cute snowman's dark doppelganger: same hand-rolled snowball body and carrot silhouette in ashen grey clay, two black sewing buttons as eyes (real punched holes + bone-coloured X stitches, inner edges tilted down), black draped scarf slouched lower on the shoulders (5-bone long front tail + 4-bone side/back tail), burnt-ember carrot nose and a charcoal downturned mouth with drooping corners so he reads angry"

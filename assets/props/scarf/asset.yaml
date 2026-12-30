@@ -1,0 +1,7 @@
+id: prop_scarf
+type: prop
+collection: prop_scarf
+root: prop_scarf_Root
+prefix: Scarf
+builder: scarf
+description: "Independent thin draped coral tartan-wool scarf prop (Clay_Scarf_Plaid_Coral procedural plaid with 26-rib twill weave and fuzzy sheen, driven by plaid_u / plaid_v attributes) with its own wind rig (prop_scarf_rig, 10 bones: scarf / scarf_tail_01..05 / scarf_end_01..04) - superellipse wrap, soft outer drape, 5-bone long tail and 4-bone side/back tail resting on z = 0; same bone names as the worn copy in char_snowman, ready for the scarf_wind flutter clip"

@@ -1,0 +1,12 @@
+slug: 2026-wobble-rant
+title: "Wobble's Spiral Rant"
+logline: "Wobble the clay penguin waddles across the table, spitting comic swear glyphs that orbit his head once and fly out along the helix normal."
+fps: 24
+resolution: [1920, 1080]
+aspect: "16:9"
+look: stopmotion_tabletop
+shots:
+  - id: s010_spiral_swears
+    title: "Wobble waddles and spits a spiral of #@!%&*"
+    duration_seconds: 5.0
+    file: shots/s010_spiral_swears/shot.yaml

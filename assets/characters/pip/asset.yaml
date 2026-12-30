@@ -1,0 +1,7 @@
+id: char_pip
+type: character
+collection: char_pip
+root: char_pip_Root
+character: pip
+rig: rig.py
+description: "Pip the round little clay penguin - charcoal-black head flowing seamlessly into a plump belly, white face mask and belly slab, eggshell-white clay eyeballs with oversized dark espresso irises and white glints, short blunt orange beak, two slim black flippers voxel-fused into the body with smooth shoulder weights, tiny tail nub, and separately modelled plump orange three-toe webbed feet on independent leg/foot bones for sitting, standing and foot-locked wobbly walking"

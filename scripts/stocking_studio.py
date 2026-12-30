@@ -7,7 +7,7 @@ Both are real hollow shells -- a watertight, open-mouthed clay wall with a
 rolled lip -- so small gifts can sit inside.  Decorations are pressed-on clay
 appliques, glassy rhinestone beads and raised white "folded corner" patches.
 
-Pure Blender Python (tested with Blender 4.5 LTS, no numpy dependency).
+Pure Blender Python (tested with Blender 5.2 LTS and 4.5 LTS, no numpy dependency).
 """
 import math
 import bpy

@@ -1,0 +1,7 @@
+id: char_snowman
+type: character
+collection: char_snowman
+root: char_snowman_Root
+character: snowman
+rig: rig.py
+description: "Snowman - hand-rolled white clay snowman from the author's clay figurine photos: plump softly flattened snowball body, round snowball head, vivid orange carrot nose, two existing flat obsidian-glass marble eyes half sunk into the face (glossy smoked black domes, no rims, no thread), a separate floppy red Santa hat (Snowman_Hat pear-shaped cone with one hand-pinched fold + Snowman_HatBrim rolled white ring + Snowman_HatPom big white pom-pom, driven by hat / hat_pom bones), and a separate coral tartan-wool scarf (Clay_Scarf_Plaid_Coral procedural plaid with twill weave and fuzzy sheen; wrap + outer drape + 5-bone long front tail hanging to z~0.36 + 4-bone side/back tail) on its own scarf bones"

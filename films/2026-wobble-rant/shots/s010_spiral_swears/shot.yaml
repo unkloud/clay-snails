@@ -1,0 +1,72 @@
+id: s010_spiral_swears
+title: "Wobble waddles and spits a spiral of #@!%&*"
+duration_seconds: 5.0
+fps: 24
+look: stopmotion_tabletop
+set: set_tabletop_xmas
+seed: 20261226
+poster_frame: 79
+camera:
+  lens: 55.0
+  location: [0.10, -13.6, 3.50]
+  end_location: [0.10, -12.9, 3.40]
+  target: [0.0, -0.30, 2.35]
+  end_target: [0.0, -0.30, 2.35]
+  focus: [0.0, -0.60, 2.45]
+  end_focus: [0.0, -0.60, 2.45]
+  dof: true
+  fstop: 8.0
+  sensor_width: 36.0
+  clip_start: 0.05
+  clip_end: 80.0
+actors:
+  - id: wobble
+    asset: char_wobble
+    transform:
+      location: [0.0, 0.0, 0.0]
+      rotation_z: 42.0
+    animation:
+      clip: penguin_waddle_walk
+      params:
+        amount: 1.0
+        phase: 0.0
+        step_period: 0.625
+        travel: 3.6
+        fish_flop: 1.0
+        blink_at: [0.22, 0.58, 0.86]
+# Planted-foot walk solved per pose: stance feet stay locked in world space,
+# swing feet lift and arc forward, hips drop/bob to keep legs reachable.
+foot_lock:
+  actor: wobble
+  step_period: 0.625
+  stance_frac: 1.25
+  leg_length: 0.360
+  ankle_z: 0.260
+  step_lift: 0.200
+  toe_up_deg: 24.0
+  max_drop: 0.200
+  contact_squash: 0.012
+  lateral: 0.300
+  stretch_min: 0.55
+  stretch_max: 1.15
+# Comic censored-swear glyphs: mouth -> one wobbly helix turn around the head
+# -> fly out along the helix's outward normal at the release angle.
+glyphs:
+  actor: wobble
+  chars: ['#', '@', '!', '%', '&', '*', '#', '!']
+  colors: ['#F0563A', '#F6B83D', '#7BD3A8', '#5FA8E8', '#F06FA0', '#F58C32', '#B98BE8', '#E85A5A']
+  emit_times: [0.50, 0.92, 1.34, 1.76, 2.18, 2.60, 3.02, 3.44]
+  size: 0.82
+  burst: 0.14
+  orbit: 0.86
+  eject: 0.52
+  radius_start: 1.06
+  radius_end: 1.18
+  axis_tilt_deg: 38.0
+  orbit_pitch: 0.90
+  start_angle_deg: -35.0
+  angle_step_deg: 14.0
+  lift_axis: 0.80
+  eject_speed: 7.5
+  eject_accel: 18.0
+  wobble_amount: 1.0

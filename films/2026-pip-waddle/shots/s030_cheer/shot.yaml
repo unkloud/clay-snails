@@ -1,0 +1,30 @@
+id: s030_cheer
+title: "Pip chirps and cheers"
+duration_seconds: 2.5
+fps: 24
+look: stopmotion_tabletop
+set: set_tabletop_xmas
+seed: 20261229
+poster_frame: 37
+camera:
+  lens: 55.0
+  location: [-2.10, -9.00, 2.60]
+  target: [0.0, -0.25, 1.25]
+  focus: [0.0, -0.45, 1.25]
+  dof: true
+  fstop: 8.0
+  sensor_width: 36.0
+  clip_start: 0.05
+  clip_end: 80.0
+actors:
+  - id: pip
+    asset: char_pip
+    transform:
+      location: [0.0, 0.0, 0.0]
+      rotation_z: -12.0
+    animation:
+      clip: pip_cheer
+      params:
+        amount: 1.0
+        bounce_rate: 1.4
+        blink_at: [0.42, 0.86]

@@ -9,7 +9,7 @@ if HERE not in sys.path:
 
 from make_sheets import make_sheet
 
-FOOTER = ('Hollow clay stocking  ·  Blender 4.5 LTS  ·  Cycles  ·  '
+FOOTER = ('Hollow clay stocking  ·  Blender 5.2 LTS  ·  Cycles  ·  '
           'open mouth, real inner cavity  ·  renders 1200 × 960')
 
 

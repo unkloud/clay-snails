@@ -1,0 +1,7 @@
+id: prop_sunglasses
+type: prop
+collection: prop_sunglasses
+root: prop_sunglasses_Root
+prefix: Sunglasses
+builder: sunglasses
+description: "Thick black clay wayfarer sunglasses with glossy ink-blue lenses - independent wearable prop sized for Wobble (temples curve back for display; wear transform metadata stored on the root)"

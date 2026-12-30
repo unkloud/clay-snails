@@ -13,12 +13,36 @@ assets:
   - id: set_tabletop_xmas
     type: set
     source: sets/tabletop_xmas/asset.yaml
+  - id: set_snow_scene
+    type: set
+    source: sets/snow_scene/asset.yaml
   - id: char_terry
     type: character
     source: characters/terry/asset.yaml
   - id: char_pedro
     type: character
     source: characters/pedro/asset.yaml
+  - id: char_snanta
+    type: character
+    source: characters/snanta/asset.yaml
+  - id: char_wobble
+    type: character
+    source: characters/wobble/asset.yaml
+  - id: char_pip
+    type: character
+    source: characters/pip/asset.yaml
+  - id: char_snowman
+    type: character
+    source: characters/snowman/asset.yaml
+  - id: char_snowman_dark
+    type: character
+    source: characters/snowman_dark/asset.yaml
+  - id: prop_sunglasses
+    type: prop
+    source: props/sunglasses/asset.yaml
+  - id: prop_scarf
+    type: prop
+    source: props/scarf/asset.yaml
   - id: prop_stocking_plaid
     type: prop
     source: props/stocking_plaid/asset.yaml
