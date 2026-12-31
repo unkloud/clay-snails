@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Compose the 12-frame contact sheet for "Coda's Lemon Waltz".
 
-Reads the final on-twos frames from build/octopus_piano/final/frames/ and
+Reads the final on-twos frames from build/squid_piano/final/frames/ and
 writes exports/2026-coda-piano/coda_piano_sheet.png.  Run after
-`build_octopus_piano.py --mode final` (or the chunked `--range` render).
+`build_squid_piano.py --mode final` (or the chunked `--range` render).
 
 Usage (from clay-snails/):
   python3 scripts/make_piano_sheet.py
@@ -12,7 +12,7 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FRAMES = os.path.join(ROOT, 'build', 'octopus_piano', 'final', 'frames')
+FRAMES = os.path.join(ROOT, 'build', 'squid_piano', 'final', 'frames')
 EXPORTS = os.path.join(ROOT, 'exports', '2026-coda-piano')
 
 FONT_SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
@@ -36,12 +36,12 @@ FOOT_H = 64
 CELLS = [
     (1,   'BAR 1 · G · BASS G4 + MELODY B5'),
     (13,  'BAR 1 BEAT 2 · B4 + D5 DYAD · B5 -> A5'),
-    (25,  'BAR 1 BEAT 3 · G4 + E5 · A5'),
+    (25,  'BAR 1 BEAT 3 · B4 + D5 DYAD · G5'),
     (61,  'BAR 2 · Em · G5 -> F#5 -> G5'),
     (97,  'BAR 3 · C · A5 -> G5 -> A5'),
     (145, 'BAR 5 · G · BASS G4 + MELODY B5'),
     (193, 'BAR 6 · C · G5 -> A5 -> B5'),
-    (253, 'BAR 8 · FINAL G CHORD · G5 HELD'),
+    (253, 'BAR 8 · G · BASS G4 + HELD G5'),
     (265, 'BAR 8 · CHORD RINGS UNDER HELD G5'),
     (289, 'OUTRO · ARMS CHEER · FINAL CHORD RINGS'),
     (301, 'OUTRO BEAT 2 · HIGH B5 "DING" TWINKLE'),
@@ -67,16 +67,16 @@ def main():
     title = "CODA'S LEMON WALTZ"
     d.text((MARGIN_X, 12), title, font=f_title, fill=INK)
     tw = d.textlength(title, font=f_title)
-    d.text((MARGIN_X + tw + 22, 28), 'the clay octopus plays a toy upright piano',
+    d.text((MARGIN_X + tw + 22, 28), 'the clay squid plays a toy upright piano',
            font=ImageFont.truetype(FONT_SERIF, 28), fill=ACCENT)
     d.text((MARGIN_X + 2, 66),
-           'Octopus_Piano.blend  ·  13.5 s @ 24 fps on twos (162 poses)  ·  '
+           'Squid_Piano.blend  ·  13.5 s @ 24 fps on twos (162 poses)  ·  '
            'original 8-bar waltz in G major + 3-beat outro  ·  120 bpm 3/4',
            font=f_sub, fill=MUTED)
 
     for i, line in enumerate((
             '62 notes · 4 playing arms (08 bass, 01/02 chords, 03 melody)',
-            '14 white + 10 black hinged keys (C4-B5) · metronome · AAC 48 kHz')):
+            '10 appendages: 8 arms + 2 feeding tentacles · 24 hinged keys · AAC 48 kHz')):
         lw = d.textlength(line, font=f_meta)
         d.text((W - MARGIN_X - lw, 22 + i * 24), line, font=f_meta, fill=MUTED)
 
@@ -98,8 +98,8 @@ def main():
 
     d.rectangle((MARGIN_X, H - FOOT_H + 2, W - MARGIN_X, H - FOOT_H + 3), fill=(34, 62, 66))
     d.text((MARGIN_X, H - FOOT_H + 24),
-           'Coda + clay toy upright + floating clay notes  ·  Octopus_Piano.blend  ·  '
-           'scripts/build_octopus_piano.py  ·  Blender 5.2 LTS  ·  Cycles  ·  Khronos PBR Neutral  ·  '
+           'Coda the clay squid + clay toy upright + floating clay notes  ·  Squid_Piano.blend  ·  '
+           'scripts/build_squid_piano.py  ·  Blender 5.2 LTS  ·  Cycles  ·  Khronos PBR Neutral  ·  '
            '© 2026 ew (Longmarch)  ·  non-commercial use only',
            font=f_foot, fill=MUTED)
 

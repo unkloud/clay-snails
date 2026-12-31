@@ -1,7 +1,7 @@
-"""Compose the finished renders into one contact sheet -> renders/octopus_sheet.png.
+"""Compose the finished squid renders into one contact sheet -> renders/squid_sheet.png.
 
 Usage (from clay-snails/):
-  python3 scripts/make_octopus_sheet.py
+  python3 scripts/make_squid_sheet.py
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -102,12 +102,14 @@ def main():
     y0 = TOP
     d.text((M, y0 - 8), "Coda", font=title_f, fill=INK)
     coda_w = d.textlength("Coda", font=title_f)
-    d.text((M + coda_w + 20, y0 + 2), "the clay octopus", font=font(FONT_SERIF, 34), fill=ACCENT)
-    d.text((M + 2, y0 + 55), "Hand-sculpted lemon polymer clay  ·  soft tapered arms  ·  eight separately modelled piano-ready tentacles",
+    d.text((M + coda_w + 20, y0 + 2), "the clay squid", font=font(FONT_SERIF, 34), fill=ACCENT)
+    d.text((M + 2, y0 + 55),
+           "Hand-sculpted butter-yellow polymer clay  ·  10 appendages: 8 arms + 2 feeding tentacles  ·  "
+           "paired mantle fins, funnel, collar, beak & chromatophores",
            font=sub_f, fill=MUTED)
 
-    line1 = "8 independent tentacle objects"
-    line2 = "2-row → 1-row sucker run  ·  227 cups total"
+    line1 = "10 independent appendages: 8 arms + 2 feeding tentacles"
+    line2 = "8 arms: 2→1 sucker rows  ·  clubs: 4 rows  ·  391 cups total"
     for i, line in enumerate((line1, line2)):
         w = d.textlength(line, font=meta_f)
         d.text((W - M - w, y0 + 12 + i * 27), line, font=meta_f, fill=MUTED)
@@ -119,20 +121,20 @@ def main():
 
     # ---------------- hero + right column ----------------
     y1 = TOP + HEADER_H
-    hero = rounded(load("octopus_hero.png"), 22)
+    hero = rounded(load("squid_hero.png"), 22)
     sheet.paste(hero, (M, y1), hero)
 
     x_side = M + HERO_W + GAP
     tile_h = (COL_H - GAP) // 2
-    top_side = rounded(load_cover("octopus_closeup.png", (SIDE_W, tile_h)), 22)
-    bot_side = rounded(load_cover("octopus_suckers.png", (SIDE_W, tile_h)), 22)
+    top_side = rounded(load_cover("squid_closeup.png", (SIDE_W, tile_h)), 22)
+    bot_side = rounded(load_cover("squid_suckers.png", (SIDE_W, tile_h)), 22)
     sheet.paste(top_side, (x_side, y1), top_side)
     sheet.paste(bot_side, (x_side, y1 + tile_h + GAP), bot_side)
 
     tag_f = font(FONT_SANS_BOLD, 15)
     for label, (x, y) in (
-        ("TENTACLE DETAIL", (x_side + 18, y1 + tile_h - 38)),
-        ("SUCKER MACRO", (x_side + 18, y1 + tile_h + GAP + tile_h - 38)),
+        ("HEAD, FUNNEL & ARMS", (x_side + 18, y1 + tile_h - 38)),
+        ("TENTACULAR CLUB MACRO", (x_side + 18, y1 + tile_h + GAP + tile_h - 38)),
     ):
         tw = d.textlength(label, font=tag_f)
         pad = 12
@@ -142,11 +144,11 @@ def main():
     # ---------------- turnaround row ----------------
     y2 = y1 + COL_H + 30
     row2 = [
-        ("FACE & THUMBPRINTS", "octopus_face.png"),
-        ("TOP", "octopus_top.png"),
-        ("FRONT", "octopus_front.png"),
-        ("SIDE", "octopus_side.png"),
-        ("BACK", "octopus_back.png"),
+        ("FACE · EYES · BEAK", "squid_face.png"),
+        ("TOP · 8 ARMS + 2 TENTACLES", "squid_top.png"),
+        ("FRONT", "squid_front.png"),
+        ("SIDE", "squid_side.png"),
+        ("BACK", "squid_back.png"),
     ]
     cap_f = font(FONT_SANS_BOLD, 16)
     for i, (label, fname) in enumerate(row2):
@@ -165,14 +167,14 @@ def main():
     yf = H - 50
     d.rectangle((M, yf - 16, W - M, yf - 15), fill=(34, 62, 66))
     foot_f = font(FONT_SANS, 17)
-    d.text((M, yf), "Octopus.blend  ·  scripts/build_octopus.py  ·  Cycles / Khronos PBR Neutral  ·  clay-snails",
+    d.text((M, yf), "Squid.blend  ·  scripts/build_squid.py  ·  Cycles / Khronos PBR Neutral  ·  clay-snails",
            font=foot_f, fill=MUTED)
-    rt = "REBUILD:  ../blender/bin/blender -b -P scripts/build_octopus.py -- --render all"
+    rt = "REBUILD:  ../blender/bin/blender -b -P scripts/build_squid.py -- --render all"
     mono_f = font("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 15)
     rw = d.textlength(rt, font=mono_f)
     d.text((W - M - rw, yf + 2), rt, font=mono_f, fill=MUTED)
 
-    out = os.path.join(RENDERS, "octopus_sheet.png")
+    out = os.path.join(RENDERS, "squid_sheet.png")
     sheet.save(out, optimize=True)
     print("wrote", out, sheet.size)
 

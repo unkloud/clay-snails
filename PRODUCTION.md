@@ -297,9 +297,10 @@ body → scarf                          围巾环（独立小道具的根，挂�
 
 ## 独立 Demo `2026-coda-piano`（Coda 弹钢琴《Coda's Lemon Waltz》）
 
-- 不走 `build_shot.py` 的资产链接流水线，而是专用的单脚本流水线（Coda 没有骨架，演奏靠形态键）：`scripts/build_octopus_piano.py` 一步搭景、做动画、保存 `.blend`、渲染与 VSE 编码；`scripts/coda_piano_score.py` 是画面与音轨共用的唯一时间源（62 个音符事件 + 各演奏臂形态键权重）；`scripts/make_piano_music.py` 离线合成钢琴音轨；`scripts/make_piano_sheet.py` 用成片帧合成 12 帧联系表。
+- 物种更正：Coda 是**鱿鱼（squid）**，不是章鱼；10 条附肢 = 8 条腕 + 2 条触腕。生理结构调研与建模映射见 `docs/squid-anatomy.md`。
+- 不走 `build_shot.py` 的资产链接流水线，而是专用的单脚本流水线（Coda 没有骨架，演奏靠形态键）：`scripts/build_squid_piano.py` 一步搭景、做动画、保存 `Squid_Piano.blend`、渲染与 VSE 编码；`scripts/coda_piano_score.py` 是画面与音轨共用的唯一时间源（62 个音符事件 + 各演奏腕形态键权重）；`scripts/make_piano_music.py` 离线合成钢琴音轨；`scripts/make_piano_sheet.py` 用成片帧合成 12 帧联系表。
 - 规格：13.5 s（324 帧 @ 24 fps，一拍二 162 个 pose），1920×1080，Cycles 48 spp + OIDN（Khronos PBR Neutral，曝光 +0.42）；8 小节 G 大调 3/4 玩具钢琴华尔兹（120 bpm）+ 3 拍尾声；所有关键帧 CONSTANT 插值。
-- 演员与布景：Coda 坐在 `CODA_POS = (0.28, 0.68, 0.50)`，四只演奏臂 08（低音）/ 01（和弦低音）/ 02（和弦高音）/ 03（旋律）用绝对姿态形态键（每键 `<key>_up` / `<key>_down`）按总谱落键，表演臂 04–07 用 `sway_out` / `sway_in` / `cheer` / `tuck` 挥摆；`Octopus_Root` 全程不动（手指不离开琴键），身体 / 眼 / 高光 / 腮红作为一组绕根底座做每拍点头与每小节摇摆，尾声整组上抬后仰「ta-da」；手捏樱桃红玩具立式钢琴（C4–B5，14 白键 + 10 黑键，CODA 名牌，节拍器，圆凳）；19 个漂浮粘土音符按乐句弹出；相机 52.5 mm 缓慢推近 + boil，五盏面光 flicker。
-- 声画同步：`coda_piano_score.py` 的音符时间同时驱动琴键旋转、触手形态键与音轨 MIDI 化合成（48 kHz 16-bit 立体声 WAV，13.5 s），编码时 WAV 从第 1 帧对齐。
-- 产物：`Octopus_Piano.blend`、`exports/2026-coda-piano/coda_piano_waltz.mp4`（H.264 + AAC 192 kbps）、`coda_piano_waltz.wav`、`coda_piano_poster.png`、`coda_piano_sheet.png`、`renders/coda_piano_poster.png`。
-- 重建：只重建 `.blend` 约 4 秒；`--mode final` 一次渲染 + 编码约 21 分钟，也可 `--mode final --range 0:40 / 41:81 / 82:121 / 122:161` 分四段只渲帧（奇数帧渲染、偶数帧复制），再 `--mode encode` 只做 VSE 编码；海报 `--mode poster --pose 132` 约 15 秒。完整命令见 README「重新生成」。
+- 演员与布景：Coda 坐在 `CODA_POS = (0.28, 0.68, 0.50)`，四只演奏腕 08（低音）/ 01（和弦低音）/ 02（和弦高音）/ 03（旋律）用绝对姿态形态键（每键 `<key>_up` / `<key>_down`）按总谱落键，表演腕 04–07 与两条长触腕 09 / 10 用 `sway_out` / `sway_in` / `cheer` / `tuck` 挥摆（共 50 个形态键）；`Squid_Root` 全程不动（演奏手不离开琴键），身体 / 眼 / 高光 / 腮红作为一组绕根底座做每拍点头与每小节摇摆（鳍、衣领、漏斗、喙挂在 `Squid_Body` 下一起动），尾声整组上抬后仰「ta-da」；手捏樱桃红玩具立式钢琴（C4–B5，14 白键 + 10 黑键，CODA 名牌，节拍器，圆凳）；19 个漂浮粘土音符在画面左右留白列按乐句弹出；相机 50.5 mm 缓慢推近 + boil，五盏面光 flicker。
+- 声画同步：`coda_piano_score.py` 的音符时间同时驱动琴键旋转、附肢形态键与音轨 MIDI 化合成（48 kHz 16-bit 立体声 WAV，13.5 s），编码时 WAV 从第 1 帧对齐。
+- 产物：`Squid_Piano.blend`、`exports/2026-coda-piano/coda_piano_waltz.mp4`（H.264 + AAC 192 kbps）、`coda_piano_waltz.wav`、`coda_piano_poster.png`、`coda_piano_sheet.png`、`renders/coda_piano_poster.png`。
+- 重建：只重建 `.blend` 约 5 秒；`--mode final` 一次渲染 + 编码约 21 分钟，也可 `--mode final --range 0:40 / 41:81 / 82:121 / 122:161` 分四段只渲帧（奇数帧渲染、偶数帧复制），再 `--mode encode` 只做 VSE 编码；海报 `--mode poster --pose 132` 约 15 秒。完整命令见 README「重新生成」。

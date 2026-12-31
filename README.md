@@ -1,8 +1,9 @@
 # Terry、Pedro、Snanta、Wobble、Pip、Snowman、Shadow & Coda — 手捏粘土角色与蜗牛的程序化建模
 
 照着小朋友手捏的粘土蜗牛（照片未收录）、作者提供的南极企鹅连体衣照片、作者手捏的小企鹅照片、作者手捏的**雪人**照片，以及作者手捏的黄色黏土章鱼照片做的 Blender 粘土角色与整套可复现脚本。
-Terry、Pedro、戴圣诞帽的蜗牛 **Snanta**，喜剧角色——傻乎乎的手捏粘土企鹅 **Wobble**，照着手捏小企鹅照片做的圆滚滚可爱企鹅 **Pip**，戴着红色软塌圣诞帽、围着暖珊瑚色**格子呢**围巾、沿用半嵌黑曜石玻璃弹珠眼的 **Snowman（雪人）** 和他的暗黑分身 **Shadow**（灰色身躯、黑围巾、扣子眼、下撇嘴），以及照着黄色黏土章鱼照片重新设计的可爱版钢琴章鱼 **Coda**（柠檬黄软陶、八条分别建模的纤细触手、227 个吸盘杯）——的建模、材质、灯光、摄影棚和相机全部由 Python 生成，没有手工摆放的场景文件依赖。
-Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《Coda's Lemon Waltz》**（`Octopus_Piano.blend` → `exports/2026-coda-piano/coda_piano_waltz.mp4`，带原创合成钢琴音轨）：柠檬黄章鱼用四条触手在一架手捏樱桃红玩具立式钢琴上弹出 8 小节 G 大调华尔兹，节拍器打拍、粘土音符漂浮，结尾高举双臂「ta-da」并轻点一个高音 B5 `ding`。
+Terry、Pedro、戴圣诞帽的蜗牛 **Snanta**，喜剧角色——傻乎乎的手捏粘土企鹅 **Wobble**，照着手捏小企鹅照片做的圆滚滚可爱企鹅 **Pip**，戴着红色软塌圣诞帽、围着暖珊瑚色**格子呢**围巾、沿用半嵌黑曜石玻璃弹珠眼的 **Snowman（雪人）** 和他的暗黑分身 **Shadow**（灰色身躯、黑围巾、扣子眼、下撇嘴），以及照着黄色黏土章鱼照片重新设计的可爱版钢琴**鱿鱼** **Coda**（柠檬黄软陶；按鱿鱼结构重做为头 + 衣领 + 长锥形外套膜 + 成对肉鳍 + 腹侧漏斗 + 角质喙 + 色素细胞斑点，以及 **10 条附肢 = 8 腕 + 2 触腕**、391 个吸盘杯；详见 [docs/squid-anatomy.md](docs/squid-anatomy.md)）——的建模、材质、灯光、摄影棚和相机全部由 Python 生成，没有手工摆放的场景文件依赖。
+Pip 还主演了一张独立的手捏黏土场景 **《Pip's Late-Night Level》**（`Pip_Arcade.blend` → `renders/pip_arcade.png`）：他坐在手捏拼布地毯上，双鳍捧着游戏手柄，专注地盯着对面荧光闪烁的老式电视机；镜头越过电视机顶部后方，蓝绿色荧光铺满 Pip 的脸，旁边是一台插着《MOON HOPPER》卡带的复古游戏机。
+Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《Coda's Lemon Waltz》**（`Squid_Piano.blend` → `exports/2026-coda-piano/coda_piano_waltz.mp4`，带原创合成钢琴音轨）：柠檬黄鱿鱼用四条腕在一架手捏樱桃红玩具立式钢琴上弹出 8 小节 G 大调华尔兹，另外四条腕与两条长触腕随拍摇摆，节拍器打拍、粘土音符漂浮，结尾高举触腕「ta-da」并轻点一个高音 B5 `ding`。
 仓库里还有给雪人的**可随风飘动的独立格子呢围巾道具 `prop_scarf`**（暖珊瑚色格子呢、薄款垂坠，可在雪地单摆，也可戴在雪人脖子上，带自己的 10 骨风摆骨架）、一座简单的**手捏雪景布景 `set_snow_scene`**（雪地、雪堆、积雪云杉与程序化飘雪），以及给蜗牛们的**圣诞袜道具**（下面单独一章）：两种配色、真正中空能装礼物的手捏粘土袜。
 以及一套**粘土定格短片生产流水线**（见 [PRODUCTION.md](PRODUCTION.md)）：可复用资产库、程序化绑定与动画片段、按镜头组装渲染，已产出 3 秒测试镜头 `s010_peek` 的 animatic 与海报。
 想自己练手或让 AI 帮忙做 Pingu 式小短片：看 [PRACTICE.md](PRACTICE.md)（空白练习舞台 `stage_template.blend` + keyframe-coach skill + Blender MCP 的开箱用法）。
@@ -11,15 +12,16 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 
 | 类别 | 数量 | 内容 |
 |---|---|---|
-| 独立角色模型 | **8** | Terry、Pedro、Snanta、Wobble、Pip、Snowman、Shadow（`SnowmanDark.blend`）、Coda（`Octopus.blend`） |
+| 独立角色模型 | **8** | Terry、Pedro、Snanta、Wobble、Pip、Snowman、Shadow（`SnowmanDark.blend`）、Coda（`Squid.blend`，鱿鱼） |
 | 独立道具模型 | **4** | 围巾 `Scarf.blend`、墨镜 `Sunglasses.blend`、圣诞袜 `Stocking_Plaid.blend` / `Stocking_Pink.blend` |
-| 顶层 `.blend` 交付文件 | **18** | 8 个角色 + 4 个道具 + 3 个圣诞袜组合 / 剖切场景（`Stockings_Duo` / `Stockings_Props` / `Stocking_Cutaway`）+ `Terry_And_Pedro.blend` 合影 + `stage_template.blend` 练习舞台 + `Octopus_Piano.blend` 钢琴演奏 Demo 场景 |
+| 顶层 `.blend` 交付文件 | **19** | 8 个角色 + 4 个道具 + 3 个圣诞袜组合 / 剖切场景（`Stockings_Duo` / `Stockings_Props` / `Stocking_Cutaway`）+ `Terry_And_Pedro.blend` 合影 + `stage_template.blend` 练习舞台 + `Squid_Piano.blend` 钢琴演奏 Demo 场景 + `Pip_Arcade.blend` 独立场景 |
 | 可复用资产 `build/assets/*.blend` | **13** | 7 个角色（`char_terry` / `pedro` / `snanta` / `wobble` / `pip` / `snowman` / `snowman_dark`）+ 4 个道具（`prop_scarf` / `sunglasses` / `stocking_plaid` / `stocking_pink`）+ 2 个布景（`set_tabletop_xmas` / `set_snow_scene`） |
-| **全部 `.blend` 模型**（不含 `.blend1` 备份） | **38** | 顶层 18 + `shots/` 练习镜头 2 + `build/assets/` 13 + `build/shots/` 镜头 5（`s010_breeze` / `s010_spiral_swears` / `s010_twins` 的 animatic 与 final / `s010_waddle`） |
-| 脚本 | **42** | `scripts/*.py`：建模、绑定、动画、音乐合成、镜头、渲染、导出与拼图 |
+| **全部 `.blend` 模型**（不含 `.blend1` 备份） | **39** | 顶层 19 + `shots/` 练习镜头 2 + `build/assets/` 13 + `build/shots/` 镜头 5（`s010_breeze` / `s010_spiral_swears` / `s010_twins` 的 animatic 与 final / `s010_waddle`） |
+| 脚本 | **43** | `scripts/*.py`：建模、绑定、动画、音乐合成、镜头、渲染、导出与拼图 |
 | 带音轨 Demo 短片 | **1** | 《Coda's Lemon Waltz》（`exports/2026-coda-piano/coda_piano_waltz.mp4`，13.5 s，1920×1080，24 fps 一拍二，H.264 + AAC 48 kHz 立体声） |
+| 独立场景静帧 | **1** | 《Pip's Late-Night Level》（`renders/pip_arcade.png`，1920×1080，Cycles 224 spp + OIDN + Bloom） |
 
-> **版权与使用 / Copyright & Usage**：本项目全部原创内容（包括 Snanta、Terry、Pedro、Wobble、Pip、Snowman、Shadow、Coda 的角色、名称、模型、脚本、渲染图与动画）的知识产权均归作者 **ew (Longmarch)** 所有；**未经作者事先书面许可，不得用于任何商业目的**。详见 [COPYRIGHT.md](COPYRIGHT.md)。`Snanta.blend`、`Wobble.blend`、`Pip.blend`、`Snowman.blend`、`SnowmanDark.blend`、`Octopus.blend`、`Octopus_Piano.blend`、`Scarf.blend` 与 `build/assets/` 中每个构建出的资产 `.blend` 都内嵌了 `COPYRIGHT` 文本块与自定义属性。
+> **版权与使用 / Copyright & Usage**：本项目全部原创内容（包括 Snanta、Terry、Pedro、Wobble、Pip、Snowman、Shadow、Coda 的角色、名称、模型、脚本、渲染图与动画）的知识产权均归作者 **ew (Longmarch)** 所有；**未经作者事先书面许可，不得用于任何商业目的**。详见 [COPYRIGHT.md](COPYRIGHT.md)。`Snanta.blend`、`Wobble.blend`、`Pip.blend`、`Snowman.blend`、`SnowmanDark.blend`、`Squid.blend`、`Squid_Piano.blend`、`Pip_Arcade.blend`、`Scarf.blend` 与 `build/assets/` 中每个构建出的资产 `.blend` 都内嵌了 `COPYRIGHT` 文本块与自定义属性。
 
 ![Terry 与 Pedro](renders/duo_hero.png)
 
@@ -103,6 +105,31 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 
 ![Pip 表情与眉毛动作：好奇 / 惊讶 / 困倦 / 较真](renders/pip_expressions_sheet.png)
 
+## 独立场景：Pip 的深夜关卡《Pip's Late-Night Level》（`Pip_Arcade.blend`）
+
+![Pip 的深夜关卡](renders/pip_arcade.png)
+
+一张完全由脚本搭建的手捏黏土小场景：Pip 坐在手编地毯上，双鳍捧着一只奶油色复古手柄专注打游戏。摄像机藏在老式电视机的顶部后方，越过电视的木纹柜顶看向 Pip——对面屏幕的蓝绿色荧光（主光）与淡紫 / 暖橙两路屏幕溢光铺在他脸上和手柄上，电视机自身只露出带散热格栅、`LUMO` 铭牌和兔耳天线的背壳。
+
+- **构图**：40 mm 相机位于电视机右后上方（`(4.40, 9.60, 5.90)` 看向 `(-0.10, -1.80, 1.95)`，f/5.6 景深）。电视占据左下前景，Pip 在画面中右，游戏机在右下；后景是拱形夜窗、小串灯、窗帘、搁板上的仙人掌 / 熔岩灯 / 旧书与手印星星墙纸。
+- **Pip**：复用 `build/assets/char_pip.blend` 的 24 骨角色；坐姿上叠加前倾（spine 6° / chest 4° / head 4°）、压低的专注眉与半垂眼睑，双鳍向内合拢夹住手柄（上臂 `-58°, ±25°`，下臂 `-8°, ±5°`），眼睑 15° 微眯、视线锁定屏幕。
+- **手柄**：奶油骨色圆角手柄 + 深色十字键、珊瑚 A / 芥末黄 B 按键、Start / Select 小胶囊键、绿色 LED；原点挂在 Pip 根节点下，绕 X 轴抬起 24° 朝向镜头，线缆从顶部防折套引出，在拼布地毯和游戏机前绕出一个松圈后插入 1P 手柄口。
+- **复古游戏机 `ORBIT`**：奶油色机身 + 青蓝面板 + 胡桃木底座，正面两个黄铜圈手柄口、电源 LED 和 `ORBIT` 字牌；顶面有珊瑚电源键、芥末黄重置键、卡槽与斜插的《MOON HOPPER》卡带（落日圆标 + 8-BIT SPACE JUMP 小字）。全部以空物体 `Console_Root` 为父级，整体可移动。
+- **老式电视 `LUMO`**：胡桃木纹手捏柜体 + 梯形收分的深褐 CRT 后壳；背面有双列散热槽、边框压条、黄铜螺丝、`LUMO / COLOR 12 · SOLID STATE` 奶油铭牌、电源插座与向下垂落的电源线；顶部是兔耳天线、遥控器和木纹顶盖。正面也建了木框、发光屏幕（`Screen_Phosphor` 材质）、三颗旋钮和扬声器槽供其他机位使用；镜头只看到背面。
+- **房间与氛围**：126 块手捏地板木条、深青壁纸 + 手印金色 / 青色星星与圆点、护墙板与奶油色腰线；拱形夜窗（深蓝渐变夜空 + 月牙 + 8 颗小星 + 11 个暖光小灯泡绕拱）；灰粉窗帘与黄铜窗帘杆；胡桃木搁板、三本旧书、陶盆仙人掌与自发光熔岩灯；12 圈手编地毯 + 中心圆垫（靛蓝 / 米白 / 铁锈 / 芥末黄 / 青绿 / 紫李循环）。
+- **灯光**：8 盏灯——电视荧光青蓝主光（1050 W）+ 淡紫辅光（430 W）+ 暖橙屏幕溢光（210 W）+ 电视背面冷色反弹（点光 65 W）+ 暖色轮廓光（650 W）+ 月光窗冷色背光（180 W）+ 极弱房间补光（14 W）+ 熔岩灯暖光（26 W）；`FX_Haze` 体积散射密度 0.011，`AgX - Medium High Contrast`，曝光 +0.10。
+- **合成与规模**：Blender 5.x 合成器节点组 `PipArcade_Comp` 加一层柔和 Bloom（Threshold 0.85 / Strength 0.26 / Size 0.58），让串灯、熔岩灯和荧光带一点晕光。场景共 **465 个对象**（433 mesh、8 curve、8 font、6 empty、8 light、1 armature、1 camera）、约 13.9 万新增网格顶点，10 个集合：`Room` / `Rug` / `char_pip` / `TV_Set` / `Console` / `Controller` / `Cables` / `Lighting` / `Camera` / `FX`；`COPYRIGHT` 文本块与自定义属性已写入场景、对象和材质，字体已打包。
+- **源文件与重建**：`Pip_Arcade.blend`、`renders/pip_arcade.png`、`scripts/build_pip_arcade.py`；重建约 1 秒，1920×1080 / 224 spp 最终渲染约 35 秒（RTX 4060 Ti，Cycles + OIDN）。
+
+```bash
+# 只重建并保存 Pip_Arcade.blend（约 1 秒）
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_pip_arcade.py
+# 快速预览 960×540 -> build/pip_arcade/preview.png
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_pip_arcade.py -- --mode preview
+# 1920×1080 / 224 spp 最终渲染 -> renders/pip_arcade.png
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_pip_arcade.py -- --mode final --samples 224
+```
+
 ## 雪人 Snowman（独立模型 `Snowman.blend`）
 
 照着作者提供的手捏粘土雪人照片做的第六个角色：两颗手揉雪球（圆脑袋坐在敦实雪球身体上）、亮橙色胡萝卜鼻、沿用上一版可爱版**既有的半嵌黑曜石玻璃弹珠（marble）眼球**，外加**分别建模**的红色软塌圣诞帽（`Snowman_Hat*`：帽身 / 卷边帽檐 / 绒球）和一条暖珊瑚色**格子呢**薄款垂坠围巾（`Snowman_Scarf_*`）。可作为独立模型使用，也已登记为可复用资产 `char_snowman`（17 骨骨架 + 专用 `snowman_breeze` 风摆片段）。
@@ -131,44 +158,53 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 
 ![Snowman 围巾随风飘动四帧](renders/snowman_wind_sheet.png)
 
-## Coda（黏土风钢琴章鱼 · 独立模型 `Octopus.blend`）
+## Coda（黏土风钢琴鱿鱼 · 独立模型 `Squid.blend`）
 
-照着作者手捏的黄色黏土章鱼照片重新设计的「可爱版」钢琴章鱼 **Coda**：明亮柠檬黄的软陶身体、尖尖的兜帽头、两颗黑炭色椭圆眼睛和淡淡的杏色腮红；八条触手比原玩具更纤细柔和，各自独立建模，摆出像在弹钢琴的舒展姿态。
+> **物种更正（2026-12-31）**：Coda 是**鱿鱼（squid）**，不是章鱼（octopus）。鱿鱼有 **10 条附肢 = 8 条腕（arms）+ 2 条触腕（feeding tentacles）**，而不是章鱼的 8 条腕。完整的生理结构调研、证据来源与逐项建模映射见 [docs/squid-anatomy.md](docs/squid-anatomy.md)；旧版 `Octopus.blend` / 八触手模型已由 `Squid.blend` 取代。
 
-![Coda 总览](renders/octopus_sheet.png)
+照着作者手捏的黄色黏土章鱼照片重新设计的「可爱版」钢琴**鱿鱼** **Coda**：保留明亮柠檬黄软陶、两颗黑炭色椭圆眼睛和淡淡的杏色腮红，但按真实鱿鱼的结构重做——独立的头段、卷边衣领、长锥形外套膜、外套膜上部成对肉鳍、腹侧带深色管口的漏斗、腕环中央的小角质喙、皮肤上的琥珀橙色素细胞斑点，以及完整的 10 条附肢（8 条较短、内侧两排吸盘的腕 + 2 条细长、末端带 4 排吸盘 club 的触腕）。
 
-![Coda 主视觉](renders/octopus_hero.png)
+![Coda 总览](renders/squid_sheet.png)
 
-- **身体**：单个放样网格（`Octopus_Body`，156 × 120 采样，超椭圆指数 2/2.06）——圆润底部 → 兜帽折痕 → 微微后倾的尖顶；带手揉不圆度、低 / 中频噪声位移、12 处高斯拇指凹痕和 4 个投影在表面的**按压指纹**印章（极坐标环纹 + 偏心抖动 + 噪声遮罩，不是全局程序纹理）。
-- **眼睛与腮红**：`Octopus_Eye_L/R` 是贴着脸部曲面的黑炭色椭圆「泥片」透镜（不是球体），每只眼睛带一主一小两颗暖白黏土高光点（`Octopus_Glint_{L,R}_{1,2}`）；`Octopus_Blush_L/R` 是可单独隐藏的杏色腮红贴片。
-- **八条独立触手**：`Octopus_Tentacle_01…08` 各自是一个闭合网格对象，**独立原点**（埋在身体内部的臂根，旋转 / 缩放以臂根为支点），统一挂在空物体 `Octopus_Root` 下；吸盘杯合并进同一条触手的网格，作为第二材质槽 `Clay_Octopus_SuckerCream`，所以一条触手仍是一个对象。中心线用向心 Catmull-Rom 平滑，每条 11–12 个设计控制点；根部半径约 `0.165–0.176 BU`，尖端收细到 `0.017–0.018 BU`，弧长 `2.34–2.76 BU`。其中 03 号触手是抬起的「钢琴手」（指尖到 `z≈0.96`），末端外翻并带约 `+26°` 切线滚转，整条吸盘带朝向镜头；02、05 的指尖也轻轻上翘。
+![Coda 主视觉](renders/squid_hero.png)
 
-| 对象 | 根部方位 | 弧长 (BU) | 吸盘数 | 姿态 |
-|---|---|---|---|---|
-| `Octopus_Tentacle_01_front_right` | −112° | 2.34 | 26 | 右前，平铺舒展、指尖微翘 |
-| `Octopus_Tentacle_02_front_left` | −68° | 2.47 | 28 | 左前，指尖轻轻勾起 |
-| `Octopus_Tentacle_03_side_left_raised` | −16° | 2.76 | 29 | **钢琴手**，上抬并外翻露出吸盘带 |
-| `Octopus_Tentacle_04_back_left` | 24° | 2.46 | 28 | 左后侧，近端滚转露出双排吸盘 |
-| `Octopus_Tentacle_05_back_left_rear` | 68° | 2.55 | 29 | 左后，指尖上勾至 `z≈0.57` |
-| `Octopus_Tentacle_06_back_right_rear` | 112° | 2.40 | 28 | 右后，贴地舒展 |
-| `Octopus_Tentacle_07_back_right` | 158° | 2.47 | 28 | 右后侧，修长外伸 |
-| `Octopus_Tentacle_08_side_right_front` | 202° | 2.65 | 31 | 右前侧，向内弯出 S 形 |
+- **身体（头 + 衣领 + 外套膜）**：单个放样网格 `Squid_Body`（168 × 128 采样，超椭圆指数 2/2.02），分三段：头段 `z 0.56–1.14`（圆润，略窄于外套膜）→ 颈部收腰 + 衣领 `z≈1.14` → 长锥形外套膜 `z 1.18–3.345`（最宽在 `z≈1.85`，半宽 `0.578 BU`，向尖端收细并轻微后仰）。带手揉不圆度、低 / 中频噪声位移、颈部折痕、拇指凹痕（前 / 后 / 侧共 12 处）、4 个投影在表面的**按压指纹**印章（极坐标环纹 + 偏心抖动 + 噪声遮罩，不是全局程序纹理），以及 10 条附肢根部的环形隆起。
+- **鱿鱼专属部件**（都挂在 `Squid_Body` 下，身体表演时一起动）：
+  - `Squid_Fin_L` / `Squid_Fin_R`：外套膜上部两侧向外下方扫出的圆润披针形肉鳍（鳍翼），黏土厚片 + 手捏波动 + 色素斑点。
+  - `Squid_Collar`：颈部 `z 1.14` 处的一圈软陶卷边环（外套膜口 / 衣领）。
+  - `Squid_Funnel` + `Squid_FunnelOpening`：衣领下方沿腹侧（角色正面）向前伸出的短喇叭状漏斗 / 虹管，末端外翻，管口是内凹的深褐色 `Clay_Squid_FunnelDark` 开口。
+  - `Squid_Beak_Upper` / `Squid_Beak_Lower`：腕环中央前下方的一对鹦鹉喙状小颚片（深胡桃褐 `Clay_Squid_ChitinBeak`），略微缩小的 Q 版比例。
+- **眼睛与腮红**：`Squid_Eye_L/R` 是贴在头段曲面的黑炭色椭圆「泥片」透镜（不是球体），每只带一主一小两颗暖白黏土高光点（`Squid_Glint_{L,R}_{1,2}`）；`Squid_Blush_L/R` 是可单独隐藏的杏色腮红贴片。
+- **10 条独立附肢**（对象名统一为 `Squid_Tentacle_01…10`，自定义属性 `appendage_kind` 区分 `arm` / `tentacle`）：每个都是闭合网格对象，**独立原点**埋在根部，挂在空物体 `Squid_Root` 下；吸盘杯合并进同一网格作为第二材质槽 `Clay_Squid_SuckerCream`。中心线用向心 Catmull-Rom 平滑；腕截面对称（`0.935r / 1.055r`），触腕 club 段压扁变宽（`0.66r / 1.22r`）。
 
-- **吸盘与皮肤纹理**：合计 **227 个**带凹心、凸缘和裙边的吸盘杯。沿弧长 `s`：`s∈[0.155,0.565]` 为下侧 ±23° 的两排交错吸盘，`s∈[0.595,0.982]` 过渡为下侧正中单排；吸盘半径约 `0.445×触手半径`（限制在 0.010–0.086 BU），间距按吸盘直径自适应。触手截面是略扁的 32 边椭圆（下侧 `0.935r`、横向 `1.055r`），上侧叠加由 `fbm` 驱动的细微皮肤乳头起伏；贴着地面时自动抬到 `z = 0.935r + 0.010`，不穿地也不悬空。
-- **规模**：17 个网格 + 1 个根空物体，合计 **102,872 顶点 / 105,804 面**；包围盒约 `x∈[-2.42,2.38]`、`y∈[-2.34,2.06]`、`z∈[0.02,3.01]`（约 30 cm 高、48 × 44 cm 臂展）。集合 `char_octopus`，根空物体 `Octopus_Root`。
-- **材质**：身体 `Clay_Octopus_ButterYellow`（基色 `#F6D011`，暗 `#DDB10A`，亮 `#FFE848`；Roughness 0.84、Sheen 0.10、Subsurface 0.07；四层凹凸：手揉大起伏 → 细橘皮 → 4 个按压指纹 → 细陶土颗粒）、触手皮肤 `Clay_Octopus_ButterYellow_Tentacle`（同色板、无身体空间指纹、橘皮略强）、吸盘 `Clay_Octopus_SuckerCream`（`#FFE68C / #DDAE4D / #FFF8D8`）、眼睛 `Clay_Octopus_CharcoalEye`（哑光黑炭 `#25211E`，Roughness 0.58）、高光 `Clay_Octopus_WarmGlint`（弱自发光 0.25）、腮红 `Clay_Octopus_ApricotBlush`。影棚 `Studio_DeepTeal` 是深青炭色斑驳背景，和柠檬黄形成对比。
-- **灯光与渲染**：深青无缝弧形影棚（`floor_r=12.5`、`cove_r=7.0`），暖主光 1500 W + 冷补光 420 W + 琥珀轮廓光 1500 W + 冷轮廓辅光 620 W + 顶柔光 300 W；Cycles，**Khronos PBR Neutral**，曝光 +0.42，主图 1500×1200 / 160 spp，特写 1320×1100 / 144 spp，转面 100 spp。
-- **机位**：`Cam_Hero`（右前 3/4，59 mm）、`Cam_TentacleCloseup`（脸 + 前触手 + 吸盘手，76 mm）、`Cam_SuckersMacro`（03 号吸盘带微距，90 mm）、`Cam_Face`（兜帽指纹与眼睛，86 mm）、`Cam_Front` / `Cam_Side` / `Cam_Back`（略俯视的正交转面）、`Cam_Top`（正交顶视，正方形）、`Cam_ThreeQuarter`（备用正交 3/4）。
-- **骨骼**：**暂无骨架**；八条触手已是带干净根原点的独立对象，可逐条加 Spline IK / Curve Deform 继续做演奏动画（下一章的钢琴 Demo 用绝对姿态形态键实现演奏，不依赖骨架）。
-- **源文件**：`Octopus.blend`；脚本 `scripts/build_octopus.py`、`scripts/make_octopus_sheet.py`；渲染 `renders/octopus_*.png`。`Octopus.blend` 内嵌 `COPYRIGHT` 文本块与自定义属性。
+| 对象 | 类型 | 根部方位 | 弧长 (BU) | 吸盘 | 布局与姿态 |
+|---|---|---|---|---|---|
+| `Squid_Tentacle_01_front_right` | 腕 | −112° | 1.74 | 20 | 右前，前伸微翘；2 排 → 尖端 1 排 |
+| `Squid_Tentacle_02_front_left` | 腕 | −68° | 1.91 | 22 | 左前，指尖上勾；2 排 → 尖端 1 排 |
+| `Squid_Tentacle_03_side_left_raised` | 腕 | −16° | 2.27 | 26 | **钢琴手**，上抬并外翻露出吸盘带 |
+| `Squid_Tentacle_04_back_left` | 腕 | 24° | 1.95 | 23 | 左后侧，近端滚转露出双排吸盘 |
+| `Squid_Tentacle_05_back_left_rear` | 腕 | 68° | 2.08 | 25 | 左后，指尖上勾至 `z≈0.54` |
+| `Squid_Tentacle_06_back_right_rear` | 腕 | 112° | 1.92 | 23 | 右后，贴地舒展 |
+| `Squid_Tentacle_07_back_right` | 腕 | 158° | 1.97 | 23 | 右后侧，修长外伸 |
+| `Squid_Tentacle_08_side_right_front` | 腕 | 202° | 2.14 | 25 | 右前侧，向内弯出 S 形 |
+| `Squid_Tentacle_09_feeding_left` | 触腕 | 6° | 3.43 | 100 | 左侧长触腕：光滑细柄 → 上卷，末 24% 为扁平 club + 4 排小吸盘 |
+| `Squid_Tentacle_10_feeding_right` | 触腕 | 174° | 3.53 | 104 | 右侧长触腕：同上，镜像上卷；club 朝向镜头 |
 
-![Coda 细节：脸、前触手与吸盘手](renders/octopus_closeup.png)
+- **吸盘与皮肤纹理**：合计 **391 个**带凹心、凸缘和裙边的吸盘杯 = 8 腕 **187** + 2 触腕 club **204**。腕：`s∈[0.135,0.80)` 下侧 ±21° 两排交错，`s∈[0.835,0.960]` 过渡为下侧正中单排，吸盘半径 `0.445×腕半径`（0.010–0.075 BU）。触腕：`s<0.76` 光滑无吸盘，`s∈[0.76,0.975]` 的 club 上 4 排（±33°、±11°）小吸盘，半径 `0.17×触腕半径`（0.008–0.026 BU），间距按吸盘直径自适应。附肢上侧叠加 `fbm` 细微皮肤乳头；贴地截面自动抬到 `z = r·rd + 0.010`，不穿地也不悬空。
+- **规模**：26 个网格 + 1 个根空物体，合计 **150,956 顶点 / 155,736 面**；包围盒约 `x∈[-2.31,2.33]`、`y∈[-1.72,1.65]`、`z∈[0.02,3.35]`（约 33 cm 高、46 × 34 cm 占地）。集合 `char_squid`，根空物体 `Squid_Root`。
+- **材质**：身体 `Clay_Squid_ButterYellow`（基色 `#F6D011`，暗 `#DDB10A`，亮 `#FFE848`；Roughness 0.84、Sheen 0.10、Subsurface 0.07；四层凹凸：手揉大起伏 → 细橘皮 → 4 个按压指纹 → 细陶土颗粒）、附肢 `Clay_Squid_ButterYellow_Tentacle`、鳍 / 衣领 / 漏斗 `Clay_Squid_ButterYellow_Fin`、吸盘 `Clay_Squid_SuckerCream`（`#FFE68C / #DDAE4D / #FFF8D8`）、眼睛 `Clay_Squid_CharcoalEye`（哑光黑炭 `#25211E`）、高光 `Clay_Squid_WarmGlint`（弱自发光 0.25）、腮红 `Clay_Squid_ApricotBlush`、喙 `Clay_Squid_ChitinBeak`、漏斗内壁 `Clay_Squid_FunnelDark`。身体 / 附肢 / 鳍的黄色黏土材质里加入 Voronoi 点状遮罩 + 噪声门控的**色素细胞斑点**（琥珀橙 `#DE8A0E`，强度 0.62–0.80），叠在原有手揉色斑上。影棚 `Studio_DeepTeal` 是深青炭色斑驳背景，和柠檬黄形成对比。
+- **灯光与渲染**：深青无缝弧形影棚（`floor_r=12.5`、`cove_r=7.0`），暖主光 1550 W + 冷补光 430 W + 琥珀轮廓光 1550 W + 冷轮廓辅光 640 W + 顶柔光 320 W；Cycles，**Khronos PBR Neutral**，曝光 +0.42，主图 1500×1200 / 160 spp，特写 1320×1100 / 144 spp，转面 100 spp。
+- **机位**：`Cam_Hero`（右前 3/4，58 mm）、`Cam_TentacleCloseup`（头、漏斗、前腕与抬起的钢琴手，70 mm）、`Cam_SuckersMacro`（触腕 club 4 排吸盘微距，82 mm）、`Cam_Face`（眼睛、漏斗口、衣领与喙，84 mm）、`Cam_Front` / `Cam_Side` / `Cam_Back`（略俯视的正交转面，`ortho_scale=5.7`）、`Cam_Top`（正交顶视，正方形，`ortho_scale=5.6`）、`Cam_ThreeQuarter`（备用正交 3/4）。
+- **骨骼**：**暂无骨架**；10 条附肢已是带干净根原点的独立对象，可逐条继续绑定；钢琴 Demo 用绝对姿态形态键实现演奏（不依赖骨架）。
+- **源文件**：`Squid.blend`；脚本 `scripts/build_squid.py`、`scripts/make_squid_sheet.py`；渲染 `renders/squid_*.png`；研究文档 `docs/squid-anatomy.md`。`Squid.blend` 内嵌 `COPYRIGHT` 文本块与自定义属性。
 
-![Coda 吸盘微距](renders/octopus_suckers.png)
+![Coda 细节：脸、漏斗、前腕与吸盘手](renders/squid_closeup.png)
 
-![Coda 脸部与兜帽指纹特写](renders/octopus_face.png)
+![Coda 触腕 club 吸盘微距（4 排）](renders/squid_suckers.png)
 
-## Coda 弹钢琴 Demo：《Coda's Lemon Waltz》（`Octopus_Piano.blend`）
+![Coda 脸部：眼睛、漏斗口、衣领与角质喙](renders/squid_face.png)
+
+## Coda 弹钢琴 Demo：《Coda's Lemon Waltz》（`Squid_Piano.blend`）
 
 ![Coda's Lemon Waltz 海报](renders/coda_piano_poster.png)
 
@@ -177,14 +213,14 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 **成片**：`exports/2026-coda-piano/coda_piano_waltz.mp4` — 13.5 秒（324 帧 @ 24 fps，一拍二 162 个 pose），1920×1080，H.264 + AAC 48 kHz 立体声；同一目录下还有音轨 `coda_piano_waltz.wav`、1080p 海报 `coda_piano_poster.png`（= `renders/coda_piano_poster.png`）和 12 帧联系表 `coda_piano_sheet.png`。
 
 - **音乐**：原创 8 小节 G 大调 3/4 拍玩具钢琴华尔兹（120 bpm，24 拍 = 12.0 s）+ 3 拍尾声。和弦 `| G | Em | C | D | G | C | D | G |`；低音根音 `G4 E4 C4 D4 G4 C4 D4 G4`，中声部双音 `B4+D5` / `B4+E5` / `G4+E5` / `A4+D5`，旋律 `B5 A5 G5 | G5 F#5 G5 | A5 G5 A5 | A5 F#5— | B5 A5 G5 | G5 A5 B5 | A5 F#5 A5 | G5—`；尾声最终 G 大三和弦继续鸣响，第 25 拍旋律臂轻点高音 B5「叮」一声。总谱 62 个音符事件写在 `scripts/coda_piano_score.py`，是画面与声音共用的唯一时间源。
-- **钢琴**（`scripts/piano_studio.py`）：樱桃红手捏粘土玩具立式钢琴，奶油白琴键边、金色装饰钉 / 脚箍、前下方金色浮雕 **CODA** 名牌、琴顶左侧黄铜摆锤节拍器（每拍 ±15° 摆一次）、琴后玫红圆凳。键盘两个八度 C4–B5，**14 白键 + 10 黑键**，每键独立对象、原点在键尾铰链，绕本地 +X 转 `0.10 / 0.105 rad` 即琴键前缘压下；触手尖的下压目标跟随键面下沉量 `|top_y − HINGE_Y|·sin(angle)`。
-- **触手形态键绑定**（`scripts/octopus_piano_rig.py`）：不新增骨架，而是复用 `build_octopus.build_tentacle()` 为 8 条触手重建**绝对姿态形态键**——演奏臂 08（低音 `C4 D4 E4 G4`）、01（和弦低音 `G4 A4 B4`）、02（和弦高音 `D5 E5`）、03（旋律 `Fs5 G5 A5 B5`）各持有每个键的 `<key>_up` / `<key>_down` 形态键（`down` 的指尖落在下沉后的键面上）；表演臂 04–07 各持有 `sway_out` / `sway_in` / `cheer` / `tuck`。所有姿态共用同一套吸盘布局（`sucker_plan` + `norm_total`），因此同一条臂各姿态顶点数完全一致（9,230–10,308 顶点/臂）；`Basis` 保持 0，权重按总谱 `arm_schedule()` 每 pose 给出、CONSTANT 插值。
-- **演奏动作**（`scripts/build_octopus_piano.py`）：演奏臂按「落指保持（低音 3 pose、和弦 2 pose、旋律 3–18 pose、尾声 B5 2 pose）→ 抬指 → 两个目标键 `_up` 姿态 50/50 线性混合移向下一个键 → 提前 1 个 pose 到位」循环；琴键在按下 pose 转下、放键 pose 回弹；每个 pose 的全部通道都是 CONSTANT 关键帧（on twos）。
-- **角色表演**：`Octopus_Root` 全程不动（四只演奏手牢牢粘在琴键上）；身体 / 眼睛 / 高光 / 腮红作为一组绕根底座做每拍点头起伏 `-0.022·cos` + 每小节左右摇摆 `±0.032 BU`、侧倾 `±2.4°`、缓慢张望；04 / 07 后臂在琴身后方随小节挥摆，每小节强拍给一次 `cheer` 重音；尾声（pose 144 起，手已全部离键）整组上抬 `0.06 BU`、后仰 `2.8°` 并开心地小摆动，04 / 07 高举双臂「ta-da」；05 / 06 轻摆；节拍器摆锤每拍 ±15° 正弦；相机 52.5 mm 缓慢推近（`al.bake_camera`，带 boil）；五盏面光每 pose 轻微 flicker。
-- **漂浮粘土音符**：19 个出生事件（`♩` ×7、`♪` ×6、`♫` ×6），用三套手捏黏土音符网格（奶油 / 珊瑚 / 金色，`ps.build_note_meshes`）按乐句在画面两侧弹出、摇摆上升、末尾缩小消失；尾声三枚音符庆祝飘散。同形状复用池中对象，`hide_render` 关键帧控制显隐。
+- **钢琴**（`scripts/piano_studio.py`）：樱桃红手捏粘土玩具立式钢琴，奶油白琴键边、金色装饰钉 / 脚箍、前下方金色浮雕 **CODA** 名牌、琴顶左侧黄铜摆锤节拍器（每拍 ±15° 摆一次）、琴后玫红圆凳。键盘两个八度 C4–B5，**14 白键 + 10 黑键**，每键独立对象、原点在键尾铰链，绕本地 +X 转 `0.10 / 0.105 rad` 即琴键前缘压下；附肢尖的下压目标跟随键面下沉量 `|top_y − HINGE_Y|·sin(angle)`。
+- **附肢形态键绑定**（`scripts/squid_piano_rig.py`）：不新增骨架，而是复用 `build_squid.build_tentacle()` 为 10 条附肢重建**绝对姿态形态键**（共 50 个）——演奏腕 08（低音 `C4 D4 E4 G4`）、01（和弦低音 `G4 A4 B4`）、02（和弦高音 `D5 E5`）、03（旋律 `Fs5 G5 A5 B5`）各持有每个键的 `<key>_up` / `<key>_down` 形态键（`down` 的指尖落在下沉后的键面上）；表演腕 04–07 与两条长触腕 09 / 10 各持有 `sway_out` / `sway_in` / `cheer` / `tuck`。所有姿态共用同一套吸盘布局（`sucker_plan` + `norm_total`），因此同一附肢各姿态顶点数完全一致（腕 9,230–10,308；触腕 16,586，含 club 4 排吸盘）；`Basis` 保持 0，权重按总谱 `arm_schedule()` / `show_arm_weights()` / `show_feed_weights()` 每 pose 给出、CONSTANT 插值。
+- **演奏动作**（`scripts/build_squid_piano.py`）：演奏腕按「落指保持（低音 3 pose、和弦 2 pose、旋律 3–18 pose、尾声 B5 2 pose）→ 抬指 → 两个目标键 `_up` 姿态 50/50 线性混合移向下一个键 → 提前 1 个 pose 到位」循环；琴键在按下 pose 转下、放键 pose 回弹；每个 pose 的全部通道都是 CONSTANT 关键帧（on twos）。
+- **角色表演**：`Squid_Root` 全程不动（四只演奏手牢牢粘在琴键上）；身体 / 眼睛 / 高光 / 腮红作为一组绕根底座做每拍点头起伏 `-0.022·cos` + 每小节左右摇摆 `±0.032 BU`、侧倾 `±2.4°`、缓慢张望，肉鳍、衣领、漏斗与喙挂在 `Squid_Body` 下随之一起动；04 / 07 后腕在琴身后方随小节挥摆，每小节强拍给一次 `cheer` 重音；**两条长触腕 09 / 10** 在身体两侧随小节缓慢起伏、每小节强拍抬升一次，尾声一起高举 club 欢呼；尾声（pose 144 起，手已全部离键）整组上抬 `0.06 BU`、后仰 `2.8°` 并开心地小摆动，04 / 07 高举「ta-da」；05 / 06 轻摆；节拍器摆锤每拍 ±15° 正弦；相机 50.5 mm 缓慢推近（`al.bake_camera`，带 boil）；五盏面光每 pose 轻微 flicker。
+- **漂浮粘土音符**：19 个出生事件（`♩` ×7、`♪` ×6、`♫` ×6），用三套手捏黏土音符网格（奶油 / 珊瑚 / 金色，`ps.build_note_meshes`）按乐句在画面左右两侧留白列（世界 x ≈ −3.2 / +3.2）弹出、摇摆上升、末尾缩小消失；尾声三枚音符庆祝飘散。同形状复用池中对象，`hide_render` 关键帧控制显隐。
 - **音轨**（`scripts/make_piano_music.py`，纯 Python 标准库 + NumPy，不依赖 scipy 或 ffmpeg 命令行）：加法合成玩具钢琴 / 钢片琴音色（基频 + 泛音 + 轻微失谐 + 琴槌噪声 + 快起慢衰），按琴键横坐标做左右声像、FFT 卷积混响、`tanh` 软限幅；输出 48 kHz 16-bit 立体声 WAV，13.5 s，62 个音符，峰值 0.89、RMS −12.6 dBFS。
-- **规模与耗时**：`Octopus_Piano.blend` 场景 `CodaPiano` 共 95 个网格对象（Coda 本体 + 8 条形态键触手 + 钢琴 72 网格 + 音符池），约 44.8k 静态顶点 + 48.0 万形态键顶点，62 个音符事件，324 帧，重建约 4 秒。渲染 1920×1080 / Cycles 48 spp + OIDN（Khronos PBR Neutral，曝光 +0.42）：单帧约 8 秒，一拍二只渲 162 个奇数帧（偶数帧复制）约 21 分钟；海报 96 spp。
-- **源文件**：`Octopus_Piano.blend`、`exports/2026-coda-piano/`、`renders/coda_piano_poster.png`；脚本 `scripts/piano_studio.py`、`scripts/octopus_piano_rig.py`、`scripts/coda_piano_score.py`、`scripts/make_piano_music.py`、`scripts/build_octopus_piano.py`、`scripts/make_piano_sheet.py`。
+- **规模与耗时**：`Squid_Piano.blend` 场景 `CodaPiano` 共 104 个网格对象（Coda 本体 + 10 条形态键附肢 + 钢琴 72 网格 + 音符池），约 55.0k 静态顶点 + 64.9 万形态键顶点，62 个音符事件，324 帧，重建约 5 秒。渲染 1920×1080 / Cycles 48 spp + OIDN（Khronos PBR Neutral，曝光 +0.42）：单帧约 8 秒，一拍二只渲 162 个奇数帧（偶数帧复制）约 21 分钟；海报 96 spp。
+- **源文件**：`Squid_Piano.blend`、`exports/2026-coda-piano/`、`renders/coda_piano_poster.png`；脚本 `scripts/piano_studio.py`、`scripts/squid_piano_rig.py`、`scripts/coda_piano_score.py`、`scripts/make_piano_music.py`、`scripts/build_squid_piano.py`、`scripts/make_piano_sheet.py`。
 
 ## 围巾道具 `prop_scarf`（独立小道具 · 可随风飘动）
 
@@ -321,13 +357,14 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 | `scripts/rig_scarf.py` | 围巾骨链构建 / 弧长平滑权重 / 独立 `prop_scarf_rig`（10 骨）+ `scarf_wind_rotations()` 阵风波动（前长尾 5 节、侧后尾 4 节；抬升 / 剥离项非负，不穿进雪球） |
 | `scripts/build_scarf.py` | 独立围巾道具 `Scarf.blend` + 展示 / 主视觉 / 多角度渲染入口 |
 | `scripts/build_snowman_dark.py` | 暗黑分身 Shadow 独立模型 `SnowmanDark.blend`（灰身 / 黑围巾 / 扣子眼 / 愤怒下撇嘴）+ 主视觉 / 特写 / 五视图渲染入口 |
-| `scripts/build_octopus.py` | Coda 黏土钢琴章鱼独立模型 `Octopus.blend`：单个放样身体 + 4 个投影指纹印章 / 12 个拇指凹痕 + 8 条独立建模的触手（向心 Catmull-Rom、椭圆截面、2→1 排共 227 个吸盘杯）+ 深青影棚、灯光与 9 台相机 |
-| `scripts/make_octopus_sheet.py` | 把 Coda 主视觉、细节和转面拼成 `renders/octopus_sheet.png` |
+| `scripts/build_squid.py` | Coda 黏土钢琴鱿鱼独立模型 `Squid.blend`：头段 + 衣领 + 长锥形外套膜放样身体 + 成对肉鳍 / 漏斗 / 角质喙 / 色素细胞斑点 + 4 个投影指纹印章 / 12 个拇指凹痕 + **10 条独立附肢**（8 腕 2→1 排吸盘 + 2 触腕光滑柄 & 4 排吸盘 club，共 391 个吸盘杯）+ 深青影棚、灯光与 9 台相机 |
+| `scripts/make_squid_sheet.py` | 把 Coda 主视觉、细节和转面拼成 `renders/squid_sheet.png` |
+| `docs/squid-anatomy.md` | 鱿鱼生理结构研究：10 条附肢（8 腕 + 2 触腕）、肉鳍 / 漏斗 / 衣领 / 喙 / 色素细胞等证据来源与逐项建模映射 |
 | `scripts/piano_studio.py` | 手捏粘土玩具立式钢琴（樱桃红琴体、24 个独立琴键、CODA 名牌、摆锤节拍器、玫红圆凳）、三套粘土音符网格与材质 |
-| `scripts/octopus_piano_rig.py` | Coda 演奏姿态与触手形态键构建：`key_world_target()`、`playing_pose()`、`swaying_poses()`、`build_posed_tentacles()`（8 条触手共 42 个形态键：26 个按键抬 / 落姿态 + 16 个表演姿态，吸盘布局一致） |
+| `scripts/squid_piano_rig.py` | Coda 演奏姿态与附肢形态键构建：`key_world_target()`、`playing_pose()`、`swaying_poses()`、`feeding_poses()`、`build_posed_tentacles()`（10 条附肢共 50 个形态键：26 个按键抬 / 落腕姿态 + 16 个表演腕姿态 + 8 个长触腕舞动姿态，吸盘布局一致） |
 | `scripts/coda_piano_score.py` | 《Coda's Lemon Waltz》总谱与时间：62 个音符事件、8 小节 + 尾声、`arm_schedule()` 形态键权重（画面与音轨共用） |
 | `scripts/make_piano_music.py` | 离线加法合成玩具钢琴音轨（Python 标准库 + NumPy）→ `build/audio/coda_piano_wav.wav` |
-| `scripts/build_octopus_piano.py` | 组装 `Octopus_Piano.blend`、全部演奏动画（琴键 / 形态键 / 身体表演 / 节拍器 / 音符 / 相机 / 灯光）、分段渲染与 VSE H.264 + AAC 编码 |
+| `scripts/build_squid_piano.py` | 组装 `Squid_Piano.blend`、全部演奏动画（琴键 / 形态键 / 身体表演 / 节拍器 / 音符 / 相机 / 灯光）、分段渲染与 VSE H.264 + AAC 编码 |
 | `scripts/make_piano_sheet.py` | 用成片帧拼出 12 帧联系表 `exports/2026-coda-piano/coda_piano_sheet.png` |
 | `scripts/snow_scene_studio.py` | 简单雪景布景 `set_snow_scene`：冰蓝背景 / 雪毯高度场 / 6 个雪堆 / 4 棵带厚雪帽的手捏云杉 |
 | `scripts/snow_fx.py` | 镜头级程序化飘雪 `snowfall`：六角星雪花、风漂 + 下落 + 自旋、按 pose 逐帧 K 成 CONSTANT 定格 |
@@ -354,7 +391,7 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 | `exports/2026-coda-piano/` | Coda 弹钢琴 Demo《Coda's Lemon Waltz》：成片 `coda_piano_waltz.mp4`（13.5 s，1080p，H.264 + AAC）、音轨 `coda_piano_waltz.wav`、海报 `coda_piano_poster.png` 与 12 帧联系表 `coda_piano_sheet.png` |
 | `PRODUCTION.md` | 短片流水线说明：目录约定、资产 / 绑定 / 动画 / 镜头命令与新增方法 |
 | `PRACTICE.md` | 动手练习 + AI 辅助：空白练习舞台、手动 K 帧操作、Pingu 式 30 秒 gag 练习阶梯 |
-| `COPYRIGHT.md` | clay-snails 项目版权与使用声明（全部 IP 归作者、禁止未经许可商用；也内嵌在 `Snanta.blend`、`Wobble.blend`、`Snowman.blend`、`Octopus.blend`、`Scarf.blend` 与每个构建出的资产 `.blend` 中） |
+| `COPYRIGHT.md` | clay-snails 项目版权与使用声明（全部 IP 归作者、禁止未经许可商用；也内嵌在 `Snanta.blend`、`Wobble.blend`、`Snowman.blend`、`Squid.blend`、`Squid_Piano.blend`、`Scarf.blend` 与每个构建出的资产 `.blend` 中） |
 | `renders/duo_hero.png` · `terry_hero.png` · `pedro_hero.png` · `snanta_hero.png` | 蜗牛主视觉渲染 |
 | `renders/wobble_hero.png` · `wobble_no_shades.png` | Wobble 主视觉渲染（戴墨镜 / 摘掉墨镜看大小眼） |
 | `renders/snowman_hero.png` · `snowman_closeup.png` · `snowman_no_scarf.png` · `snowman_no_hat.png` | 雪人主视觉、弹珠眼 / 胡萝卜鼻 / 格子呢围巾特写、隐藏围巾（只戴红帽）与隐藏红帽（只围格子呢围巾）的独立部件对照 |
@@ -375,12 +412,12 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 | `renders/stockings_hero.png` · `stockings_props.png` · `stockings_cutaway.png` | 双袜合影、与 Terry & Pedro 同框、剖切证明 |
 | `renders/stockings_plaid_hero.png` · `stockings_pink_hero.png` | 两只袜子各自的主视觉 |
 | `renders/stockings_plaid_sheet.png` · `stockings_pink_sheet.png` | 两只袜子的四视图 |
-| `renders/octopus_hero.png` · `octopus_sheet.png` | Coda 钢琴章鱼主视觉（1500×1200）与总览图 |
-| `renders/octopus_closeup.png` · `octopus_suckers.png` · `octopus_face.png` | Coda 脸部 / 吸盘手、吸盘微距与兜帽指纹特写 |
-| `renders/octopus_front.png` · `octopus_side.png` · `octopus_back.png` · `octopus_top.png` | Coda 正交转面与顶视 |
+| `renders/squid_hero.png` · `squid_sheet.png` | Coda 钢琴鱿鱼主视觉（1500×1200）与总览图 |
+| `renders/squid_closeup.png` · `squid_suckers.png` · `squid_face.png` | Coda 头 / 漏斗 / 前腕、触腕 club 4 排吸盘微距、眼 / 漏斗口 / 衣领 / 角质喙特写 |
+| `renders/squid_front.png` · `squid_side.png` · `squid_back.png` · `squid_top.png` | Coda 正交转面与顶视 |
 | `renders/coda_piano_poster.png` | Coda 弹钢琴 Demo《Coda's Lemon Waltz》1920×1080 海报（= `exports/2026-coda-piano/coda_piano_poster.png`） |
 
-所有 `.blend` 模型（根目录、`shots/`、`build/assets/`、`build/shots/`）、脚本、渲染图和导出视频（含 `exports/2026-coda-piano/`）均随仓库提交；只有 `*.blend1` 备份、`build/` 里的中间帧 / 视频 / 音频（含 `build/octopus_piano/` 与 `build/audio/`，均可由脚本重建）、`stockings_specs.json` 和圣诞袜四视图的单张侧视图被忽略。`Octopus_Piano.blend` 已烘焙全部动画，可直接在 Blender 中打开播放。
+所有 `.blend` 模型（根目录、`shots/`、`build/assets/`、`build/shots/`）、脚本、渲染图和导出视频（含 `exports/2026-coda-piano/`）均随仓库提交；只有 `*.blend1` 备份、`build/` 里的中间帧 / 视频 / 音频（含 `build/squid_piano/` 与 `build/audio/`，均可由脚本重建）、`stockings_specs.json` 和圣诞袜四视图的单张侧视图被忽略。`Squid_Piano.blend` 已烘焙全部动画，可直接在 Blender 中打开播放。
 
 ## 造型做法
 
@@ -407,7 +444,7 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 
 ## 重新生成
 
-需要项目本地 **Blender 5.2.6 LTS**（统一入口 `../blender/bin/blender`，见 `../blender/README.md`；带 Cycles、OpenImageDenoise；有 CUDA 时自动用 GPU，否则回退 CPU）。`make_sheets.py`、`make_stocking_sheets.py` 和 `make_octopus_sheet.py` 需要 Pillow。原 4.5 LTS 也兼容。
+需要项目本地 **Blender 5.2.6 LTS**（统一入口 `../blender/bin/blender`，见 `../blender/README.md`；带 Cycles、OpenImageDenoise；有 CUDA 时自动用 GPU，否则回退 CPU）。`make_sheets.py`、`make_stocking_sheets.py`、`make_squid_sheet.py` 和 `make_piano_sheet.py` 需要 Pillow。原 4.5 LTS 也兼容。
 
 ```bash
 # 只重建并保存 .blend（Terry.blend / Pedro.blend / Terry_And_Pedro.blend）
@@ -445,33 +482,33 @@ Coda 还主演了一支完全由脚本生成的 **13.5 秒定格音乐短片《C
 # 暗黑分身 Shadow 独立模型：重建 SnowmanDark.blend + 主视觉 / 特写 / 五视图（约 46 秒）
 ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_snowman_dark.py -- --render all
 
-# Coda 黏土钢琴章鱼独立模型：重建 Octopus.blend + 8 张成品图（约 1 分钟）
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus.py -- --render all
+# Coda 黏土钢琴鱿鱼独立模型：重建 Squid.blend + 8 张成品图（约 1 分钟）
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid.py -- --render all
 # 只重建 .blend / 快速预览 / 只重渲指定机位
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus.py -- --render none
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus.py -- --render test --views hero,top,closeup
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus.py -- --render all --views hero,suckers
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid.py -- --render none
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid.py -- --render test --views hero,top,closeup
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid.py -- --render all --views hero,suckers
 
 # 把四视图拼成转面图（terry/pedro/snanta/wobble/pip/snowman/scarf/sunglasses_sheet.png 等）
 python3 scripts/make_sheets.py
-# 把 Coda 主视觉、细节和转面拼成总览图 renders/octopus_sheet.png
-python3 scripts/make_octopus_sheet.py
+# 把 Coda 主视觉、细节和转面拼成总览图 renders/squid_sheet.png
+python3 scripts/make_squid_sheet.py
 
-# Coda 弹钢琴 Demo《Coda's Lemon Waltz》：只重建 Octopus_Piano.blend（约 4 秒）
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py
-# 快速预览几个 pose（960×540 / 20 spp -> build/octopus_piano/preview/）
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode preview --poses 0,6,72,126,132,150
-# 预览动画（1280×720 / 24 spp，带音轨 -> build/octopus_piano/animatic/coda_piano_animatic.mp4）
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode animatic
+# Coda 弹钢琴 Demo《Coda's Lemon Waltz》：只重建 Squid_Piano.blend（约 5 秒）
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py
+# 快速预览几个 pose（960×540 / 20 spp -> build/squid_piano/preview/）
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode preview --poses 0,6,72,126,132,150
+# 预览动画（1280×720 / 24 spp，带音轨 -> build/squid_piano/animatic/coda_piano_animatic.mp4）
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode animatic
 # 正式成片：可一次渲染 + 合成音轨（约 21 分钟），或分四段渲染后单独合成
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final --range 0:40
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final --range 41:81
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final --range 82:121
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final --range 122:161
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode encode
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 0:40
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 41:81
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 82:121
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 122:161
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode encode
 # 海报（pose 132）与 12 帧联系表；导出目录同时放音轨与海报副本
-../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode poster --pose 132
+../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode poster --pose 132
 cp renders/coda_piano_poster.png exports/2026-coda-piano/coda_piano_poster.png
 cp build/audio/coda_piano_wav.wav exports/2026-coda-piano/coda_piano_waltz.wav
 python3 scripts/make_piano_sheet.py
@@ -515,7 +552,7 @@ python3 scripts/make_shot_sheets.py
 
 `build_scarf.py` 选项相同，产物：`Scarf.blend`（集合 `Scarf` + 骨架 `prop_scarf_rig` + `Studio`）、`renders/scarf_hero.png`、`scarf_front.png`、`scarf_threequarter.png`、`scarf_threequarter2.png`、`scarf_side.png`、`scarf_top.png`、`scarf_back.png`。
 
-`build_octopus.py` 选项：`--render none|hero|all|test`（默认 `hero`）、`--views view1,view2`（`hero,closeup,suckers,face,front,side,back,top,threequarter`）、`--test`、`--no-save`、`--out PATH`。产物：`Octopus.blend`（集合 `char_octopus` + 根空物体 `Octopus_Root` + `Studio`，无骨架）、`renders/octopus_hero.png`、`octopus_closeup.png`、`octopus_suckers.png`、`octopus_face.png`、`octopus_front.png`、`octopus_side.png`、`octopus_back.png`、`octopus_top.png`；`--test` 写入 `renders/_test_octopus_*.png`。
+`build_squid.py` 选项：`--render none|hero|all|test`（默认 `hero`）、`--views view1,view2`（`hero,closeup,suckers,face,front,side,back,top,threequarter`）、`--test`、`--no-save`、`--out PATH`。产物：`Squid.blend`（集合 `char_squid` + 根空物体 `Squid_Root` + `Studio`，无骨架）、`renders/squid_hero.png`、`squid_closeup.png`、`squid_suckers.png`、`squid_face.png`、`squid_front.png`、`squid_side.png`、`squid_back.png`、`squid_top.png`；`--test` 写入 `renders/_test_squid_*.png`。
 
 圣诞袜道具用另一个入口（自动验证不合格会以非零退出码中止）：
 
@@ -598,21 +635,21 @@ python3 scripts/make_stocking_sheets.py
 - 相机（单人场景）：`Cam_Hero`、`Cam_Front`、`Cam_ThreeQuarter`、`Cam_TopLookIn`、`Cam_Side_ToeOn`、`Cam_Back`，剖切场景另有 `Cam_Cutaway`。
 - 合影 / 同框里粉袜沿 X 轴镜像（翻转顶点并翻面法线，脚尖朝左），礼物贴合检查也按镜像坐标复核。材质统一以 `Clay_Stocking_*`、`Gem_Stocking_*` 命名。
 
-### Coda（`Octopus.blend` 内）
+### Coda（`Squid.blend` 内）
 
-- 集合 `char_octopus`，根空物体 `Octopus_Root`（原点）；17 个网格子物体——身体 `Octopus_Body`、眼睛 `Octopus_Eye_L/R`、高光 `Octopus_Glint_{L,R}_{1,2}`、腮红 `Octopus_Blush_L/R`，以及 8 条各自独立、原点在臂根的触手 `Octopus_Tentacle_01_front_right` … `Octopus_Tentacle_08_side_right_front`。
-- 吸盘杯合并进触手网格（材质槽 1 = `Clay_Octopus_SuckerCream`），皮肤上侧的乳头起伏直接建在触手表面；身体另有 `Clay_Octopus_ButterYellow`，眼睛 / 高光 / 腮红各用独立材质。
-- 无骨架；8 条触手均已按独立对象组织，便于继续绑定或逐条摆姿势。
+- 集合 `char_squid`，根空物体 `Squid_Root`（原点）；26 个网格子物体——身体 `Squid_Body`（头 + 衣领收腰 + 长锥形外套膜）及其子物体：成对肉鳍 `Squid_Fin_L/R`、衣领 `Squid_Collar`、漏斗 `Squid_Funnel` + 深色管口 `Squid_FunnelOpening`、上下喙 `Squid_Beak_Upper` / `Squid_Beak_Lower`；眼睛 `Squid_Eye_L/R`、高光 `Squid_Glint_{L,R}_{1,2}`、腮红 `Squid_Blush_L/R`；以及 10 条各自独立、原点在根部的附肢 `Squid_Tentacle_01_front_right` … `Squid_Tentacle_08_side_right_front`（腕）+ `Squid_Tentacle_09_feeding_left` / `Squid_Tentacle_10_feeding_right`（触腕）。除身体专属部件挂在 `Squid_Body` 下，其余直接挂在 `Squid_Root` 下。
+- 附肢自定义属性：`appendage_kind`（`arm` / `tentacle`）、`arc_length`、`base_radius`、`tip_radius`、`sucker_count`、`sucker_layout`（触腕另有 `club_start`）；吸盘杯合并进附肢网格（材质槽 1 = `Clay_Squid_SuckerCream`），上侧皮肤乳头起伏直接建在表面；身体 `Clay_Squid_ButterYellow`，附肢 `Clay_Squid_ButterYellow_Tentacle`，鳍 / 衣领 / 漏斗 `Clay_Squid_ButterYellow_Fin`，另有眼、高光、腮红、喙、漏斗内壁材质与色素细胞斑点。
+- 无骨架；10 条附肢均已按独立对象组织，便于继续绑定或逐条摆姿势。
 - 相机：`Cam_Hero`（活动相机）、`Cam_TentacleCloseup`、`Cam_SuckersMacro`、`Cam_Face`、`Cam_Front`、`Cam_Side`、`Cam_Back`、`Cam_Top`、`Cam_ThreeQuarter`。
 
-### Coda 钢琴 Demo（`Octopus_Piano.blend` 内）
+### Coda 钢琴 Demo（`Squid_Piano.blend` 内）
 
-- 场景 `CodaPiano`（1–324 帧 @ 24 fps，`pose_rate=12`，Scenes 仅此一个）。集合：`char_octopus`（Coda —— 身体 `Octopus_Body`、`Octopus_Eye_L/R`、`Octopus_Glint_{L,R}_{1,2}`、`Octopus_Blush_L/R` + 8 条形态键触手 `Octopus_Tentacle_01…08`）；`prop_piano`（`Piano_Root` 下 72 个网格：琴体、24 个琴键、节拍器、摆锤空物体 `Metronome_Pendulum`、圆凳、`Piano_Logo` 文字）；`clay_notes`（音符池，同形状对象共享网格、按需复制）；`Studio`（无缝影棚 + 5 盏面光 + `Cam_CodaPiano`，活动相机）。
-- 触手形态键：演奏臂 01 `G4/A4/B4_up/down`；02 `D5/E5_up/down`；03 `Fs5/G5/A5/B5_up/down`；08 `C4/D4/E4/G4_up/down`；表演臂 04–07 `sway_out` / `sway_in` / `cheer` / `tuck`。`Basis` 权重恒为 0；所有 F-Curve 为 CONSTANT 插值。
+- 场景 `CodaPiano`（1–324 帧 @ 24 fps，`pose_rate=12`，Scenes 仅此一个）。集合：`char_squid`（Coda —— `Squid_Body` 及其子物体鳍 / 衣领 / 漏斗 / 喙、`Squid_Eye_L/R`、`Squid_Glint_{L,R}_{1,2}`、`Squid_Blush_L/R` + 10 条形态键附肢 `Squid_Tentacle_01…10`）；`prop_piano`（`Piano_Root` 下 75 个对象：琴体、24 个琴键、节拍器、摆锤空物体 `Metronome_Pendulum`、圆凳、`Piano_Logo` 文字）；`clay_notes`（音符池，同形状对象共享网格、按需复制）；`Studio`（无缝影棚 + 5 盏面光 + `Cam_CodaPiano`，活动相机）。
+- 附肢形态键（共 50 个）：演奏腕 01 `G4/A4/B4_up/down`；02 `D5/E5_up/down`；03 `Fs5/G5/A5/B5_up/down`；08 `C4/D4/E4/G4_up/down`；表演腕与长触腕 04–07 / 09–10 均持有 `sway_out` / `sway_in` / `cheer` / `tuck`。`Basis` 权重恒为 0；所有 F-Curve 为 CONSTANT 插值。
 - 琴键对象：`Piano_Key_<Pitch>`（如 `Piano_Key_C4`、`Piano_Key_Fs5`），自定义属性 `pitch` 与 `kind`（`white` / `black`），原点在键尾铰链；`rotation_euler.x` 为下压通道。
 - 音符对象：`Coda_Note_<kind>_<n>`（`quarter` / `eighth` / `beamed`），`hide_render` + `location` / `rotation_euler` / `scale` 关键帧逐 pose 切换。
-- 相机：`Cam_CodaPiano`（活动相机，52.5 mm，f/8，`CAM_START = (3.86, −12.55, 3.92)` → `CAM_END = (3.22, −11.55, 3.70)`，目标 `(0.10, −0.15, 1.88)` → `(0.12, −0.15, 1.86)`，带 boil）。
-- 元数据：场景自定义属性 `project` / `film = 2026-coda-piano` / `demo` / `music` / `pose_rate`，场景、Coda 根、钢琴根以及 `char_octopus` / `prop_piano` / `clay_notes` 集合内的对象、网格与材质均盖 `COPYRIGHT` 元数据（`asset_id='Octopus_Piano'` / `Octopus` / `Piano` / `ClayNotes`）。
+- 相机：`Cam_CodaPiano`（活动相机，50.5 mm，f/8，`CAM_START = (3.86, −12.55, 3.92)` → `CAM_END = (3.22, −11.55, 3.70)`，目标 `(0.10, −0.15, 1.88)` → `(0.12, −0.15, 1.86)`，带 boil）。
+- 元数据：场景自定义属性 `project` / `film = 2026-coda-piano` / `demo` / `music` / `pose_rate`，场景、Coda 根、钢琴根以及 `char_squid` / `prop_piano` / `clay_notes` 集合内的对象、网格与材质均盖 `COPYRIGHT` 元数据（`asset_id='Squid_Piano'` / `Squid` / `Piano` / `ClayNotes`）。
 
 ## 游戏用低模导出
 

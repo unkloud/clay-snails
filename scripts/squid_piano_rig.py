@@ -1,16 +1,21 @@
-"""Piano-playing tentacle shapes and shape-key helpers for Coda.
+"""Piano-playing appendage poses and shape-key helpers for Coda the squid.
 
-Coda's eight tentacles are shipped as separate editable meshes in
-`Octopus.blend` with their origins buried at the arm roots.  For the piano
-demo we keep the same geometry recipe (`build_octopus.build_tentacle`) and
-generate a small library of *absolute* arm poses per tentacle -- the four
-"hand" arms hover over / press individual keys on the clay upright, while
-the other four arms sway and wave expressively.
+Coda has ten appendages: eight shorter arms (01-08) and two long feeding
+tentacles with four-row clubs (09-10).  For the piano demo we keep the same
+geometry recipe (`build_squid.build_tentacle`) and generate a library of
+*absolute* poses per appendage:
 
-Each tentacle gets one Basis pose (its neutral playing pose) plus one shape
-key per alternative pose.  Relative shape keys are linear, so weighting a
-single key to 1.0 reproduces that pose exactly, and cross-fading two keys
-with weights summing to 1.0 interpolates their vertex positions.
+  * four "hand" arms hover over / press individual keys (08 bass, 01 low
+    chord, 02 high chord, 03 melody)
+  * the other four arms (04-07) sway and wave expressively
+  * the two long feeding tentacles (09-10) curl up beside the mantle like
+    dancing streamers, adding the extra pair of squid appendages without
+    touching the keyboard
+
+Each appendage gets one Basis pose plus shape keys per alternative pose.
+Relative shape keys are linear, so weighting a single key to 1.0 reproduces
+that pose exactly, and cross-fading two keys with weights summing to 1.0
+interpolates their vertex positions.
 """
 import bpy
 import math
@@ -22,11 +27,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-import build_octopus as bo
+import build_squid as bo
 import piano_studio as ps
 
 # ---------------------------------------------------------------------------
-# Layout constants (kept in sync with build_octopus_piano.py)
+# Layout constants (kept in sync with build_squid_piano.py)
 # ---------------------------------------------------------------------------
 
 CODA_POS = (0.28, 0.68, 0.50)
@@ -44,6 +49,7 @@ ARM_KEYS = {
 }
 PLAYING = ('01', '02', '03', '08')
 SWAYING = ('04', '05', '06', '07')
+FEEDING = ('09', '10')
 
 
 def _norm_key(name):
@@ -76,7 +82,7 @@ def _local(world, coda=CODA_POS):
 
 
 # ---------------------------------------------------------------------------
-# Playing-arm pose curves (local to Octopus_Root)
+# Playing-arm pose curves (local to Squid_Root)
 # ---------------------------------------------------------------------------
 
 def _lift_tail(pts, lift):
@@ -290,12 +296,79 @@ def swaying_poses():
 
 
 # ---------------------------------------------------------------------------
+# Feeding tentacles (09 / 10): long expressive streamers that curl up beside
+# the mantle.  Base poses are root-local coordinates (Coda sits at CODA_POS).
+# ---------------------------------------------------------------------------
+
+F09_BASE = [
+    (0.338, 0.036, 0.740),
+    (0.480, 0.030, 0.800),
+    (0.660, 0.010, 0.960),
+    (0.840, -0.020, 1.190),
+    (1.000, -0.050, 1.470),
+    (1.140, -0.070, 1.760),
+    (1.270, -0.060, 2.020),
+    (1.400, -0.030, 2.230),
+    (1.550, 0.000, 2.360),
+    (1.740, 0.020, 2.400),
+    (1.890, 0.020, 2.340),
+    (1.950, 0.000, 2.210),
+    (1.930, -0.030, 2.070),
+    (1.850, -0.060, 1.960),
+]
+F10_BASE = [
+    (-0.338, 0.036, 0.740),
+    (-0.490, 0.030, 0.790),
+    (-0.680, 0.010, 0.950),
+    (-0.870, -0.020, 1.180),
+    (-1.040, -0.050, 1.460),
+    (-1.190, -0.070, 1.750),
+    (-1.320, -0.060, 2.010),
+    (-1.460, -0.030, 2.210),
+    (-1.620, 0.000, 2.330),
+    (-1.800, 0.020, 2.360),
+    (-1.940, 0.020, 2.290),
+    (-2.000, 0.000, 2.160),
+    (-1.980, -0.030, 2.020),
+    (-1.900, -0.060, 1.910),
+]
+FEEDING_BASE = {'09': F09_BASE, '10': F10_BASE}
+
+
+def feeding_poses():
+    """Return {arm: {pose_name: [local points]}} for the two feeding tentacles."""
+    out = {}
+    out['09'] = {
+        'sway_out': _offset(F09_BASE, dx=0.24, dy=-0.06, dz=0.08, start=3,
+                            ramp=[0.04, 0.10, 0.20, 0.32, 0.46, 0.60, 0.72, 0.82, 0.90, 0.95, 0.98, 1.0]),
+        'sway_in': _offset(F09_BASE, dx=-0.16, dy=0.06, dz=-0.08, start=3,
+                           ramp=[0.04, 0.10, 0.20, 0.32, 0.46, 0.60, 0.72, 0.82, 0.90, 0.95, 0.98, 1.0]),
+        'cheer': _offset(F09_BASE, dx=0.10, dy=-0.14, dz=0.34, start=3,
+                         ramp=[0.05, 0.12, 0.24, 0.38, 0.52, 0.66, 0.78, 0.87, 0.93, 0.97, 1.0, 1.0]),
+        'tuck': _offset(F09_BASE, dx=-0.28, dy=0.16, dz=-0.42, start=3,
+                        ramp=[0.05, 0.12, 0.24, 0.38, 0.52, 0.66, 0.78, 0.87, 0.93, 0.97, 1.0, 1.0]),
+    }
+    out['10'] = {
+        'sway_out': _offset(F10_BASE, dx=-0.24, dy=-0.06, dz=0.08, start=3,
+                            ramp=[0.04, 0.10, 0.20, 0.32, 0.46, 0.60, 0.72, 0.82, 0.90, 0.95, 0.98, 1.0]),
+        'sway_in': _offset(F10_BASE, dx=0.16, dy=0.06, dz=-0.08, start=3,
+                           ramp=[0.04, 0.10, 0.20, 0.32, 0.46, 0.60, 0.72, 0.82, 0.90, 0.95, 0.98, 1.0]),
+        'cheer': _offset(F10_BASE, dx=-0.10, dy=-0.14, dz=0.34, start=3,
+                         ramp=[0.05, 0.12, 0.24, 0.38, 0.52, 0.66, 0.78, 0.87, 0.93, 0.97, 1.0, 1.0]),
+        'tuck': _offset(F10_BASE, dx=0.28, dy=0.16, dz=-0.42, start=3,
+                        ramp=[0.05, 0.12, 0.24, 0.38, 0.52, 0.66, 0.78, 0.87, 0.93, 0.97, 1.0, 1.0]),
+    }
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Shape-key construction
 # ---------------------------------------------------------------------------
 
 def _synthetic_spec(spec, points, theta=0.0):
     out = dict(spec)
     out.pop('twist', None)
+    out.pop('points', None)
     rs, aas, zs = [], [], []
     for p in points:
         x, y, z = float(p[0]), float(p[1]), float(p[2])
@@ -315,22 +388,29 @@ def _geometry(spec, index, points, coll, mats, root, theta=0.0, norm_total=None,
     return obj, total, suckers
 
 
-def build_posed_tentacles(scene, root_coll, root, mats, specs, arm_keys=None):
-    """Replace Coda's rest tentacles with poseable shape-key versions.
+def build_posed_tentacles(scene, root_coll, root, mats, specs, tentacle_specs=None,
+                         arm_keys=None):
+    """Replace Coda's rest appendages with poseable shape-key versions.
 
-    Returns {arm: {'obj', 'keys', 'mid_key', 'total', 'suckers'}}.  The
-    object's Basis is the neutral playing pose and every further absolute
-    pose is stored as a shape key.
+    `specs` are the 8 arm specs (arms 01-08); `tentacle_specs` are the 2
+    feeding-tentacle specs (appendages 09-10).  Returns
+    {arm: {'obj', 'keys', 'mid_key', 'total', 'suckers', 'kind'}}.  The
+    object's Basis is the neutral pose and every further absolute pose is
+    stored as a shape key.
     """
     arm_keys = arm_keys or ARM_KEYS
     sway = swaying_poses()
+    feed = feeding_poses()
     temp_coll = bpy.data.collections.new('_tentacle_pose_tmp')
     scene.collection.children.link(temp_coll)
     out = {}
-    for index, spec in enumerate(specs, start=1):
+    jobs = [(spec, i + 1) for i, spec in enumerate(specs)]
+    for j, spec in enumerate(tentacle_specs or []):
+        jobs.append((spec, len(specs) + 1 + j))
+    for spec, index in jobs:
         arm = f'{index:02d}'
         label = spec['label']
-        obj_name = f'Octopus_Tentacle_{label}'
+        obj_name = f'Squid_Tentacle_{label}'
         old = bpy.data.objects.get(obj_name)
         old_mesh = old.data if old is not None else None
         if old is not None:
@@ -346,6 +426,12 @@ def build_posed_tentacles(scene, root_coll, root, mats, specs, arm_keys=None):
             for k in keys:
                 abs_poses.append((f'{k}_up', playing_pose(arm, k, 'up')))
                 abs_poses.append((f'{k}_down', playing_pose(arm, k, 'down')))
+        elif arm in FEEDING:
+            keys, mid_key = [], None
+            base = FEEDING_BASE[arm]
+            abs_poses = [('__basis__', [Vector(p) for p in base])]
+            for pname, pts in feed[arm].items():
+                abs_poses.append((pname, pts))
         else:
             keys, mid_key = [], None
             base = {'04': ARM04_BASE, '07': ARM07_BASE,
@@ -400,9 +486,11 @@ def build_posed_tentacles(scene, root_coll, root, mats, specs, arm_keys=None):
         actual['playable_keys'] = ','.join(keys)
         actual['mid_key'] = mid_key or ''
         actual['piano_rig'] = 'shape-key pose library'
+        actual['appendage_kind'] = spec.get('kind', 'arm')
 
         out[arm] = {'obj': actual, 'keys': keys, 'mid_key': mid_key,
-                    'total': meta['total'], 'suckers': meta['suckers']}
+                    'total': meta['total'], 'suckers': meta['suckers'],
+                    'kind': spec.get('kind', 'arm')}
 
     # remove the temporary collection (it should be empty by now)
     leftover = list(temp_coll.objects)
@@ -414,6 +502,7 @@ def build_posed_tentacles(scene, root_coll, root, mats, specs, arm_keys=None):
     bpy.data.collections.remove(temp_coll)
     for arm, info in out.items():
         ob = info['obj']
-        print(f'[rig] arm {arm} {ob.name}: {len(ob.data.shape_keys.key_blocks) - 1} shape keys, '
+        print(f'[rig] {arm} ({info["kind"]}) {ob.name}: '
+              f'{len(ob.data.shape_keys.key_blocks) - 1} shape keys, '
               f'{len(ob.data.vertices)} verts, {info["suckers"]} suckers')
     return out

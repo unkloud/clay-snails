@@ -1,34 +1,41 @@
-"""Build Coda -- the soft, piano-ready clay octopus -- from scratch.
+"""Build Coda -- the soft, piano-ready clay SQUID -- from scratch.
 
-Original character, inspired by the author's hand-sculpted yellow clay octopus
-photos.  This is the "cute" redesign:
+Species correction: Coda is a squid (Decabranchia: 8 arms + 2 feeding
+tentacles = 10 appendages), not an octopus.  The redesign keeps the butter-
+yellow clay body and the cute face, but rebuilds the anatomy after real squid
+morphology (see docs/squid-anatomy.md):
 
-  * soft butter-yellow clay body with a pointed, slightly leaning mantle hood
-    and two charcoal oval eyes with tiny pressed-clay catchlights
-  * eight tentacles, each a separate object (`Octopus_Tentacle_01..08`), each
-    with its own origin at the root and its own two-row -> one-row sucker run
-  * tentacles are slimmer and more tapered than the toy: soft rounded curls,
-    dexterous "fingertips", several lifted as if ready to play
-  * real octopus texture, restrained: pale pressed sucker cups on the underside
-    (two staggered rows proximally, single row toward the tip), soft skin
-    papillae on the upper side, hand-rolled wobble, thumb dents and fine clay
-    grain / fingerprint ridges
-  * octopus studio: deep teal seamless bowl, warm key, cool fill, amber rim
+  * head (z 0.56-1.14): rounded, with two large charcoal eyes + catchlights,
+    apricot blush, a tiny dark chitin beak under the arm crown
+  * collar (z ~1.14): the rolled mantle-opening rim around the neck
+  * funnel / siphon: a short muscular clay spout on the ventral (front)
+    midline under the collar, with a dark recessed opening
+  * mantle (z 1.18-3.35): long muscular cone, widest around z~1.85 and
+    tapering to the pointed posterior apex
+  * paired lateral fins (`Squid_Fin_L/R`): soft rounded clay paddles at the
+    mantle apex
+  * 8 shorter arms (`Squid_Tentacle_01..08`): 2 rows of suckers nearly the
+    whole way, single row at the tip
+  * 2 long feeding tentacles (`Squid_Tentacle_09/10`): slender smooth stalks
+    (no suckers), each ending in a flattened lanceolate club with 4 rows of
+    small suckers
+  * chromatophores: sparse warm-amber clay dots pressed into the yellow skin
+  * deep teal seamless studio, warm key, cool fill, amber rim
 
 Usage (from clay-snails/):
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus.py -- --render all
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus.py -- --render none
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus.py -- --render test --views hero,top,closeup
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid.py -- --render all
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid.py -- --render none
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid.py -- --render test --views hero,front,closeup
 
 Outputs:
-  Octopus.blend
-  renders/octopus_hero.png        hero 3/4 portrait (1500x1200)
-  renders/octopus_closeup.png     face + front arms + sucker hand
-  renders/octopus_suckers.png     macro of sucker cups on the raised arm
-  renders/octopus_face.png        eyes, hood, thumbprints
-  renders/octopus_front.png, octopus_side.png, octopus_back.png,
-  renders/octopus_top.png         orthographic turnaround (top is 1100x1100)
-  renders/octopus_sheet.png       contact sheet (compose with scripts/make_octopus_sheet.py)
+  Squid.blend
+  renders/squid_hero.png         hero 3/4 portrait (1500x1200)
+  renders/squid_closeup.png      head, funnel, front arms + raised arm
+  renders/squid_suckers.png      macro of a feeding-tentacle club (4-row cups)
+  renders/squid_face.png         eyes, beak, collar, mantle thumbprints
+  renders/squid_front.png, squid_side.png, squid_back.png,
+  renders/squid_top.png          orthographic turnaround (top is 1100x1100)
+  renders/squid_sheet.png        contact sheet (scripts/make_squid_sheet.py)
 """
 import bpy
 import bmesh
@@ -169,125 +176,196 @@ COL_BODY = ('#F6D011', '#DDB10A', '#FFE848')
 COL_SUCKER = ('#FFE68C', '#DDAE4D', '#FFF8D8')
 COL_EYE = ('#25211E', '#090808', '#3D3731')
 COL_BLUSH = ('#F7B445', '#E89A2C', '#FBCB70')
+COL_BEAK = ('#4A2F1F', '#1E130D', '#6B4630')
+COL_FUNNEL_INNER = ('#3B2720', '#140D0A', '#5C4033')
+COL_CHROMA = '#DE8A0E'
 
-# Body loft: (z, half-width X, half-depth Y, centre X, centre Y).
-# Rounded bulb at the bottom, a soft pinch, then a pointed hood leaning back/left.
+# Squid body loft: (z, half-width X, half-depth Y, centre X, centre Y).
+# Three clear squid regions, bottom -> top:
+#   * head (z 0.56-1.08): rounded, slightly narrower than the mantle, bears
+#     the two large lateral eyes, the blush and the arm crown around the mouth
+#   * collar / neck pinch (z 1.14): the rolled mantle-opening rim, with the
+#     funnel emerging on the ventral (front) midline
+#   * mantle (z 1.18-3.345): long muscular cone, widest around z~1.85 and
+#     tapering to the pointed posterior apex that carries the paired fins
 BODY_KEYS = [
-    (0.320, 0.018, 0.018, 0.000, 0.000),
-    (0.370, 0.185, 0.170, 0.000, 0.000),
-    (0.470, 0.365, 0.330, 0.000, -0.005),
-    (0.620, 0.510, 0.462, 0.000, -0.022),
-    (0.800, 0.608, 0.538, 0.000, -0.038),
-    (0.980, 0.622, 0.548, 0.000, -0.040),
-    (1.120, 0.600, 0.530, 0.004, -0.034),
-    (1.260, 0.552, 0.496, 0.012, -0.020),
-    (1.345, 0.522, 0.474, 0.016, -0.010),
-    (1.425, 0.580, 0.514, 0.022, 0.008),
-    (1.600, 0.598, 0.532, 0.034, 0.045),
-    (1.840, 0.562, 0.508, 0.060, 0.105),
-    (2.100, 0.495, 0.456, 0.090, 0.172),
-    (2.350, 0.398, 0.374, 0.122, 0.242),
-    (2.590, 0.286, 0.272, 0.154, 0.310),
-    (2.790, 0.178, 0.172, 0.180, 0.368),
-    (2.905, 0.114, 0.112, 0.192, 0.398),
-    (2.962, 0.077, 0.077, 0.199, 0.414),
-    (2.990, 0.044, 0.044, 0.203, 0.424),
-    (3.003, 0.016, 0.016, 0.206, 0.430),
+    (0.560, 0.055, 0.055, 0.000, -0.020),
+    (0.600, 0.185, 0.175, 0.000, -0.020),
+    (0.660, 0.300, 0.280, 0.000, -0.018),
+    (0.760, 0.385, 0.360, 0.000, -0.012),
+    (0.880, 0.428, 0.400, 0.000, -0.006),
+    (1.000, 0.432, 0.404, 0.000, 0.000),
+    (1.080, 0.402, 0.380, 0.000, 0.004),
+    (1.140, 0.355, 0.338, 0.000, 0.008),
+    (1.185, 0.385, 0.366, 0.000, 0.010),
+    (1.300, 0.475, 0.450, 0.000, 0.016),
+    (1.550, 0.548, 0.518, 0.000, 0.026),
+    (1.850, 0.578, 0.545, 0.000, 0.042),
+    (2.150, 0.558, 0.527, 0.000, 0.062),
+    (2.450, 0.488, 0.462, 0.000, 0.082),
+    (2.700, 0.398, 0.382, 0.000, 0.102),
+    (2.920, 0.300, 0.290, 0.000, 0.122),
+    (3.100, 0.200, 0.194, 0.000, 0.138),
+    (3.240, 0.110, 0.108, 0.000, 0.150),
+    (3.320, 0.045, 0.045, 0.000, 0.158),
+    (3.345, 0.016, 0.016, 0.000, 0.160),
 ]
 BODY_ZMIN, BODY_ZMAX = BODY_KEYS[0][0], BODY_KEYS[-1][0]
 
 # Soft thumb-press dents, placed on the actual surface at build time.
 # Front/back: (x, z, depth, sigma);  sides: (angle_deg, z, depth, sigma).
 BODY_DENTS_FRONT = [
-    (0.295, 1.905, 0.032, 0.105),
-    (-0.355, 2.035, 0.024, 0.100),
-    (0.455, 1.545, 0.017, 0.085),
-    (0.490, 0.655, 0.016, 0.085),
+    (0.225, 2.060, 0.028, 0.105),
+    (-0.270, 2.280, 0.022, 0.100),
+    (0.330, 1.620, 0.016, 0.085),
+    (0.190, 1.270, 0.012, 0.070),
 ]
 BODY_DENTS_BACK = [
-    (-0.180, 2.060, 0.030, 0.120),
-    (0.270, 1.690, 0.024, 0.110),
-    (-0.390, 1.520, 0.020, 0.100),
-    (0.240, 1.080, 0.018, 0.095),
+    (-0.170, 2.160, 0.026, 0.115),
+    (0.210, 1.760, 0.022, 0.105),
+    (-0.270, 1.560, 0.018, 0.095),
+    (0.150, 1.210, 0.014, 0.080),
 ]
 BODY_DENTS_SIDE = [
-    (-10.0, 0.900, 0.018, 0.090),
-    (168.0, 1.740, 0.022, 0.110),
-    (72.0, 2.260, 0.020, 0.100),
-    (-92.0, 2.360, 0.018, 0.100),
+    (-8.0, 1.450, 0.016, 0.085),
+    (168.0, 2.050, 0.020, 0.105),
+    (62.0, 2.350, 0.018, 0.095),
+    (-95.0, 2.460, 0.016, 0.095),
 ]
 
-# Tentacle radius profile along normalised arc length.
+# Arm radius profile along normalised arc length (8 shorter arms).
 RAD_KEYS = [
-    (0.00, 0.165), (0.06, 0.176), (0.15, 0.163), (0.27, 0.145),
-    (0.39, 0.126), (0.51, 0.108), (0.63, 0.090), (0.74, 0.073),
-    (0.84, 0.057), (0.92, 0.043), (0.97, 0.030), (1.00, 0.017),
+    (0.00, 0.165), (0.06, 0.176), (0.15, 0.160), (0.27, 0.140),
+    (0.39, 0.120), (0.51, 0.101), (0.63, 0.083), (0.74, 0.066),
+    (0.84, 0.051), (0.92, 0.038), (0.97, 0.026), (1.00, 0.014),
 ]
 
-# Eight independent tentacle poses.  Units are BU (~10 cm).
+# Feeding-tentacle radius profile along normalised arc length: slender smooth
+# stalk (s 0-0.72) that swells into a flattened lanceolate club (s 0.76-1.0).
+TENTACLE_RAD_KEYS = [
+    (0.00, 0.085), (0.05, 0.092), (0.15, 0.082), (0.30, 0.070),
+    (0.45, 0.060), (0.60, 0.052), (0.72, 0.049), (0.77, 0.064),
+    (0.82, 0.090), (0.87, 0.102), (0.92, 0.100), (0.955, 0.082),
+    (0.98, 0.050), (1.00, 0.014),
+]
+
+# Eight independent arm poses (BU, ~10 cm).  Units are BU.
 #   theta : base azimuth in degrees (0=+X, -90=front, +90=back)
 #   r/a/z : radial distance, angular swing (deg) and height per control point
 #   twist : optional roll of the sucker side around the arm, per control point
-# Arm 03 (left-front side) rises in a rolled, sucker-showing "hand";
-# Arms 02 and 05 curl their fingertips up like little piano fingers.
-TENTACLES = [
+# Root ring stays at z=0.80 / r=0.38 (arms 01-08) so the piano rig's key
+# trajectories keep working.  Arms are now shorter than the old octopus arms.
+ARM_COMMON = dict(kind='arm', sucker_layout='arm', sucker_scale=0.445,
+                  sucker_min=0.010, sucker_max=0.075)
+ARMS = [
     dict(
-        label='01_front_right', theta=-112.0, scale=0.98, seed=1.3,
-        r=[0.38, 0.52, 0.70, 0.92, 1.18, 1.46, 1.74, 2.00, 2.22, 2.38, 2.47],
+        label='01_front_right', theta=-112.0, scale=0.96, seed=1.3,
+        r=[0.38, 0.51, 0.67, 0.85, 1.03, 1.21, 1.39, 1.55, 1.68, 1.77, 1.82],
         a=[0.0, 0.0, -1.0, -2.0, -2.0, -1.0, 0.0, 1.0, 2.0, 2.0, 2.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.13, 0.14, 0.20, 0.32],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.13, 0.14, 0.20, 0.30],
         twist=[0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 6.0, 12.0, 18.0, 22.0, 24.0],
+        **ARM_COMMON,
     ),
     dict(
-        label='02_front_left', theta=-68.0, scale=0.99, seed=2.1,
-        r=[0.38, 0.52, 0.70, 0.92, 1.16, 1.42, 1.68, 1.92, 2.12, 2.24, 2.29],
+        label='02_front_left', theta=-68.0, scale=0.97, seed=2.1,
+        r=[0.38, 0.51, 0.67, 0.84, 1.01, 1.17, 1.33, 1.47, 1.59, 1.67, 1.71],
         a=[0.0, 0.0, 0.0, 1.0, 1.0, 0.0, -1.0, -3.0, -6.0, -10.0, -14.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.14, 0.20, 0.36, 0.56],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.14, 0.20, 0.36, 0.54],
         twist=[0.0, 0.0, 0.0, 0.0, 2.0, 8.0, 18.0, 32.0, 46.0, 56.0, 62.0],
+        **ARM_COMMON,
     ),
     dict(
-        label='03_side_left_raised', theta=-16.0, scale=1.03, seed=3.7,
-        r=[0.38, 0.52, 0.70, 0.92, 1.16, 1.42, 1.66, 1.88, 2.06, 2.18, 2.24, 2.22],
+        label='03_side_left_raised', theta=-16.0, scale=1.00, seed=3.7,
+        r=[0.38, 0.51, 0.67, 0.84, 1.01, 1.18, 1.34, 1.49, 1.62, 1.72, 1.78, 1.80],
         a=[0.0, 0.0, 2.0, 4.0, 5.0, 5.0, 4.0, 2.0, 0.0, -3.0, -7.0, -11.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.15, 0.28, 0.50, 0.74, 0.96],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.15, 0.28, 0.48, 0.70, 0.90],
         twist=[0.0, 0.0, 4.0, 10.0, 20.0, 30.0, 38.0, 42.0, 40.0, 36.0, 30.0, 26.0],
+        **ARM_COMMON,
     ),
     dict(
-        label='04_back_left', theta=24.0, scale=0.96, seed=4.4,
-        r=[0.38, 0.52, 0.70, 0.92, 1.16, 1.42, 1.68, 1.94, 2.16, 2.32, 2.40],
+        label='04_back_left', theta=24.0, scale=0.94, seed=4.4,
+        r=[0.38, 0.51, 0.67, 0.85, 1.03, 1.21, 1.39, 1.56, 1.71, 1.83, 1.90],
         a=[0.0, 0.0, 1.0, 2.0, 2.0, 1.0, 0.0, -2.0, -5.0, -9.0, -14.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.14, 0.15, 0.20, 0.28],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.13, 0.14, 0.19, 0.27],
         twist=[0.0, 0.0, -6.0, -14.0, -22.0, -28.0, -32.0, -34.0, -35.0, -34.0, -32.0],
+        **ARM_COMMON,
     ),
     dict(
-        label='05_back_left_rear', theta=68.0, scale=0.94, seed=5.2,
-        r=[0.38, 0.52, 0.70, 0.92, 1.16, 1.42, 1.68, 1.92, 2.12, 2.26, 2.34, 2.38],
+        label='05_back_left_rear', theta=68.0, scale=0.92, seed=5.2,
+        r=[0.38, 0.51, 0.67, 0.85, 1.03, 1.21, 1.39, 1.56, 1.70, 1.80, 1.86, 1.89],
         a=[0.0, 0.0, 2.0, 3.0, 3.0, 2.0, 0.0, -2.0, -4.0, -6.0, -9.0, -12.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.14, 0.16, 0.26, 0.42, 0.57],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.13, 0.15, 0.25, 0.40, 0.54],
         twist=[0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 5.0, 10.0, 15.0, 19.0, 22.0, 24.0],
+        **ARM_COMMON,
     ),
     dict(
-        label='06_back_right_rear', theta=112.0, scale=0.95, seed=6.3,
-        r=[0.38, 0.52, 0.70, 0.92, 1.16, 1.42, 1.68, 1.92, 2.12, 2.28, 2.38, 2.40],
+        label='06_back_right_rear', theta=112.0, scale=0.93, seed=6.3,
+        r=[0.38, 0.51, 0.67, 0.85, 1.03, 1.21, 1.39, 1.56, 1.71, 1.82, 1.89, 1.91],
         a=[0.0, 0.0, -1.0, -2.0, -2.0, -1.0, 0.0, 2.0, 4.0, 7.0, 10.0, 12.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.14, 0.13, 0.14, 0.16, 0.22],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.13, 0.13, 0.14, 0.16, 0.22],
         twist=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.0, -4.0, -6.0, -8.0, -9.0, -10.0],
+        **ARM_COMMON,
     ),
     dict(
-        label='07_back_right', theta=158.0, scale=0.98, seed=7.4,
-        r=[0.38, 0.52, 0.70, 0.92, 1.16, 1.42, 1.68, 1.94, 2.16, 2.32, 2.42, 2.44],
+        label='07_back_right', theta=158.0, scale=0.96, seed=7.4,
+        r=[0.38, 0.51, 0.67, 0.85, 1.03, 1.22, 1.40, 1.57, 1.72, 1.84, 1.91, 1.93],
         a=[0.0, 0.0, -1.0, -2.0, -2.0, -1.0, 0.0, 2.0, 4.0, 7.0, 10.0, 12.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.14, 0.15, 0.20, 0.28, 0.34],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.13, 0.14, 0.19, 0.27, 0.33],
         twist=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 5.0, 8.0, 11.0, 14.0, 16.0],
+        **ARM_COMMON,
     ),
     dict(
-        label='08_side_right_front', theta=202.0, scale=0.96, seed=8.6,
-        r=[0.38, 0.52, 0.70, 0.92, 1.16, 1.42, 1.66, 1.90, 2.10, 2.22, 2.28, 2.24],
+        label='08_side_right_front', theta=202.0, scale=0.94, seed=8.6,
+        r=[0.38, 0.51, 0.67, 0.85, 1.03, 1.20, 1.38, 1.54, 1.68, 1.78, 1.84, 1.85],
         a=[0.0, 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 7.0, 10.0, 14.0, 19.0, 26.0],
-        z=[0.80, 0.72, 0.57, 0.41, 0.30, 0.22, 0.16, 0.14, 0.15, 0.20, 0.28, 0.36],
+        z=[0.80, 0.72, 0.56, 0.40, 0.28, 0.20, 0.15, 0.13, 0.14, 0.19, 0.27, 0.35],
         twist=[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0, 7.0, 12.0, 17.0, 22.0, 26.0],
+        **ARM_COMMON,
     ),
 ]
+
+# Two long feeding tentacles (appendages 09 / 10), ventrolateral between the
+# 3rd and 4th arm pairs.  Absolute root-local points (x, y, z) define the
+# relaxed pose: long smooth stalk sweeping out and down to the floor, then a
+# graceful upward curl ending in a flattened club held up for the camera.
+T09_POINTS = [
+    (0.338, 0.036, 0.740), (0.465, 0.022, 0.665), (0.640, -0.018, 0.530),
+    (0.845, -0.075, 0.375), (1.070, -0.145, 0.250), (1.310, -0.215, 0.170),
+    (1.560, -0.285, 0.145), (1.800, -0.345, 0.185), (2.010, -0.395, 0.300),
+    (2.170, -0.435, 0.460), (2.260, -0.465, 0.640), (2.270, -0.490, 0.820),
+    (2.215, -0.510, 0.980), (2.105, -0.530, 1.090), (1.975, -0.550, 1.145),
+    (1.845, -0.565, 1.155), (1.715, -0.570, 1.115), (1.600, -0.565, 1.030),
+]
+T10_POINTS = [
+    (-0.338, 0.036, 0.740), (-0.470, 0.040, 0.660), (-0.655, 0.032, 0.515),
+    (-0.870, 0.004, 0.355), (-1.100, -0.036, 0.230), (-1.345, -0.086, 0.160),
+    (-1.595, -0.146, 0.145), (-1.835, -0.210, 0.195), (-2.035, -0.290, 0.320),
+    (-2.175, -0.370, 0.490), (-2.250, -0.440, 0.670), (-2.240, -0.495, 0.850),
+    (-2.160, -0.535, 1.000), (-2.030, -0.565, 1.100), (-1.885, -0.590, 1.135),
+    (-1.735, -0.605, 1.105), (-1.600, -0.610, 1.030), (-1.490, -0.605, 0.930),
+]
+
+TENTACLE_COMMON = dict(
+    kind='tentacle', sucker_layout='club', rad_keys=TENTACLE_RAD_KEYS,
+    rd_stalk=0.92, rw_stalk=1.04, rd_club=0.66, rw_club=1.22,
+    club_start=0.76, sucker_scale=0.17, sucker_min=0.008, sucker_max=0.026,
+)
+TENTACLES = [
+    dict(
+        label='09_feeding_left', theta=6.0, scale=1.0, seed=9.4,
+        points=T09_POINTS,
+        twist=[0, 0, 0, 0, 0, 0, 0, 0, 0, -10, -25, -45, -65, -80, -92, -100, -105, -108],
+        **TENTACLE_COMMON,
+    ),
+    dict(
+        label='10_feeding_right', theta=174.0, scale=1.0, seed=10.7,
+        points=T10_POINTS,
+        twist=[0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 25, 45, 65, 80, 92, 100, 105, 108],
+        **TENTACLE_COMMON,
+    ),
+]
+
+APPENDAGES = ARMS + TENTACLES
 
 
 # ---------------------------------------------------------------------------
@@ -344,26 +422,26 @@ def make_stamp(surface, normal, ru, rv, rings=10, rot=0.0, phase=0.0):
 
 
 def body_stamps():
-    """A few loose, partial thumbprint whorls pressed into the body clay."""
+    """Loose, partial thumbprint whorls pressed into the mantle clay."""
     stamps = []
-    # big fingerprint on the front-left of the hood (hero side)
-    p, n = body_front_surface(0.315, 1.875)
-    stamps.append(make_stamp(p, n, 0.155, 0.205, rings=10, rot=0.45, phase=0.4))
-    # back of the hood
-    p = body_back_surface(-0.180, 2.060)
-    stamps.append(make_stamp(p, (0.0, 1.0, 0.0), 0.180, 0.225, rings=11, rot=0.15, phase=1.1))
+    # big fingerprint on the front-left of the mantle (hero side)
+    p, n = body_front_surface(0.225, 2.040)
+    stamps.append(make_stamp(p, n, 0.135, 0.190, rings=10, rot=0.45, phase=0.4))
+    # back of the mantle
+    p = body_back_surface(-0.170, 2.180)
+    stamps.append(make_stamp(p, (0.0, 1.0, 0.0), 0.155, 0.205, rings=11, rot=0.15, phase=1.1))
     # left flank above the raised arm
-    rx, ry, xc, yc = body_eval(1.610)
-    th = math.radians(-30.0)
-    p = Vector((xc + rx * math.cos(th), yc + ry * math.sin(th), 1.610))
+    rx, ry, xc, yc = body_eval(1.760)
+    th = math.radians(-28.0)
+    p = Vector((xc + rx * math.cos(th), yc + ry * math.sin(th), 1.760))
     stamps.append(make_stamp(p, (math.cos(th) / rx, math.sin(th) / ry, 0.0),
-                             0.105, 0.145, rings=8, rot=0.2, phase=0.9))
-    # right rear side
-    rx, ry, xc, yc = body_eval(1.780)
-    th = math.radians(168.0)
-    p = Vector((xc + rx * math.cos(th), yc + ry * math.sin(th), 1.780))
+                             0.090, 0.130, rings=8, rot=0.2, phase=0.9))
+    # right rear side of the mantle
+    rx, ry, xc, yc = body_eval(1.980)
+    th = math.radians(165.0)
+    p = Vector((xc + rx * math.cos(th), yc + ry * math.sin(th), 1.980))
     stamps.append(make_stamp(p, (math.cos(th) / rx, math.sin(th) / ry, 0.0),
-                             0.135, 0.165, rings=9, rot=-0.3, phase=2.2))
+                             0.115, 0.150, rings=9, rot=-0.3, phase=2.2))
     return stamps
 
 
@@ -391,7 +469,7 @@ def make_clay_material(name, base_hex, dark_hex, light_hex,
                        subsurface=0.07, sub_radius=(1.0, 0.42, 0.16),
                        sub_scale=0.10, ramp_positions=(0.33, 0.50, 0.67),
                        coat=0.0, coat_rough=0.25, emission=None,
-                       emission_strength=0.0):
+                       emission_strength=0.0, chromatophores=None):
     """Hand-worked matte polymer clay.
 
     Bump chain: broad hand lumps -> soft skin pebble -> real projected
@@ -457,7 +535,63 @@ def make_clay_material(name, base_hex, dark_hex, light_hex,
     mid = el.new(ramp_positions[1])
     mid.color = cs.hex_lin(base_hex)
     links.new(m_s.outputs[0], ramp.inputs['Fac'])
-    links.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])
+
+    # ---- squid chromatophores: sparse warm-amber dots pressed into the clay ---
+    if chromatophores:
+        vscale, vrad, gate_lo, gate_hi, strength = chromatophores
+        vor = nodes.new('ShaderNodeTexVoronoi')
+        vor.voronoi_dimensions = '3D'
+        vor.feature = 'F1'
+        vor.distance = 'EUCLIDEAN'
+        vor.location = (-520, 110)
+        vor.inputs['Scale'].default_value = vscale
+        vor.inputs['Randomness'].default_value = 1.0
+        links.new(tex.outputs['Object'], vor.inputs['Vector'])
+        dm = nodes.new('ShaderNodeMapRange')
+        dm.location = (-300, 110)
+        dm.clamp = True
+        dm.interpolation_type = 'SMOOTHSTEP'
+        dm.inputs['From Min'].default_value = 0.045
+        dm.inputs['From Max'].default_value = vrad
+        dm.inputs['To Min'].default_value = 1.0
+        dm.inputs['To Max'].default_value = 0.0
+        links.new(vor.outputs['Distance'], dm.inputs['Value'])
+        gn = nodes.new('ShaderNodeTexNoise')
+        gn.location = (-520, -150)
+        gn.inputs['Scale'].default_value = 4.2
+        gn.inputs['Detail'].default_value = 2.2
+        gn.inputs['Roughness'].default_value = 0.52
+        gn.inputs['Distortion'].default_value = 0.25
+        links.new(tex.outputs['Object'], gn.inputs['Vector'])
+        gr = nodes.new('ShaderNodeMapRange')
+        gr.location = (-300, -150)
+        gr.clamp = True
+        gr.interpolation_type = 'SMOOTHSTEP'
+        gr.inputs['From Min'].default_value = gate_lo
+        gr.inputs['From Max'].default_value = gate_hi
+        gr.inputs['To Min'].default_value = 0.0
+        gr.inputs['To Max'].default_value = 1.0
+        links.new(gn.outputs['Fac'], gr.inputs['Value'])
+        m_dot = nodes.new('ShaderNodeMath')
+        m_dot.operation = 'MULTIPLY'
+        m_dot.location = (-60, 20)
+        links.new(dm.outputs['Result'], m_dot.inputs[0])
+        links.new(gr.outputs['Result'], m_dot.inputs[1])
+        m_fac = nodes.new('ShaderNodeMath')
+        m_fac.operation = 'MULTIPLY'
+        m_fac.location = (90, 20)
+        links.new(m_dot.outputs[0], m_fac.inputs[0])
+        m_fac.inputs[1].default_value = strength
+        mix = nodes.new('ShaderNodeMixRGB')
+        mix.blend_type = 'MIX'
+        mix.location = (280, 210)
+        links.new(m_fac.outputs[0], mix.inputs['Fac'])
+        links.new(ramp.outputs['Color'], mix.inputs['Color1'])
+        dot = cs.hex_lin(COL_CHROMA)
+        mix.inputs['Color2'].default_value = tuple(dot[:3]) + (1.0,)
+        links.new(mix.outputs['Color'], bsdf.inputs['Base Color'])
+    else:
+        links.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])
 
     # ---- surface response ----------------------------------------------------
     bsdf.inputs['Roughness'].default_value = roughness
@@ -658,8 +792,11 @@ def make_stage_material():
 
 def make_materials():
     mats = {}
+    # chromatophores tuple: (voronoi scale, dot radius, gate lo, gate hi, strength)
+    CHROMA_BODY = (9.5, 0.210, 0.44, 0.60, 0.78)
+    CHROMA_ARM = (11.0, 0.205, 0.45, 0.61, 0.62)
     mats['body'] = make_clay_material(
-        'Clay_Octopus_ButterYellow', *COL_BODY,
+        'Clay_Squid_ButterYellow', *COL_BODY,
         roughness=0.84, spec=0.27, sheen=0.10,
         coarse=(4.6, 5.0, 0.26, 0.012),
         pebble=(24.0, 3.0, 0.22, 0.0055),
@@ -667,20 +804,32 @@ def make_materials():
         fine=(170.0, 2.4, 0.32, 0.0028),
         color_scale=(2.7, 21.0), subsurface=0.070,
         sub_radius=(1.0, 0.42, 0.16), sub_scale=0.080,
+        chromatophores=CHROMA_BODY,
     )
-    # Same butter-yellow clay for the arm tubes, without body-space thumb stamps
-    # (each tentacle is its own object with local coordinates).
+    # Same butter-yellow clay for the appendage tubes, fins, collar and funnel,
+    # without body-space thumb stamps (each is its own object).
     mats['tentacle'] = make_clay_material(
-        'Clay_Octopus_ButterYellow_Tentacle', *COL_BODY,
+        'Clay_Squid_ButterYellow_Tentacle', *COL_BODY,
         roughness=0.84, spec=0.27, sheen=0.10,
         coarse=(4.2, 5.0, 0.26, 0.012),
         pebble=(22.0, 3.4, 0.26, 0.0055),
         fine=(165.0, 2.4, 0.32, 0.0028),
         color_scale=(2.7, 21.0), subsurface=0.070,
         sub_radius=(1.0, 0.42, 0.16), sub_scale=0.080,
+        chromatophores=CHROMA_ARM,
+    )
+    mats['fin'] = make_clay_material(
+        'Clay_Squid_ButterYellow_Fin', *COL_BODY,
+        roughness=0.84, spec=0.27, sheen=0.10,
+        coarse=(4.0, 5.0, 0.28, 0.012),
+        pebble=(20.0, 3.4, 0.24, 0.0052),
+        fine=(165.0, 2.4, 0.32, 0.0028),
+        color_scale=(2.9, 22.0), subsurface=0.085,
+        sub_radius=(1.0, 0.46, 0.18), sub_scale=0.085,
+        chromatophores=(10.5, 0.205, 0.44, 0.61, 0.80),
     )
     mats['sucker'] = make_clay_material(
-        'Clay_Octopus_SuckerCream', *COL_SUCKER,
+        'Clay_Squid_SuckerCream', *COL_SUCKER,
         roughness=0.78, spec=0.30, sheen=0.08,
         coarse=(12.0, 3.0, 0.10, 0.006),
         pebble=None,
@@ -690,7 +839,7 @@ def make_materials():
         ramp_positions=(0.30, 0.50, 0.70),
     )
     mats['eye'] = make_clay_material(
-        'Clay_Octopus_CharcoalEye', *COL_EYE,
+        'Clay_Squid_CharcoalEye', *COL_EYE,
         roughness=0.58, spec=0.28, sheen=0.0,
         coarse=(9.0, 3.0, 0.10, 0.004),
         pebble=None,
@@ -700,7 +849,7 @@ def make_materials():
         ramp_positions=(0.34, 0.50, 0.66),
     )
     mats['glint'] = make_clay_material(
-        'Clay_Octopus_WarmGlint', '#FFF7E6', '#F0E2C4', '#FFFFFF',
+        'Clay_Squid_WarmGlint', '#FFF7E6', '#F0E2C4', '#FFFFFF',
         roughness=0.34, spec=0.35, sheen=0.0,
         coarse=None, pebble=None,
         fine=(85.0, 1.5, 0.05, 0.001),
@@ -708,13 +857,32 @@ def make_materials():
         emission='#FFF2D6', emission_strength=0.25,
     )
     mats['blush'] = make_clay_material(
-        'Clay_Octopus_ApricotBlush', *COL_BLUSH,
+        'Clay_Squid_ApricotBlush', *COL_BLUSH,
         roughness=0.86, spec=0.24, sheen=0.12,
         coarse=(15.0, 3.0, 0.12, 0.006),
         pebble=None,
         fine=(165.0, 2.2, 0.24, 0.0026),
         color_scale=(6.0, 26.0), subsurface=0.09,
         sub_radius=(1.0, 0.38, 0.12), sub_scale=0.06,
+    )
+    mats['beak'] = make_clay_material(
+        'Clay_Squid_ChitinBeak', *COL_BEAK,
+        roughness=0.46, spec=0.34, sheen=0.0,
+        coarse=(11.0, 3.0, 0.10, 0.004),
+        pebble=None,
+        fine=(90.0, 2.0, 0.16, 0.0016),
+        color_scale=(6.0, 30.0), subsurface=0.0,
+        coat=0.18, coat_rough=0.30,
+        ramp_positions=(0.34, 0.50, 0.66),
+    )
+    mats['funnel_inner'] = make_clay_material(
+        'Clay_Squid_FunnelDark', *COL_FUNNEL_INNER,
+        roughness=0.62, spec=0.24, sheen=0.0,
+        coarse=(12.0, 3.0, 0.10, 0.004),
+        pebble=None,
+        fine=(120.0, 2.0, 0.14, 0.0018),
+        color_scale=(7.0, 32.0), subsurface=0.0,
+        ramp_positions=(0.34, 0.50, 0.66),
     )
     mats['stage'] = make_stage_material()
     return mats
@@ -725,7 +893,7 @@ def make_materials():
 # ---------------------------------------------------------------------------
 
 def build_body(collection, material, root):
-    n_z, n_phi = 156, 120
+    n_z, n_phi = 168, 128
     ang = 2.0 * math.pi / n_phi
     verts, faces = [], []
     for i in range(n_z):
@@ -735,14 +903,14 @@ def build_body(collection, material, root):
         for j in range(n_phi):
             ph = ang * j
             # subtle hand-rolled asymmetry (never perfectly turned on a wheel)
-            wob = (1.0 + 0.012 * math.sin(2.0 * ph + 0.6 + z * 1.1) +
-                   0.008 * math.sin(3.0 * ph - 0.4 + z * 1.9) +
-                   0.005 * math.sin(5.0 * ph + 1.7))
-            # superellipse: just a touch squarer than a pure circle at the bulb
-            c, s = math.cos(ph), math.sin(ph)
-            e = 2.0 / 2.06
+            wob = (1.0 + 0.011 * math.sin(2.0 * ph + 0.6 + z * 1.0) +
+                   0.007 * math.sin(3.0 * ph - 0.4 + z * 1.6) +
+                   0.004 * math.sin(5.0 * ph + 1.7))
+            # superellipse: almost round, just a touch of hand-rolled squareness
+            c, s_ = math.cos(ph), math.sin(ph)
+            e = 2.0 / 2.02
             sx = math.copysign(abs(c) ** e, c)
-            sy = math.copysign(abs(s) ** e, s)
+            sy = math.copysign(abs(s_) ** e, s_)
             verts.append((xc + rx * sx * wob, yc + ry * sy * wob, z))
     for i in range(n_z - 1):
         for j in range(n_phi):
@@ -764,37 +932,45 @@ def build_body(collection, material, root):
     for j in range(n_phi):
         faces.append((c_top, base + j, base + (j + 1) % n_phi))
 
-    obj = cs.mesh_object('Octopus_Body', verts, faces, collection, material)
+    obj = cs.mesh_object('Squid_Body', verts, faces, collection, material)
     me = obj.data
     me.update()
 
-    # Sculpt displacement: hand lumps, a soft hood fold, thumb dents, and warm
-    # little root swells where the eight arms tuck under the bulb.
+    # Sculpt displacement: hand lumps, a soft neck/collar crease, thumb dents,
+    # and little root swells where the 8 arms + 2 feeding tentacles tuck in.
     normals = [v.normal.copy() for v in me.vertices]
-    sock_angles = [math.radians(t['theta']) for t in TENTACLES]
+    arm_angles = [math.radians(t['theta']) for t in ARMS]
+    tent_angles = [math.radians(t['theta']) for t in TENTACLES]
     dents = body_dents()
     new_co = []
     for v, nrm in zip(me.vertices, normals):
         p = v.co.copy()
-        d = 0.017 * fbm((p.x, p.y, p.z), octaves=3, freq=1.55, offset=0.8)
-        d += 0.0055 * fbm((p.x, p.y, p.z), octaves=2, freq=5.6, offset=17.0)
-        # stronger, slightly asymmetric mantle-hood fold around z ~ 1.345
-        fold = gauss(p.z, 1.345, 0.050)
-        d -= 0.015 * fold
-        d += 0.008 * fold * math.sin(3.0 * math.atan2(p.y, p.x) + 0.8)
+        d = 0.015 * fbm((p.x, p.y, p.z), octaves=3, freq=1.55, offset=0.8)
+        d += 0.0050 * fbm((p.x, p.y, p.z), octaves=2, freq=5.6, offset=17.0)
+        # neck crease under the collar rim, slightly asymmetric
+        fold = gauss(p.z, 1.132, 0.034)
+        d -= 0.014 * fold
+        d += 0.006 * fold * math.sin(3.0 * math.atan2(p.y, p.x) + 0.8)
         # thumb-press dents
         for c, depth, sigma in dents:
             dist2 = (p - c).length_squared
             if dist2 < (sigma * 3.4) ** 2:
                 d -= depth * math.exp(-0.5 * dist2 / (sigma * sigma))
-        # arm-root sockets on the lower bulb
-        ang_v = math.atan2(p.y + 0.03, p.x)
+        # arm-root sockets around the lower head (z ~ 0.80)
+        ang_v = math.atan2(p.y + 0.02, p.x)
         sv = 0.0
-        if 0.60 < p.z < 1.05:
-            for sa in sock_angles:
+        if 0.60 < p.z < 1.04:
+            for sa in arm_angles:
                 dp = wrap_pi(ang_v - sa)
-                sv += math.exp(-0.5 * (dp / 0.30) ** 2)
-            d += 0.020 * min(1.0, sv) * gauss(p.z, 0.82, 0.13)
+                sv += math.exp(-0.5 * (dp / 0.27) ** 2)
+            d += 0.019 * min(1.0, sv) * gauss(p.z, 0.82, 0.12)
+        # feeding-tentacle root sockets (ventrolateral, a little lower)
+        st = 0.0
+        if 0.62 < p.z < 0.90:
+            for sa in tent_angles:
+                dp = wrap_pi(ang_v - sa)
+                st += math.exp(-0.5 * (dp / 0.22) ** 2)
+            d += 0.013 * min(1.0, st) * gauss(p.z, 0.75, 0.09)
         q = p + nrm * d
         new_co.append(q)
     for v, q in zip(me.vertices, new_co):
@@ -803,6 +979,334 @@ def build_body(collection, material, root):
     obj.parent = root
     obj['part'] = 'body'
     return obj
+
+
+# ---------------------------------------------------------------------------
+# Squid-specific clay parts: fins, collar, funnel / siphon, beak
+# ---------------------------------------------------------------------------
+
+def _chain_frame(chain, w0):
+    """Tangents + parallel-transported (width, normal) frame along a chain."""
+    n = len(chain)
+    tangents = []
+    for i in range(n):
+        if i == 0:
+            t = chain[1] - chain[0]
+        elif i == n - 1:
+            t = chain[-1] - chain[-2]
+        else:
+            t = chain[i + 1] - chain[i - 1]
+        tangents.append(t.normalized())
+    Ws, Ns = [], []
+    w = Vector(w0)
+    w = (w - tangents[0] * w.dot(tangents[0]))
+    if w.length < 1e-5:
+        w = Vector((1.0, 0.0, 0.0))
+    Ws.append(w.normalized())
+    Ns.append(tangents[0].cross(Ws[0]).normalized())
+    for i in range(1, n):
+        q = tangents[i - 1].rotation_difference(tangents[i])
+        w = q @ Ws[i - 1]
+        w = (w - tangents[i] * w.dot(tangents[i])).normalized()
+        Ws.append(w)
+        Ns.append(tangents[i].cross(w).normalized())
+    return tangents, Ws, Ns
+
+
+def _chain_s(chain):
+    lens = [0.0]
+    for i in range(1, len(chain)):
+        lens.append(lens[-1] + (chain[i] - chain[i - 1]).length)
+    total = lens[-1] if lens[-1] > 1e-9 else 1.0
+    return [l / total for l in lens], total
+
+
+def _sweep_tube(name, spine_pts, wa_keys, wb_keys, collection, material, root,
+                n_per_seg=8, n_sides=24, w0=(0.0, 1.0, 0.0), phase=0.0,
+                mod=0.022, n_ref_keys=None, cap_ext=(0.55, 0.55)):
+    """Closed hand-rolled clay tube swept along spine_pts.
+
+    wa_keys / wb_keys: [(t, half_extent), ...] along the spine (t in 0..1).
+    """
+    ctrl = [Vector(p) for p in spine_pts]
+    chain = catmull_chain(ctrl, n_per_seg)
+    ss, total = _chain_s(chain)
+    # t parameter is the control-polygon arc fraction (matches wa/wb keys)
+    ctrl_ss, _ = _chain_s(ctrl)
+    def prof(keys, s):
+        # map chain s onto the control points' arc fraction
+        n = len(ctrl)
+        lo, hi = 0, n - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if ctrl_ss[mid] <= s:
+                lo = mid
+            else:
+                hi = mid
+        f = 0.0 if ctrl_ss[hi] == ctrl_ss[lo] else (s - ctrl_ss[lo]) / (ctrl_ss[hi] - ctrl_ss[lo])
+        t = (lo + f) / (n - 1)
+        return hermite_keys(keys, t, monotone=False)[0]
+    tangents, Ws, Ns = _chain_frame(chain, w0)
+    n = len(chain)
+    va = [max(0.004, prof(wa_keys, s)) for s in ss]
+    vb = [max(0.004, prof(wb_keys, s)) for s in ss]
+    verts, faces = [], []
+    for i in range(n):
+        for j in range(n_sides):
+            a = 2.0 * math.pi * j / n_sides
+            m = 1.0 + mod * math.sin(2.0 * a + phase + ss[i] * 3.4) + mod * 0.55 * math.sin(3.0 * a - phase * 0.7 + ss[i] * 5.1)
+            p = chain[i] + Ws[i] * (math.cos(a) * va[i] * m) + Ns[i] * (math.sin(a) * vb[i] * m)
+            verts.append(tuple(p))
+    for i in range(n - 1):
+        for j in range(n_sides):
+            jn = (j + 1) % n_sides
+            faces.append((i * n_sides + j, i * n_sides + jn,
+                          (i + 1) * n_sides + jn, (i + 1) * n_sides + j))
+    # end caps (rounded centres slightly beyond the ends)
+    c0 = len(verts)
+    verts.append(tuple(chain[0] - tangents[0] * (va[0] * cap_ext[0])))
+    for j in range(n_sides):
+        faces.append((c0, (j + 1) % n_sides, j))
+    c1 = len(verts)
+    verts.append(tuple(chain[-1] + tangents[-1] * (vb[-1] * cap_ext[1])))
+    bse = (n - 1) * n_sides
+    for j in range(n_sides):
+        faces.append((c1, bse + j, bse + (j + 1) % n_sides))
+    me = bpy.data.meshes.new(name + '_mesh')
+    me.from_pydata(verts, [], faces)
+    me.update()
+    me.materials.append(material)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    obj = bpy.data.objects.new(name, me)
+    collection.objects.link(obj)
+    obj['part'] = 'body_part'
+    # recalc outward normals
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    if root is not None:
+        obj.parent = root
+    return obj, {'chain': chain, 'ss': ss, 'total': total, 'tangents': tangents,
+                 'Ws': Ws, 'Ns': Ns, 'va': va, 'vb': vb}
+
+
+def build_fin(side, collection, material, root, body):
+    """Paired soft clay fin at the posterior mantle apex (squid tail fin)."""
+    sgn = 1.0 if side == 'L' else -1.0
+    spine = [
+        (sgn * 0.140, 0.035, 2.900),
+        (sgn * 0.300, 0.060, 3.000),
+        (sgn * 0.500, 0.100, 3.030),
+        (sgn * 0.700, 0.155, 2.980),
+        (sgn * 0.880, 0.220, 2.860),
+        (sgn * 1.020, 0.280, 2.700),
+        (sgn * 1.100, 0.320, 2.520),
+    ]
+    widths = [(0.00, 0.085), (0.14, 0.175), (0.32, 0.230), (0.52, 0.225),
+              (0.72, 0.182), (0.88, 0.108), (1.00, 0.028)]
+    thicks = [(0.00, 0.052), (0.14, 0.068), (0.32, 0.072), (0.52, 0.067),
+              (0.72, 0.057), (0.88, 0.042), (1.00, 0.018)]
+    obj, _ = _sweep_tube(f'Squid_Fin_{side}', spine, widths, thicks,
+                         collection, material, root, n_per_seg=10, n_sides=28,
+                         w0=(0.0, 0.0, 1.0), phase=(0.4 if side == 'L' else 2.1),
+                         mod=0.020)
+    obj.location = (0.0, 0.0, 0.0)
+    obj.parent = body
+    obj['part'] = 'fin'
+    obj['side'] = side
+    return obj
+
+
+def build_collar(collection, material, root, body):
+    """Rolled clay rim around the neck = the mantle opening (squid collar)."""
+    n_major, n_minor = 76, 16
+    zc = 1.142
+    rx, ry, xc, yc = 0.366, 0.348, 0.0, 0.008
+    r_rad, r_vert = 0.043, 0.050
+    verts, faces = [], []
+    for i in range(n_major):
+        ph = 2.0 * math.pi * i / n_major
+        c, s_ = math.cos(ph), math.sin(ph)
+        z = zc + 0.006 * math.sin(2.0 * ph + 0.5) + 0.004 * math.sin(3.0 * ph + 1.1)
+        wob = 1.0 + 0.012 * math.sin(3.0 * ph + 0.8) + 0.007 * math.sin(5.0 * ph + 2.0)
+        cx = xc + rx * c * wob
+        cy = yc + ry * s_ * wob
+        # outward radial dir of the ellipse
+        nrm = Vector((c / rx, s_ / ry, 0.0)).normalized()
+        for j in range(n_minor):
+            ps = 2.0 * math.pi * j / n_minor
+            p = Vector((cx, cy, z)) + nrm * (math.cos(ps) * r_rad * (1.0 + 0.03 * math.sin(3.0 * ps + ph * 2.0))) + Vector((0.0, 0.0, math.sin(ps) * r_vert))
+            verts.append(tuple(p))
+    for i in range(n_major):
+        inext = (i + 1) % n_major
+        for j in range(n_minor):
+            jn = (j + 1) % n_minor
+            faces.append((i * n_minor + j, inext * n_minor + j,
+                          inext * n_minor + jn, i * n_minor + jn))
+    me = bpy.data.meshes.new('Squid_Collar_mesh')
+    me.from_pydata(verts, [], faces)
+    me.update()
+    me.materials.append(material)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    obj = bpy.data.objects.new('Squid_Collar', me)
+    collection.objects.link(obj)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    obj.parent = body
+    obj['part'] = 'collar'
+    return obj
+
+
+def build_funnel(collection, mats, root, body):
+    """Ventral funnel / siphon: muscular clay spout + dark recessed opening."""
+    spine = [
+        (0.0, -0.300, 1.080),
+        (0.0, -0.385, 1.072),
+        (0.0, -0.470, 1.060),
+        (0.0, -0.555, 1.044),
+        (0.0, -0.625, 1.028),
+        (0.0, -0.672, 1.016),
+    ]
+    wa = [(0.0, 0.062), (0.20, 0.068), (0.50, 0.058), (0.75, 0.056),
+          (0.90, 0.068), (1.00, 0.086)]
+    wb = [(0.0, 0.068), (0.20, 0.072), (0.50, 0.062), (0.75, 0.060),
+          (0.90, 0.072), (1.00, 0.090)]
+    tube, info = _sweep_tube('Squid_Funnel', spine, wa, wb, collection,
+                             mats['fin'], root, n_per_seg=8, n_sides=28,
+                             w0=(1.0, 0.0, 0.0), phase=1.3, mod=0.016,
+                             cap_ext=(0.45, 0.02))
+    tube.location = (0.0, 0.0, 0.0)
+    tube.parent = body
+    tube['part'] = 'funnel'
+    # dark opening patch seated at the flared distal tip
+    P = info['chain'][-1]
+    T = info['tangents'][-1]
+    W = info['Ws'][-1]
+    N = info['Ns'][-1]
+    ru, rv = 0.054, 0.057
+    n_r, n_th = 6, 28
+    verts, faces = [], []
+    out = T
+    verts.append(tuple(P + out * 0.010))
+    for i in range(1, n_r + 1):
+        r = i / n_r
+        h = 0.010 - 0.020 * (r ** 2)
+        for j in range(n_th):
+            th = 2.0 * math.pi * j / n_th
+            p = P + out * h + W * (math.cos(th) * ru * r) + N * (math.sin(th) * rv * r)
+            verts.append(tuple(p))
+    back_c = len(verts)
+    verts.append(tuple(P - out * 0.016))
+    for j in range(n_th):
+        faces.append((0, 1 + j, 1 + (j + 1) % n_th))
+    for i in range(n_r - 1):
+        a0 = 1 + i * n_th
+        b0 = 1 + (i + 1) * n_th
+        for j in range(n_th):
+            jn = (j + 1) % n_th
+            faces.append((a0 + j, b0 + j, b0 + jn, a0 + jn))
+    last = 1 + (n_r - 1) * n_th
+    for j in range(n_th):
+        faces.append((back_c, last + (j + 1) % n_th, last + j))
+    me = bpy.data.meshes.new('Squid_FunnelOpening_mesh')
+    me.from_pydata(verts, [], faces)
+    me.update()
+    me.materials.append(mats['funnel_inner'])
+    for poly in me.polygons:
+        poly.use_smooth = True
+    opening = bpy.data.objects.new('Squid_FunnelOpening', me)
+    collection.objects.link(opening)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    opening.parent = body
+    opening['part'] = 'funnel_opening'
+    return tube, opening
+
+
+def _build_mandible(name, centers, hw_keys, hd_keys, collection, material, root, body, n_sub=8, n_sides=20):
+    ctrl = [Vector(p) for p in centers]
+    chain = catmull_chain(ctrl, n_sub)
+    ss, _ = _chain_s(chain)
+    ctrl_ss, _ = _chain_s(ctrl)
+    def prof(keys, s):
+        n = len(ctrl)
+        lo, hi = 0, n - 1
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            if ctrl_ss[mid] <= s:
+                lo = mid
+            else:
+                hi = mid
+        f = 0.0 if ctrl_ss[hi] == ctrl_ss[lo] else (s - ctrl_ss[lo]) / (ctrl_ss[hi] - ctrl_ss[lo])
+        return hermite_keys(keys, (lo + f) / (n - 1), monotone=False)[0]
+    n = len(chain)
+    verts, faces = [], []
+    for i in range(n):
+        hw = max(0.003, prof(hw_keys, ss[i]))
+        hd = max(0.003, prof(hd_keys, ss[i]))
+        for j in range(n_sides):
+            a = 2.0 * math.pi * j / n_sides
+            p = chain[i] + Vector((math.cos(a) * hw, math.sin(a) * hd, 0.0))
+            verts.append(tuple(p))
+    for i in range(n - 1):
+        for j in range(n_sides):
+            jn = (j + 1) % n_sides
+            faces.append((i * n_sides + j, i * n_sides + jn,
+                          (i + 1) * n_sides + jn, (i + 1) * n_sides + j))
+    c0 = len(verts)
+    verts.append(tuple(chain[0] + Vector((0.0, 0.0, 0.004))))
+    for j in range(n_sides):
+        faces.append((c0, (j + 1) % n_sides, j))
+    c1 = len(verts)
+    verts.append(tuple(chain[-1] + Vector((0.0, 0.0, -0.004))))
+    bse = (n - 1) * n_sides
+    for j in range(n_sides):
+        faces.append((c1, bse + j, bse + (j + 1) % n_sides))
+    me = bpy.data.meshes.new(name + '_mesh')
+    me.from_pydata(verts, [], faces)
+    me.update()
+    me.materials.append(material)
+    for poly in me.polygons:
+        poly.use_smooth = True
+    obj = bpy.data.objects.new(name, me)
+    collection.objects.link(obj)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    obj.parent = body
+    obj['part'] = 'beak'
+    return obj
+
+
+def build_beak(collection, material, root, body):
+    """Tiny chitin parrot-beak under the arm crown (upper + lower mandible)."""
+    up_c = [(0.0, -0.385, 0.752), (0.0, -0.410, 0.735), (0.0, -0.436, 0.714),
+            (0.0, -0.460, 0.692), (0.0, -0.478, 0.674), (0.0, -0.488, 0.660)]
+    up_w = [(0.0, 0.076), (0.3, 0.066), (0.55, 0.052), (0.78, 0.034), (1.0, 0.008)]
+    up_d = [(0.0, 0.034), (0.3, 0.036), (0.55, 0.033), (0.78, 0.024), (1.0, 0.006)]
+    lo_c = [(0.0, -0.383, 0.688), (0.0, -0.404, 0.699), (0.0, -0.425, 0.708),
+            (0.0, -0.444, 0.715), (0.0, -0.460, 0.721), (0.0, -0.466, 0.724)]
+    lo_w = [(0.0, 0.056), (0.3, 0.048), (0.55, 0.038), (0.78, 0.024), (1.0, 0.006)]
+    lo_d = [(0.0, 0.026), (0.3, 0.028), (0.55, 0.025), (0.78, 0.017), (1.0, 0.004)]
+    up = _build_mandible('Squid_Beak_Upper', up_c, up_w, up_d, collection, material, root, body)
+    lo = _build_mandible('Squid_Beak_Lower', lo_c, lo_w, lo_d, collection, material, root, body, n_sub=6)
+    return up, lo
 
 
 # ---------------------------------------------------------------------------
@@ -906,10 +1410,10 @@ class EyeLens:
 
 
 def build_eye(cx, cz, side, collection, materials, root):
-    a, b = 0.142, 0.182
-    thickness, rim, back = 0.060, 0.006, 0.038
+    a, b = 0.150, 0.188
+    thickness, rim, back = 0.062, 0.006, 0.040
     lens = EyeLens(cx, cz, a, b, thickness, rim)
-    eye = build_body_lens(f'Octopus_Eye_{side}', cx, cz, a, b, thickness, rim, back,
+    eye = build_body_lens(f'Squid_Eye_{side}', cx, cz, a, b, thickness, rim, back,
                           collection, materials['eye'], center_fn=body_front_surface,
                           power=0.62, n_r=18, n_theta=64)
     eye.parent = root
@@ -918,8 +1422,8 @@ def build_eye(cx, cz, side, collection, materials, root):
     # Catchlights: pressed warm-white clay dots on the eye dome.  Both eyes get
     # their main glint toward the viewer's upper-left, so the light reads as one key.
     glint_specs = [
-        (-0.041, 0.062, 0.035, 0.045, 26.0),
-        (0.050, -0.050, 0.016, 0.019, -18.0),
+        (-0.043, 0.064, 0.036, 0.047, 26.0),
+        (0.052, -0.052, 0.017, 0.020, -18.0),
     ]
     glint_objs = []
     for gi, (du, dv, ga, gb, grot) in enumerate(glint_specs):
@@ -967,7 +1471,7 @@ def build_eye(cx, cz, side, collection, materials, root):
         bot = len(gverts) - 1
         for j in range(n_ring):
             gfaces.append((bot, last + (j + 1) % n_ring, last + j))
-        gobj = cs.mesh_object(f'Octopus_Glint_{side}_{gi + 1}', gverts, gfaces,
+        gobj = cs.mesh_object(f'Squid_Glint_{side}_{gi + 1}', gverts, gfaces,
                               collection, materials['glint'])
         gobj.parent = root
         gobj['part'] = 'eye_glint'
@@ -976,7 +1480,7 @@ def build_eye(cx, cz, side, collection, materials, root):
 
 
 def build_blush(cx, cz, side, collection, materials, root):
-    obj = build_body_lens(f'Octopus_Blush_{side}', cx, cz, 0.094, 0.056,
+    obj = build_body_lens(f'Squid_Blush_{side}', cx, cz, 0.086, 0.052,
                           0.008, 0.0015, 0.018, collection, materials['blush'],
                           rot_deg=(-8.0 if cx > 0 else 8.0), power=0.76,
                           n_r=10, n_theta=40)
@@ -1031,12 +1535,23 @@ def build_sucker_local(R, n_seg=12, phase=0.0):
 
 def build_tentacle(spec, index, collection, materials, root, norm_total=None,
                    sucker_plan=None):
+    """Swept clay appendage with suckers.
+
+    `kind='arm'`: shorter, tapering arm with 2 staggered sucker rows for most
+    of its underside and a single row near the tip.
+    `kind='tentacle'`: long feeding tentacle -- slender round stalk with NO
+    suckers, then a flattened lanceolate club bearing 4 rows of small suckers.
+    """
+    kind = spec.get('kind', 'arm')
     n_per_seg = 20
     # 1) control polygon -> smooth centreline via Catmull-Rom
-    pts = []
-    for r, a, z in zip(spec['r'], spec['a'], spec['z']):
-        th = math.radians(spec['theta'] + a)
-        pts.append((r * math.cos(th), r * math.sin(th), z))
+    if spec.get('points') is not None:
+        pts = [tuple(p) for p in spec['points']]
+    else:
+        pts = []
+        for r, a, z in zip(spec['r'], spec['a'], spec['z']):
+            th = math.radians(spec['theta'] + a)
+            pts.append((r * math.cos(th), r * math.sin(th), z))
     chain = catmull_chain(pts, n_per_seg)
     n = len(chain)
 
@@ -1047,27 +1562,40 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
     total = lens[-1]
     ss = [l / total for l in lens]
 
-    # 3) radii from the sleek taper profile, with gentle hand-rolled variation
+    # cross-section axis ratios (underside D, lateral S); the feeding-tentacle
+    # club flattens and widens toward its distal end
+    club_start = spec.get('club_start', 0.76)
+
+    def ratios(sv):
+        if kind == 'tentacle':
+            b = smoothstep(club_start - 0.05, club_start + 0.03, sv)
+            return (lerp(spec.get('rd_stalk', 0.92), spec.get('rd_club', 0.66), b),
+                    lerp(spec.get('rw_stalk', 1.04), spec.get('rw_club', 1.22), b))
+        return spec.get('rd', 0.935), spec.get('rw', 1.055)
+
+    # 3) radii from the taper / club profile, with gentle hand-rolled variation
+    rad_keys = spec.get('rad_keys', RAD_KEYS)
     radii = []
-    for i, s in enumerate(ss):
-        r = hermite_keys(RAD_KEYS, s, monotone=True)[0]
-        r = max(0.018, r) * spec['scale']
-        var = 1.0 + 0.022 * math.sin(s * 17.0 + spec['seed'] * 2.1) + 0.012 * math.sin(s * 41.0 + 1.3)
+    for i, s_ in enumerate(ss):
+        r = hermite_keys(rad_keys, s_, monotone=(kind != 'tentacle'))[0]
+        r = max(0.014, r) * spec['scale']
+        var = 1.0 + 0.020 * math.sin(s_ * 17.0 + spec['seed'] * 2.1) + 0.010 * math.sin(s_ * 41.0 + 1.3)
         radii.append(r * var)
 
     # 4) whisper of lateral hand wobble (zero at root and tip)
     centers = []
     for i, p in enumerate(chain):
-        s = ss[i]
-        fade = math.sin(math.pi * s) ** 1.4
-        wob = Vector((fbm((s * 3.2, 0.3, spec['seed']), 2, 1.0) * 0.024,
-                      fbm((s * 3.2, 5.1, spec['seed'] + 2.0), 2, 1.0) * 0.024,
+        s_ = ss[i]
+        fade = math.sin(math.pi * s_) ** 1.4
+        wob_amp = 0.024 if kind == 'arm' else 0.016
+        wob = Vector((fbm((s_ * 3.2, 0.3, spec['seed']), 2, 1.0) * wob_amp,
+                      fbm((s_ * 3.2, 5.1, spec['seed'] + 2.0), 2, 1.0) * wob_amp,
                       0.0)) * fade
         centers.append(p + wob)
 
     # 5) keep every grounded section resting on z=0 without sinking
     for i in range(n):
-        floor = radii[i] * 0.935 + 0.010
+        floor = radii[i] * ratios(ss[i])[0] + 0.010
         if centers[i].z < floor:
             centers[i].z = floor
 
@@ -1095,8 +1623,7 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
             d = Ds[i - 1]
         Ds.append(d.normalized())
 
-    # 6b) optional gentle roll of the sucker side along the arm (piano "hand" arm
-    # turns its palm out toward the viewer near the lifted tip)
+    # 6b) optional gentle roll of the sucker side along the arm / club
     if spec.get('twist'):
         m = len(spec['twist'])
         tw_keys = [(k / (m - 1), spec['twist'][k]) for k in range(m)]
@@ -1111,27 +1638,28 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
 
     # Precompute per-ring cross-section softness modulation (hand-rolled ropes)
     def section_mod(i, a):
-        s = ss[i]
+        s_ = ss[i]
         mod = 1.0
-        mod += 0.024 * math.sin(2.0 * a + phase * 1.3 + s * 4.6)
-        mod += 0.018 * math.sin(3.0 * a - 0.6 + phase + s * 7.0)
+        mod += 0.024 * math.sin(2.0 * a + phase * 1.3 + s_ * 4.6)
+        mod += 0.018 * math.sin(3.0 * a - 0.6 + phase + s_ * 7.0)
         # soft skin papillae: only on the upper half (cos a < 0 means away from underside D)
         top = max(0.0, -math.cos(a)) ** 1.6
         if top > 0.0:
-            pv = fbm((s * 17.0 + phase, 2.4 * math.cos(a) + 3.0 * math.sin(a),
+            pv = fbm((s_ * 17.0 + phase, 2.4 * math.cos(a) + 3.0 * math.sin(a),
                       phase * 0.7 + 1.3 * math.sin(a * 2.0)), octaves=2, freq=1.0, offset=4.0)
-            mod += 0.060 * top * max(0.0, pv + 0.15)
+            mod += (0.060 if kind == 'arm' else 0.040) * top * max(0.0, pv + 0.15)
         return mod
 
     def section_point(i, a):
         r = radii[i]
-        rd = r * 0.935
-        rw = r * 1.055
+        rd_k, rw_k = ratios(ss[i])
+        rd = r * rd_k
+        rw = r * rw_k
         m = section_mod(i, a)
         D = Ds[i]
         S = tangents[i].cross(D).normalized()
-        c, s = math.cos(a), math.sin(a)
-        return centers[i] + D * (c * rd * m) + S * (s * rw * m)
+        c, s_ = math.cos(a), math.sin(a)
+        return centers[i] + D * (c * rd * m) + S * (s_ * rw * m)
 
     # tube rings
     for i in range(n):
@@ -1147,32 +1675,33 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
             d0 = (i + 1) * n_sides + j
             faces.append((a0, b0, c0, d0))
             fmat.append(0)
-    # base cap (hidden inside body)
+    # base cap (hidden inside the head)
+    rd0, rw0 = ratios(0.0)
     cb = len(verts)
-    verts.append(tuple(centers[0] - tangents[0] * radii[0] * 0.30))
+    verts.append(tuple(centers[0] - tangents[0] * radii[0] * rd0 * 0.30))
     for j in range(n_sides):
         faces.append((cb, (j + 1) % n_sides, j))
         fmat.append(0)
     # rounded tip cap
+    rd1, rw1 = ratios(1.0)
     ct = len(verts)
-    verts.append(tuple(centers[-1] + tangents[-1] * radii[-1] * 0.95))
+    verts.append(tuple(centers[-1] + tangents[-1] * radii[-1] * max(rd1, 0.9) * 0.95))
     base = (n - 1) * n_sides
     for j in range(n_sides):
         faces.append((ct, base + j, base + (j + 1) % n_sides))
         fmat.append(0)
 
-    # 7) Suckers: two staggered rows for the proximal run, then a single row.
-    def frame_at(s):
-        s = clamp(s, 0.0, 1.0)
-        # binary search in ss
+    # 7) Suckers
+    def frame_at(sv):
+        sv = clamp(sv, 0.0, 1.0)
         lo, hi = 0, n - 1
         while hi - lo > 1:
             mid = (lo + hi) // 2
-            if ss[mid] <= s:
+            if ss[mid] <= sv:
                 lo = mid
             else:
                 hi = mid
-        f = 0.0 if ss[hi] == ss[lo] else (s - ss[lo]) / (ss[hi] - ss[lo])
+        f = 0.0 if ss[hi] == ss[lo] else (sv - ss[lo]) / (ss[hi] - ss[lo])
         P = centers[lo].lerp(centers[hi], f)
         T = tangents[lo].lerp(tangents[hi], f).normalized()
         D = Ds[lo].lerp(Ds[hi], f)
@@ -1182,31 +1711,31 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
 
     sucker_count = 0
     # Optional fixed arc-length normaliser: lets alternative poses of the same
-    # arm keep an identical sucker grid / vertex count (used by shape keys).
+    # appendage keep an identical sucker grid / vertex count (used by shape keys).
     arc_total = norm_total if norm_total else total
 
-    def place_sucker(s, phi, R) -> None:
+    def place_sucker(sv, phi, R) -> None:
         nonlocal sucker_count
-        P, T, D, r = frame_at(s)
+        P, T, D, r = frame_at(sv)
         S = T.cross(D).normalized()
         c, sn = math.cos(phi), math.sin(phi)
         # direction around the elliptical section; phi=0 is the underside
         U = (D * c + S * sn).normalized()
-        rd, rw = 0.935, 1.055
-        r_surf = r * math.sqrt((rd * c) ** 2 + (rw * sn) ** 2)
+        rd_k, rw_k = ratios(sv)
+        r_surf = r * math.sqrt((rd_k * c) ** 2 + (rw_k * sn) ** 2)
         # average the local rope modulation so the cup skirt is fully seated
         a_sec = phi if phi >= 0 else phi + 2.0 * math.pi
-        r_surf *= section_mod_for_frame(s, a_sec, phase)
-        N = (D * (c / rd) + S * (sn / rw))
+        r_surf *= section_mod_for_frame(sv, a_sec, phase)
+        N = (D * (c / rd_k) + S * (sn / rw_k))
         N = (N - T * N.dot(T)).normalized()
         Q = P + U * r_surf
         # local frame: x along arm, y across, z outward
         ex = (T - N * T.dot(N)).normalized()
         ey = N.cross(ex).normalized()
-        Rj = R * (0.96 + 0.08 * fbm((s * 31.0 + phase, 2.1, 0.7), 2, 1.0))
-        sv, sf = build_sucker_local(Rj, n_seg=12, phase=phase * 0.37 + s * 9.0)
+        Rj = R * (0.96 + 0.08 * fbm((sv * 31.0 + phase, 2.1, 0.7), 2, 1.0))
+        sv_, sf = build_sucker_local(Rj, n_seg=12, phase=phase * 0.37 + sv * 9.0)
         base_idx = len(verts)
-        for lx, ly, lz in sv:
+        for lx, ly, lz in sv_:
             p = Q + ex * lx + ey * ly + N * lz
             verts.append(tuple(p))
         for f in sf:
@@ -1215,51 +1744,67 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
         sucker_count += 1
 
     # helper matching the tube's section modulation at an arbitrary s
-    def section_mod_for_frame(s, a, ph):
+    def section_mod_for_frame(sv, a, ph):
         mod = 1.0
-        mod += 0.024 * math.sin(2.0 * a + ph * 1.3 + s * 4.6)
-        mod += 0.018 * math.sin(3.0 * a - 0.6 + ph + s * 7.0)
+        mod += 0.024 * math.sin(2.0 * a + ph * 1.3 + sv * 4.6)
+        mod += 0.018 * math.sin(3.0 * a - 0.6 + ph + sv * 7.0)
         top = max(0.0, -math.cos(a)) ** 1.6
         if top > 0.0:
-            pv = fbm((s * 17.0 + ph, 2.4 * math.cos(a) + 3.0 * math.sin(a),
+            pv = fbm((sv * 17.0 + ph, 2.4 * math.cos(a) + 3.0 * math.sin(a),
                       ph * 0.7 + 1.3 * math.sin(a * 2.0)), octaves=2, freq=1.0, offset=4.0)
-            mod += 0.060 * top * max(0.0, pv + 0.15)
+            mod += (0.060 if kind == 'arm' else 0.040) * top * max(0.0, pv + 0.15)
         return mod
 
-    def sucker_R(s, r):
-        return clamp(0.445 * r, 0.0100, 0.086)
+    sucker_scale = spec.get('sucker_scale', 0.445)
+    sucker_min = spec.get('sucker_min', 0.0100)
+    sucker_max = spec.get('sucker_max', 0.086)
 
-    # Optional shared sucker plan: when rebuilding the same arm in other poses
-    # (for shape keys), the caller passes the same list so every pose gets an
-    # identical sucker grid (s, phi, R) and therefore an identical vertex count.
+    def sucker_R(sv, r):
+        return clamp(sucker_scale * r, sucker_min, sucker_max)
+
+    # Optional shared sucker plan: when rebuilding the same appendage in other
+    # poses the caller passes the same list so every pose gets an identical
+    # sucker grid (s, phi, R) and therefore an identical vertex count.
     if sucker_plan is None:
         sucker_plan = []
     if not sucker_plan:
-        # double row: s in [0.155, 0.560)
-        s = 0.155
-        row = -1.0
-        row_phi = math.radians(23.0)
-        while s < 0.565:
-            _, _, _, r = frame_at(s)
-            R = sucker_R(s, r) * 0.97
-            sucker_plan.append((s, row * row_phi, R))
-            s += (2.18 * R) / arc_total
-            row = -row
-        # single row: s in [0.590, 0.980]
-        s = 0.595
-        while s < 0.982:
-            _, _, _, r = frame_at(s)
-            R = sucker_R(s, r) * 0.95
-            if R < 0.0100:
-                break
-            sucker_plan.append((s, 0.0, R))
-            s += (2.10 * R) / arc_total
+        layout = spec.get('sucker_layout', 'arm')
+        if layout == 'club':
+            # four rows of small suckers on the flattened club only
+            cs0 = spec.get('club_start', 0.76)
+            rows = spec.get('club_rows', (-0.58, -0.19, 0.19, 0.58))
+            for ri, phi in enumerate(rows):
+                s_ = cs0 + (0.012 if ri % 2 else 0.0)
+                while s_ < 0.975:
+                    _, _, _, r = frame_at(s_)
+                    R = sucker_R(s_, r)
+                    sucker_plan.append((s_, phi, R))
+                    s_ += max(0.004, (1.95 * R) / arc_total)
+        else:
+            # arms: two staggered rows for most of the underside, then one row
+            s_ = 0.135
+            row = -1.0
+            row_phi = math.radians(21.0)
+            while s_ < 0.800:
+                _, _, _, r = frame_at(s_)
+                R = sucker_R(s_, r) * 0.97
+                sucker_plan.append((s_, row * row_phi, R))
+                s_ += (2.10 * R) / arc_total
+                row = -row
+            s_ = 0.835
+            while s_ < 0.960:
+                _, _, _, r = frame_at(s_)
+                R = sucker_R(s_, r) * 0.93
+                if R < sucker_min * 1.02:
+                    break
+                sucker_plan.append((s_, 0.0, R))
+                s_ += (2.00 * R) / arc_total
     for s_pl, phi_pl, R_pl in sucker_plan:
         place_sucker(s_pl, phi_pl, R_pl)
 
     # 8) mesh + materials + normals
     a = Vector(pts[0])  # origin at the buried root control point
-    me = bpy.data.meshes.new(f'Octopus_Tentacle_{spec["label"]}_mesh')
+    me = bpy.data.meshes.new(f'Squid_Tentacle_{spec["label"]}_mesh')
     local_verts = [(v[0] - a.x, v[1] - a.y, v[2] - a.z) for v in verts]
     me.from_pydata(local_verts, [], faces)
     me.update()
@@ -1268,7 +1813,7 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
     for poly, mi in zip(me.polygons, fmat):
         poly.material_index = mi
         poly.use_smooth = True
-    obj = bpy.data.objects.new(f'Octopus_Tentacle_{spec["label"]}', me)
+    obj = bpy.data.objects.new(f'Squid_Tentacle_{spec["label"]}', me)
     collection.objects.link(obj)
     obj.location = a
     obj.parent = root
@@ -1280,13 +1825,18 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
     bm.free()
     me.update()
     obj['part'] = 'tentacle'
+    obj['appendage_kind'] = kind
     obj['index'] = index
     obj['base_angle_deg'] = spec['theta']
     obj['arc_length'] = round(total, 4)
     obj['base_radius'] = round(radii[0], 4)
     obj['tip_radius'] = round(radii[-1], 4)
     obj['sucker_count'] = sucker_count
-    obj['sucker_layout'] = '2 staggered rows proximal -> 1 row distal'
+    if kind == 'tentacle':
+        obj['sucker_layout'] = '4 rows on tentacular club only (smooth stalk)'
+        obj['club_start'] = round(club_start, 3)
+    else:
+        obj['sucker_layout'] = '2 staggered rows -> 1 row at tip, underside'
     return obj, total, sucker_count
 
 
@@ -1295,16 +1845,20 @@ def build_tentacle(spec, index, collection, materials, root, norm_total=None,
 # ---------------------------------------------------------------------------
 
 def build_character(scene):
-    root_coll = cs.new_collection('char_octopus', scene)
-    root = bpy.data.objects.new('Octopus_Root', None)
+    root_coll = cs.new_collection('char_squid', scene)
+    root = bpy.data.objects.new('Squid_Root', None)
     root.empty_display_type = 'PLAIN_AXES'
     root.empty_display_size = 0.6
     root_coll.objects.link(root)
-    root['character'] = 'Coda the clay octopus'
-    root['style'] = 'cute hand-sculpted yellow clay, piano-ready'
-    root['tentacles'] = 8
-    root['tentacle_layout'] = 'each tentacle is a separate mesh with its own origin'
-    root['sucker_layout'] = '2 staggered rows proximal -> 1 row distal, underside'
+    root['character'] = 'Coda the clay squid'
+    root['species'] = 'squid (Decabranchia: 8 arms + 2 feeding tentacles = 10 appendages)'
+    root['style'] = 'cute hand-sculpted butter-yellow clay, piano-ready'
+    root['appendages'] = 10
+    root['arms'] = 8
+    root['feeding_tentacles'] = 2
+    root['appendage_layout'] = 'each appendage is a separate mesh with its own origin; 01-08 arms, 09-10 feeding tentacles'
+    root['sucker_layout'] = 'arms: 2 staggered rows -> 1 row at tip; feeding tentacles: 4 rows on tentacular clubs only'
+    root['squid_parts'] = 'head, collar, mantle, paired fins, ventral funnel/siphon, chitin beak, chromatophores'
     root['units'] = 'Blender units (1 BU = 10 cm)'
 
     mats = make_materials()
@@ -1312,34 +1866,51 @@ def build_character(scene):
     objects = {'body': body}
     glints = []
 
-    eye_specs = {'R': (-0.228, 1.088), 'L': (0.228, 1.088)}  # L = character's left (+X)
+    eye_specs = {'R': (-0.242, 0.955), 'L': (0.242, 0.955)}  # L = character's left (+X)
     for side, (cx, cz) in eye_specs.items():
         eye, gs = build_eye(cx, cz, side, root_coll, mats, root)
         objects[f'eye_{side}'] = eye
         glints.extend(gs)
     objects['glints'] = glints
-    objects['blush_L'] = build_blush(0.440, 0.928, 'L', root_coll, mats, root)
-    objects['blush_R'] = build_blush(-0.440, 0.928, 'R', root_coll, mats, root)
+    objects['blush_L'] = build_blush(0.352, 0.905, 'L', root_coll, mats, root)
+    objects['blush_R'] = build_blush(-0.352, 0.905, 'R', root_coll, mats, root)
 
+    # squid-specific anatomy, all riding on the body object (so when the body
+    # sways in the piano demo the fins, collar, funnel and beak follow)
+    objects['fin_L'] = build_fin('L', root_coll, mats['fin'], root, body)
+    objects['fin_R'] = build_fin('R', root_coll, mats['fin'], root, body)
+    objects['collar'] = build_collar(root_coll, mats['fin'], root, body)
+    objects['funnel'], objects['funnel_opening'] = build_funnel(root_coll, mats, root, body)
+    objects['beak_upper'], objects['beak_lower'] = build_beak(root_coll, mats['beak'], root, body)
+
+    # 10 appendages in anatomy order: 8 shorter arms (01-08), then the 2 long
+    # feeding tentacles with 4-row clubs (09-10)
     tentacles, arc_lens, sucker_counts = [], [], []
-    for idx, spec in enumerate(TENTACLES, start=1):
+    for idx, spec in enumerate(APPENDAGES, start=1):
         ob, total, sc = build_tentacle(spec, idx, root_coll, mats, root)
         tentacles.append(ob)
         arc_lens.append(total)
         sucker_counts.append(sc)
     objects['tentacles'] = tentacles
+    objects['arms'] = tentacles[:len(ARMS)]
+    objects['feeding_tentacles'] = tentacles[len(ARMS):]
     objects['root'] = root
     objects['materials'] = mats
 
+    # everything that is not already parented (body parts are children of body)
     for ob in root_coll.all_objects:
-        if ob.type == 'MESH' and ob is not body and ob not in tentacles and ob not in glints \
-                and ob not in (objects['blush_L'], objects['blush_R']) \
-                and ob not in (objects['eye_L'], objects['eye_R']):
+        if ob.type != 'MESH' or ob.parent is not None:
+            continue
+        if ob is body or ob in tentacles or ob in glints \
+                or ob in (objects['blush_L'], objects['blush_R']) \
+                or ob in (objects['eye_L'], objects['eye_R']):
             ob.parent = root
-    # parent blush explicitly (already parented inside builder)
-    print(f'[octopus] tentacles: {len(tentacles)}, arc lengths '
+    print(f'[squid] appendages: {len(tentacles)} (8 arms + 2 feeding tentacles), arc lengths '
           f'{["%.2f" % v for v in arc_lens]}, suckers {sucker_counts} '
           f'(total {sum(sucker_counts)})')
+    arm_sc = sucker_counts[:len(ARMS)]
+    ten_sc = sucker_counts[len(ARMS):]
+    print(f'[squid] arm suckers {sum(arm_sc)}, club suckers {sum(ten_sc)}')
     return root_coll, root, objects
 
 
@@ -1355,56 +1926,56 @@ def build_studio(scene, mats):
 
     lights = {}
     lights['key'] = cs.add_area_light(
-        'Light_Key', (-5.0, -6.6, 7.4), (0.05, -0.25, 1.35), coll,
-        energy=1500.0, color=(1.0, 0.92, 0.82), size=5.0)
+        'Light_Key', (-5.0, -6.6, 7.6), (0.05, -0.25, 1.55), coll,
+        energy=1550.0, color=(1.0, 0.92, 0.82), size=5.0)
     lights['fill'] = cs.add_area_light(
-        'Light_Fill', (6.4, -4.4, 3.9), (0.25, -0.20, 1.35), coll,
-        energy=420.0, color=(0.70, 0.84, 1.0), size=6.0)
+        'Light_Fill', (6.4, -4.4, 4.1), (0.25, -0.20, 1.55), coll,
+        energy=430.0, color=(0.70, 0.84, 1.0), size=6.0)
     lights['rim'] = cs.add_area_light(
-        'Light_Rim', (2.6, 6.0, 6.5), (0.0, 0.10, 1.60), coll,
-        energy=1500.0, color=(1.0, 0.83, 0.64), size=4.2)
+        'Light_Rim', (2.6, 6.0, 6.8), (0.0, 0.10, 1.80), coll,
+        energy=1550.0, color=(1.0, 0.83, 0.64), size=4.2)
     lights['rim2'] = cs.add_area_light(
-        'Light_RimLeft', (-5.4, 4.4, 4.6), (-0.15, 0.10, 1.45), coll,
-        energy=620.0, color=(0.72, 0.85, 1.0), size=4.0)
+        'Light_RimLeft', (-5.4, 4.4, 4.8), (-0.15, 0.10, 1.65), coll,
+        energy=640.0, color=(0.72, 0.85, 1.0), size=4.0)
     lights['top'] = cs.add_area_light(
-        'Light_TopSoft', (-0.5, -1.4, 8.6), (0.0, -0.20, 1.45), coll,
-        energy=300.0, color=(1.0, 0.95, 0.88), size=5.8)
+        'Light_TopSoft', (-0.5, -1.4, 8.8), (0.0, -0.20, 1.65), coll,
+        energy=320.0, color=(1.0, 0.95, 0.88), size=5.8)
 
     cams = {}
     cams['hero'] = cs.make_camera(
-        'Cam_Hero', (4.55, -8.85, 3.22), (0.06, -0.22, 1.24), coll,
-        lens=59.0, fstop=8.0)
+        'Cam_Hero', (4.55, -9.00, 3.50), (0.00, -0.12, 1.63), coll,
+        lens=58.0, fstop=8.0)
     # Turnaround cameras: slightly elevated so the seamless floor fills the
     # lower frame in orthographic projection (no black band under the horizon).
     cams['front'] = cs.make_camera(
-        'Cam_Front', (0.0, -6.7, 2.65), (0.0, 0.0, 1.42), coll,
-        ortho=True, ortho_scale=6.1)
+        'Cam_Front', (0.0, -7.4, 2.95), (0.0, 0.0, 1.66), coll,
+        ortho=True, ortho_scale=5.7)
     cams['side'] = cs.make_camera(
-        'Cam_Side', (6.7, 0.0, 2.65), (0.0, 0.0, 1.42), coll,
-        ortho=True, ortho_scale=6.1)
+        'Cam_Side', (7.4, 0.0, 2.95), (0.0, 0.0, 1.66), coll,
+        ortho=True, ortho_scale=5.7)
     cams['back'] = cs.make_camera(
-        'Cam_Back', (0.0, 6.7, 2.65), (0.0, 0.0, 1.42), coll,
-        ortho=True, ortho_scale=6.1)
+        'Cam_Back', (0.0, 7.4, 2.95), (0.0, 0.0, 1.66), coll,
+        ortho=True, ortho_scale=5.7)
     cams['top'] = cs.make_camera(
         'Cam_Top', (0.0, 0.0, 10.0), (0.0, 0.0, 0.0), coll,
-        ortho=True, ortho_scale=6.6)
+        ortho=True, ortho_scale=5.6)
     cams['top'].rotation_euler = (0.0, 0.0, 0.0)
     # traditional 3/4 turnaround view, hide in final .blend (kept for sheets)
     cams['threequarter'] = cs.make_camera(
-        'Cam_ThreeQuarter', (5.8, -8.8, 3.9), (0.05, -0.05, 1.52), coll,
-        ortho=True, ortho_scale=6.0)
-    # detail view: face + front arms + the rolled-up sucker "piano hand"
+        'Cam_ThreeQuarter', (6.2, -9.3, 4.15), (0.02, -0.05, 1.74), coll,
+        ortho=True, ortho_scale=5.7)
+    # detail view: head + face + front arms + the rolled-up sucker "piano hand"
     cams['closeup'] = cs.make_camera(
-        'Cam_TentacleCloseup', (4.60, -3.90, 1.70), (1.62, -1.12, 0.64), coll,
-        lens=76.0, fstop=7.1)
-    # macro on the raised arm's single-file cups and the soft neighbouring arms
+        'Cam_TentacleCloseup', (4.80, -4.65, 1.90), (0.60, -0.78, 0.96), coll,
+        lens=70.0, fstop=7.1)
+    # macro on a feeding-tentacle club: flattened paddle + four rows of cups
     cams['suckers'] = cs.make_camera(
-        'Cam_SuckersMacro', (4.15, -3.15, 1.42), (2.02, -0.98, 0.63), coll,
-        lens=90.0, fstop=7.1)
-    # face / hood / eyes closeup
+        'Cam_SuckersMacro', (3.95, -3.10, 1.66), (2.02, -0.56, 1.12), coll,
+        lens=82.0, fstop=7.1)
+    # face / eyes / collar / beak closeup
     cams['face'] = cs.make_camera(
-        'Cam_Face', (1.55, -4.65, 1.95), (0.0, -0.42, 1.48), coll,
-        lens=86.0, fstop=8.0)
+        'Cam_Face', (1.50, -4.65, 1.72), (0.0, -0.42, 0.96), coll,
+        lens=84.0, fstop=8.0)
     scene.camera = cams['hero']
     return cams, lights
 
@@ -1446,7 +2017,7 @@ def main():
     t0 = time.time()
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
-    scene.name = 'Octopus_Studio'
+    scene.name = 'Squid_Studio'
 
     coll, root, objects = build_character(scene)
     cams, lights = build_studio(scene, objects['materials'])
@@ -1457,14 +2028,16 @@ def main():
     except Exception:
         pass
 
-    scene['character'] = 'Coda the clay octopus'
+    scene['character'] = 'Coda the clay squid'
     scene['project'] = 'clay-snails'
-    scene['notes'] = ('Cute hand-sculpted yellow clay octopus, inspired by the reference toy; '
-                      'eight separately modelled piano-ready tentacles with 2->1 sucker rows.')
+    scene['species'] = 'squid (8 arms + 2 feeding tentacles = 10 appendages)'
+    scene['notes'] = ('Cute hand-sculpted butter-yellow clay squid: head with large eyes + chitin beak, '
+                      'collar rim, ventral funnel/siphon, long muscular mantle with paired fins, '
+                      '8 sucker-row arms and 2 feeding tentacles with 4-row clubs, chromatophore dots.')
     # copyright / IP metadata (same convention as the other clay-snails models)
-    cn.stamp_scene(scene, asset_id='Octopus')
-    cn.stamp_root(root, asset_id='Octopus')
-    cn.stamp_collection(coll, 'Octopus')
+    cn.stamp_scene(scene, asset_id='Squid')
+    cn.stamp_root(root, asset_id='Squid')
+    cn.stamp_collection(coll, 'Squid')
     # metadata on the object and materials
     for m in objects['materials'].values():
         if m.name.startswith('Clay_'):
@@ -1472,19 +2045,19 @@ def main():
 
     bpy.context.view_layer.update()
     meshes = [o for o in coll.all_objects if o.type == 'MESH']
-    print(f'[octopus] built in {time.time() - t0:.1f}s: {len(meshes)} meshes, '
+    print(f'[squid] built in {time.time() - t0:.1f}s: {len(meshes)} meshes, '
           f'{sum(len(o.data.vertices) for o in meshes)} verts, '
           f'{sum(len(o.data.polygons) for o in meshes)} faces')
     zs = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
-    print('[octopus] bounds x[%.2f, %.2f] y[%.2f, %.2f] z[%.2f, %.2f]' % (
+    print('[squid] bounds x[%.2f, %.2f] y[%.2f, %.2f] z[%.2f, %.2f]' % (
         min(v.x for v in zs), max(v.x for v in zs),
         min(v.y for v in zs), max(v.y for v in zs),
         min(v.z for v in zs), max(v.z for v in zs)))
 
     if opts['save']:
-        blend_path = opts['out'] or os.path.join(ROOT, 'Octopus.blend')
+        blend_path = opts['out'] or os.path.join(ROOT, 'Squid.blend')
         bpy.ops.wm.save_as_mainfile(filepath=blend_path)
-        print(f'[octopus] saved {blend_path}')
+        print(f'[squid] saved {blend_path}')
 
     mode = opts['render']
     if mode == 'none':
@@ -1519,9 +2092,9 @@ def main():
         if is_test:
             res = (int(res[0] * 0.52), int(res[1] * 0.52))
             samples = 28
-        path = os.path.join(renders, f'{prefix}octopus_{view}.png')
+        path = os.path.join(renders, f'{prefix}squid_{view}.png')
         cs.render_view(scene, cams[cam_key], path, res=res, samples=samples)
-        print(f'[octopus] rendered {view} -> {path}')
+        print(f'[squid] rendered {view} -> {path}')
     scene.camera = cams['hero']
     # persist the final camera + render config
     if opts['save']:
@@ -1532,7 +2105,7 @@ def main():
         except Exception:
             pass
         scene.camera = cams['hero']
-        bpy.ops.wm.save_as_mainfile(filepath=opts['out'] or os.path.join(ROOT, 'Octopus.blend'))
+        bpy.ops.wm.save_as_mainfile(filepath=opts['out'] or os.path.join(ROOT, 'Squid.blend'))
 
 
 if __name__ == '__main__':

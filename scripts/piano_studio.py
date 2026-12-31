@@ -1,9 +1,9 @@
 """Hand-sculpted clay toy upright piano, stool and metronome for Coda.
 
-A compact two-octave (C4..C6, 14 white / 10 black keys) cherry-red clay
+A compact two-octave (C4..B5, 14 white / 10 black keys) cherry-red clay
 upright with butter-cream trim, brass accents, a moulded `CODA` nameplate,
-a ticking brass-pendulum metronome and a round rose-clay pouf for the
-octopus.  Every key is a separate object whose origin sits on the back hinge
+a ticking brass-pendulum metronome and a round rose-clay pouf for Coda the
+squid.  Every key is a separate object whose origin sits on the back hinge
 (rotate local +X to press the front down), so key presses can be keyframed.
 
 Units are Blender units (1 BU = 10 cm), `-Y` is the camera side, `+Z` up.
@@ -20,7 +20,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import clay_studio as cs
-import build_octopus as bo
+import build_squid as bo
 import copyright_notice as cn
 
 

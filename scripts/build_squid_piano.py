@@ -1,31 +1,35 @@
-"""Build and render "Coda's Lemon Waltz" -- Coda the clay octopus plays a toy piano.
+"""Build and render "Coda's Lemon Waltz" -- Coda the clay SQUID plays a toy piano.
 
-One reproducible script: constructs the clay upright piano, Coda with
-piano-posed tentacle shape keys, the waltz choreography (keys, arms, root bob,
-metronome, floating clay notes, drifting camera), saves Octopus_Piano.blend,
-and can render the stop-motion short on twos with its synthesised piano track.
+One reproducible script: constructs the clay upright piano, Coda the clay
+squid (head, collar, ventral funnel, long mantle with paired fins, 8 arms +
+2 feeding tentacles with 4-row clubs) with piano-posed appendage shape keys,
+the waltz choreography (keys, four playing arms, swaying arms, dancing
+feeding tentacles, body bob, metronome, floating clay notes, drifting camera),
+saves Squid_Piano.blend, and can render the stop-motion short on twos with
+its synthesised piano track.
 
 Usage (from clay-snails/):
-  # build + save Octopus_Piano.blend only (fast)
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py
-  # quick look at a few poses (960x540 / 20 spp -> build/octopus_piano/preview/)
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode preview --poses 0,6,72,126,150
-  # full animatic (1280x720 / 24 spp, on twos -> build/octopus_piano/animatic/)
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode animatic
+  # build + save Squid_Piano.blend only (fast)
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py
+  # quick look at a few poses (960x540 / 20 spp -> build/squid_piano/preview/)
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode preview --poses 0,6,72,126,150
+  # full animatic (1280x720 / 24 spp, on twos -> build/squid_piano/animatic/)
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode animatic
   # final 1080p render + audio mux -> exports/2026-coda-piano/coda_piano_waltz.mp4
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final
-  # hero poster from a chosen pose (default 131) -> renders/coda_piano_poster.png
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode poster --pose 131
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final
+  # hero poster from a chosen pose (default 132) -> renders/coda_piano_poster.png
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode poster --pose 132
   # resumable final render: in chunks, then mux the existing frames + audio
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final --range 0:53
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final --range 54:107
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode final --range 108:161
-  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_octopus_piano.py -- --mode encode
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 0:40
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 41:81
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 82:121
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode final --range 122:161
+  ../blender/bin/blender -b --python-exit-code 1 -P scripts/build_squid_piano.py -- --mode encode
 
 Outputs:
-  Octopus_Piano.blend
+  Squid_Piano.blend
   build/audio/coda_piano_wav.wav                (synthesised by make_piano_music.py)
-  build/octopus_piano/<mode>/frames/frame_####.png (rendered on twos)
+  build/squid_piano/<mode>/frames/frame_####.png (rendered on twos)
   exports/2026-coda-piano/coda_piano_waltz.mp4  (final H.264 + AAC)
   renders/coda_piano_poster.png                 (poster still)
 """
@@ -46,16 +50,16 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import anim_lib as al
-import build_octopus as bo
+import build_squid as bo
 import clay_studio as cs
 import coda_piano_score as score
 import copyright_notice as cn
 import make_piano_music as music
-import octopus_piano_rig as rig
+import squid_piano_rig as rig
 import piano_studio as ps
 
-BLEND_PATH = os.path.join(ROOT, 'Octopus_Piano.blend')
-BUILD_DIR = os.path.join(ROOT, 'build', 'octopus_piano')
+BLEND_PATH = os.path.join(ROOT, 'Squid_Piano.blend')
+BUILD_DIR = os.path.join(ROOT, 'build', 'squid_piano')
 AUDIO_WAV = os.path.join(ROOT, 'build', 'audio', 'coda_piano_wav.wav')
 EXPORT_DIR = os.path.join(ROOT, 'exports', '2026-coda-piano')
 FINAL_MP4 = os.path.join(EXPORT_DIR, 'coda_piano_waltz.mp4')
@@ -71,7 +75,7 @@ CAM_START = (3.86, -12.55, 3.92)
 CAM_END = (3.22, -11.55, 3.70)
 TGT_START = (0.10, -0.15, 1.88)
 TGT_END = (0.12, -0.15, 1.86)
-CAM_LENS = 52.5
+CAM_LENS = 50.5
 
 
 def build_studio(scene):
@@ -108,32 +112,35 @@ def build_studio(scene):
 
 # (spawn_pose, kind, (x, y, z), (vx, vy, vz), life_poses, size, phase, spin)
 NOTE_SPAWNS = [
+    # Coda the squid is taller (fins reach near the top of frame) and the two
+    # feeding tentacles sweep wide, so the floating notes live in the two
+    # clear side columns (world x ~ -3.25 / +3.18 -> NDC ~0.11-0.16 / 0.84-0.89).
     # bar 1  (G)
-    (0,   'quarter', (1.86, -0.50, 2.48), (0.018, 0.00, 0.050), 20, 1.08, 0.3, 0.16),
-    (9,   'eighth',  (-1.70, -0.35, 2.20), (-0.020, 0.00, 0.050), 20, 1.10, 1.1, -0.15),
-    (20,  'beamed',  (1.90, 0.00, 2.60), (0.010, 0.00, 0.038), 22, 0.95, 2.0, 0.11),
+    (0,   'quarter', (3.16, -0.50, 2.60), (0.008, 0.00, 0.052), 20, 1.06, 0.3, 0.16),
+    (9,   'eighth',  (-3.19, -0.42, 2.48), (-0.010, 0.00, 0.050), 20, 1.08, 1.1, -0.15),
+    (20,  'beamed',  (3.22, -0.35, 2.74), (0.006, 0.00, 0.040), 22, 0.95, 2.0, 0.11),
     # bar 2  (Em)
-    (27,  'quarter', (-1.82, -0.10, 2.38), (-0.016, 0.00, 0.050), 20, 1.05, 0.7, 0.17),
-    (36,  'eighth',  (1.86, -0.35, 2.25), (0.018, 0.00, 0.052), 20, 1.08, 1.9, -0.15),
-    (45,  'beamed',  (-1.95, 0.05, 2.66), (-0.010, 0.00, 0.040), 22, 0.94, 0.4, -0.10),
+    (27,  'quarter', (-3.25, -0.40, 2.66), (-0.008, 0.00, 0.048), 20, 1.05, 0.7, 0.17),
+    (36,  'eighth',  (3.17, -0.45, 2.52), (0.008, 0.00, 0.052), 20, 1.08, 1.9, -0.15),
+    (45,  'beamed',  (-3.32, -0.35, 2.72), (-0.006, 0.00, 0.038), 22, 0.94, 0.4, -0.10),
     # bars 3-4  (C -> D)
-    (56,  'quarter', (1.80, -0.25, 2.48), (0.018, 0.00, 0.048), 20, 1.05, 2.6, 0.15),
-    (66,  'eighth',  (-1.76, -0.40, 2.15), (-0.018, 0.00, 0.052), 20, 1.08, 1.3, 0.13),
-    (71,  'beamed',  (1.86, 0.15, 2.66), (0.008, 0.00, 0.034), 24, 0.92, 0.2, -0.11),
+    (56,  'quarter', (3.16, -0.40, 2.60), (0.008, 0.00, 0.048), 20, 1.05, 2.6, 0.15),
+    (66,  'eighth',  (-3.23, -0.45, 2.48), (-0.008, 0.00, 0.052), 20, 1.08, 1.3, 0.13),
+    (71,  'beamed',  (3.22, -0.35, 2.74), (0.006, 0.00, 0.036), 24, 0.92, 0.2, -0.11),
     # bars 5-6  (G -> C)
-    (78,  'quarter', (-1.72, -0.35, 2.28), (-0.018, 0.00, 0.050), 20, 1.08, 0.9, 0.16),
-    (87,  'eighth',  (1.82, -0.15, 2.42), (0.018, 0.00, 0.046), 20, 1.06, 2.1, -0.14),
-    (95,  'beamed',  (-1.92, 0.12, 2.64), (-0.012, 0.00, 0.040), 22, 0.94, 1.5, 0.10),
+    (78,  'quarter', (-3.21, -0.45, 2.58), (-0.008, 0.00, 0.050), 20, 1.08, 0.9, 0.16),
+    (87,  'eighth',  (3.17, -0.42, 2.62), (0.008, 0.00, 0.046), 20, 1.06, 2.1, -0.14),
+    (95,  'beamed',  (-3.32, -0.38, 2.70), (-0.006, 0.00, 0.040), 22, 0.94, 1.5, 0.10),
     # bar 7  (D)
-    (108, 'quarter', (1.78, -0.30, 2.36), (0.020, 0.00, 0.050), 20, 1.04, 0.6, 0.14),
-    (115, 'eighth',  (-1.78, -0.20, 2.52), (-0.018, 0.00, 0.042), 20, 1.06, 1.7, -0.12),
+    (108, 'quarter', (3.16, -0.45, 2.56), (0.008, 0.00, 0.050), 20, 1.04, 0.6, 0.14),
+    (115, 'eighth',  (-3.25, -0.40, 2.58), (-0.008, 0.00, 0.044), 20, 1.06, 1.7, -0.12),
     # bar 8  (final G chord + held melody)
-    (128, 'beamed',  (1.94, 0.00, 2.46), (0.004, 0.00, 0.042), 20, 0.96, 0.8, 0.11),
-    (130, 'quarter', (-1.88, -0.25, 2.34), (-0.014, 0.00, 0.050), 20, 1.06, 2.2, -0.15),
+    (128, 'beamed',  (3.22, -0.40, 2.66), (0.004, 0.00, 0.042), 20, 0.96, 0.8, 0.11),
+    (130, 'quarter', (-3.27, -0.42, 2.54), (-0.008, 0.00, 0.050), 20, 1.06, 2.2, -0.15),
     # outro ta-da
-    (148, 'beamed',  (-1.78, 0.05, 2.62), (-0.012, 0.00, 0.046), 16, 0.96, 0.5, 0.12),
-    (150, 'eighth',  (1.88, -0.55, 2.78), (0.006, 0.00, 0.034), 13, 1.02, 1.6, -0.13),
-    (152, 'quarter', (-0.58, -0.95, 3.08), (-0.010, 0.00, 0.028), 12, 1.00, 2.4, 0.15),
+    (148, 'beamed',  (-3.14, -0.40, 2.68), (-0.006, 0.00, 0.046), 16, 0.96, 0.5, 0.12),
+    (150, 'eighth',  (3.18, -0.42, 2.72), (0.006, 0.00, 0.046), 13, 1.02, 1.6, -0.13),
+    (152, 'quarter', (-3.30, -0.48, 2.98), (-0.004, 0.00, 0.034), 12, 1.00,2.4, 0.15),
 ]
 
 
@@ -306,6 +313,34 @@ def show_arm_weights(arm, n_poses=score.TOTAL_POSES):
     return out
 
 
+def show_feed_weights(arm, n_poses=score.TOTAL_POSES):
+    """Long feeding tentacles 09/10: slow bar-long undulation + downbeat lift,
+    then a full 'ta-da' cheer (club held high) in the outro."""
+    out = []
+    phase0 = 0.0 if arm == '09' else math.pi
+    for p in range(n_poses):
+        if p < OUTRO_POSE:
+            s = 0.5 + 0.5 * math.sin(2.0 * math.pi * p / 18.0 + phase0)
+            out_w, in_w = s, 1.0 - s
+            c = 0.0
+            if p % 18 == 0:
+                c = 0.34
+            elif p % 18 == 1:
+                c = 0.11
+            w = {'cheer': c, 'sway_out': out_w * (1.0 - c),
+                 'sway_in': in_w * (1.0 - c)}
+        else:
+            k = p - OUTRO_POSE
+            rise = al.smoothstep(0.0, 5.0, float(k))
+            c = 0.50 + 0.44 * rise + 0.06 * math.sin(2.0 * math.pi * k / 6.0) * rise
+            c = min(0.97, c)
+            s = 0.5 + 0.5 * math.sin(2.0 * math.pi * k / 6.0 + phase0)
+            w = {'cheer': c, 'sway_out': (1.0 - c) * s,
+                 'sway_in': (1.0 - c) * (1.0 - s)}
+        out.append(w)
+    return out
+
+
 def animate_root_and_body(root, body_parts, n_poses=score.TOTAL_POSES):
     """Coda's body performance motion keeps every tentacle root planted.
 
@@ -442,7 +477,7 @@ def build_scene():
     for arm in arm_keys:
         arm_keys[arm].sort(key=lambda k: score.note_to_midi(k))
     arms = rig.build_posed_tentacles(scene, coll, root, objs['materials'],
-                                     bo.TENTACLES, arm_keys=arm_keys)
+                                     bo.ARMS, bo.TENTACLES, arm_keys=arm_keys)
 
     # --- floating clay notes ---
     note_pool, note_coll = build_note_pool(scene, piano['materials'])
@@ -455,10 +490,13 @@ def build_scene():
     for arm in rig.PLAYING:
         weights = playing_arm_weights(events, arm)
         assert all(len(w) > 0 for w in weights), f'arm {arm} has unposed frames'
-        set_shape_keyframes(arms[arm]['obj'], weights, label=f'Octopus_Tentacle_{arm}')
+        set_shape_keyframes(arms[arm]['obj'], weights, label=f'Squid_Tentacle_{arm}')
     for arm in rig.SWAYING:
         set_shape_keyframes(arms[arm]['obj'], show_arm_weights(arm),
-                            label=f'Octopus_Tentacle_{arm}')
+                            label=f'Squid_Tentacle_{arm}')
+    for arm in rig.FEEDING:
+        set_shape_keyframes(arms[arm]['obj'], show_feed_weights(arm),
+                            label=f'Squid_Tentacle_{arm}')
     animate_keys(piano, events)
     body_parts = [objs['body'], objs['eye_L'], objs['eye_R'],
                   objs['blush_L'], objs['blush_R']] + list(objs['glints'])
@@ -478,12 +516,12 @@ def build_scene():
     # --- metadata / copyright ---
     scene['project'] = 'clay-snails'
     scene['film'] = '2026-coda-piano'
-    scene['demo'] = "Coda's Lemon Waltz - clay octopus plays a toy upright piano"
+    scene['demo'] = "Coda's Lemon Waltz - clay squid plays a toy upright piano"
     scene['music'] = 'original 8-bar waltz in G major + 3-beat outro, 120 bpm 3/4, 13.5 s'
     scene['pose_rate'] = score.POSE_RATE
-    cn.stamp_scene(scene, asset_id='Octopus_Piano')
-    cn.stamp_root(root, asset_id='Octopus')
-    cn.stamp_collection(coll, 'Octopus')
+    cn.stamp_scene(scene, asset_id='Squid_Piano')
+    cn.stamp_root(root, asset_id='Squid')
+    cn.stamp_collection(coll, 'Squid')
     cn.stamp_collection(piano['collection'], 'Piano')
     cn.stamp_root(piano['root'], 'Piano')
     cn.stamp_collection(note_coll, 'ClayNotes')
@@ -505,7 +543,7 @@ def save_blend(ctx, path=BLEND_PATH):
     scene = ctx['scene']
     scene.frame_set(1)
     scene.render.resolution_x, scene.render.resolution_y = 1920, 1080
-    scene.render.filepath = '//build/octopus_piano/final/frames/frame_'
+    scene.render.filepath = '//build/squid_piano/final/frames/frame_'
     bpy.ops.wm.save_as_mainfile(filepath=path)
     print(f'[coda-piano] saved {os.path.relpath(path, ROOT)} '
           f'({os.path.getsize(path) / 1024 / 1024:.2f} MB)')

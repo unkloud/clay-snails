@@ -1,6 +1,6 @@
 """Score, timing and arm choreography for "Coda's Lemon Waltz".
 
-The same module drives both the Blender animation (`build_octopus_piano.py`)
+The same module drives both the Blender animation (`build_squid_piano.py`)
 and the offline piano synthesiser (`make_piano_music.py`), so picture and
 sound stay locked: every note event carries its beat, key, arm, velocity and
 hold length.  One beat is 0.5 s (120 bpm); a pose is 1/12 s, so a beat is
@@ -165,7 +165,7 @@ def arm_schedule(events, arm, n_poses=TOTAL_POSES):
     """Per-pose shape-key weights for one playing arm.
 
     Returns a list of `{shape_name: weight}` dicts (shape names are
-    `'<key>_up'` / `'<key>_down'` as built by `octopus_piano_rig`).  Between a
+    `'<key>_up'` / `'<key>_down'` as built by `squid_piano_rig`).  Between a
     release and the next press the arm lifts from the old key, takes one
     linear in-between pose (50/50 of the two `_up` shapes) and settles over
     the next key one pose before pressing.
